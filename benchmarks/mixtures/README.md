@@ -56,8 +56,9 @@ a complete R fit or biological FDR control.
 
 Run `python benchmarks/mixtures/trace.py` from the repository root using
 the same pinned R environment. It replays the four archived failures and
-writes reports/latest/mixtures/trace.csv. Exit 1 means an original BH
-threshold still fails. The [observed trace](trace.csv) uses zero-based
+writes reports/latest/mixtures/trace.csv. It first stops unless each
+regenerated Python null matches the archived py_location and py_scale within
+1e-8. Exit 1 means an original BH threshold still fails. The [observed trace](trace.csv) uses zero-based
 transcript IDs and one-based ranks.
 
 | Seed | Transcript | Rank | Empirical p difference (Python − R) | Absolute BH error | Allowed |
@@ -75,7 +76,12 @@ reproduces both empirical probabilities and BH within 1e-12.
 The two second-stage intervals retain the same observations on the shared
 z scores. An independent SciPy solve equates the truncated normal's first
 two conditional moments to sample moments on each interval. The maximum
-parameter distance to the corresponding root was 9.50e-10 for Python and
+parameter distance to the corresponding root was 9.49e-10 for Python and
 4.51e-7 for R. Changing intervals moved the root by at most 4.82e-8.
 This isolates optimizer differences without translating locfdr code. The
 original gate remains failed pending independent review.
+
+For this diagnostic, reference.R now stores unnamed null parameters and two
+interval bounds, so it no longer prints the data.frame warnings noted above.
+tests/test_mixtures.py exercises the trace without R on synthetic outputs
+whose fitted nulls differ only in location.

@@ -11,7 +11,6 @@ from saturna import fit_dtu, test_dtu
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "reports/latest/mixtures"
-OUT.mkdir(parents=True, exist_ok=True)
 
 
 def simulate(seed, shift):
@@ -86,6 +85,7 @@ def run(root):
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         data = run(Path(tmp))
+    OUT.mkdir(parents=True, exist_ok=True)
     data.to_csv(OUT / "replicates.csv", index=False)
     metrics = ["py_fdp", "py_power", "r_fdp", "r_power"]
     print(data.groupby("case")[metrics].agg(["count", "mean", "sem"]).to_string())

@@ -31,3 +31,17 @@ def test_extreme_tails_excluded_from_fit_but_transformed():
         estimate_empirical_null(np.zeros(500), np.ones(500))
     with pytest.raises(EmpiricalNullError, match="central spread"):
         estimate_empirical_null(np.full(500, 0.25), np.ones(500))
+
+
+def test_archived_bh_failures_follow_rank_scaling():
+    from pathlib import Path
+
+    import pandas as pd
+
+    folder = Path(__file__).parents[1] / "benchmarks/mixtures"
+    archive = pd.read_csv(folder / "replicates.csv")
+    trace = pd.read_csv(folder / "trace.csv")
+    np.testing.assert_array_equal(trace.seed, archive.loc[archive.bh_outside > 0, "seed"])
+    np.testing.assert_array_equal(trace.transcript, trace.driver)
+    np.testing.assert_allclose(trace.bh_error, abs(trace.p_delta) * 600 / trace["rank"], atol=1e-12)
+    assert (trace.bh_error > trace.tolerance).all()

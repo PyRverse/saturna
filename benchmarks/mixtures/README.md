@@ -25,3 +25,23 @@ and power (undefined with no alternatives) separately for each tool. Use
 root of completed replicates for Monte Carlo SE, target ≤0.05. Report missed
 targets and failed seeds without replacement. This is a precision target,
 not a test of FDR control. A zero observed SE cannot exclude rare events.
+
+Run `python benchmarks/mixtures/run.py` with the reference R environment
+on PATH. The output is reports/latest/mixtures/replicates.csv. Compare
+with the archived replicates.csv beside this document. Exit 1 indicates
+a failed comparison. CI uses only `python -m pytest -q tests/test_mixtures.py`.
+
+| Scenario | Mean FDP ± MCSE | Power ± MCSE | Limitation |
+| --- | --- | --- | --- |
+| Null | 0.0417 ± 0.0417 | undefined | Only one replicate had any calls |
+| Weak | 0 ± 0 | 0.0313 ± 0.0117 | Very few true calls |
+| Mixed | 0.0472 ± 0.0066 | 1 ± 0 | Strong effects saturate power |
+
+All 72 fits completed. Both tools had identical decisions and met the
+precision target. Null location and scale errors were below 4.1e-7.
+All empirical probabilities passed, with maximum tail error 2.87e-8.
+**The BH comparison failed** at seeds 64110, 64201, 64209 and 64216,
+one adjusted value each. Maximum BH error was 1.97e-6 or less. R emitted
+warnings during calibration. Keep the original gate and investigate #10.
+These measurements isolate correction on shared inputs and do not validate
+a complete R fit or biological FDR control.

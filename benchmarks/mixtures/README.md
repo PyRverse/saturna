@@ -30,6 +30,8 @@ Run `python benchmarks/mixtures/run.py` with the reference R environment
 on PATH. The output is reports/latest/mixtures/replicates.csv. Compare
 with the archived replicates.csv beside this document. Exit 1 indicates
 a failed comparison. CI uses only `python -m pytest -q tests/test_mixtures.py`.
+The case label `null` is a default missing-value marker in pandas, so read the
+CSV with `pd.read_csv(path, keep_default_na=False, na_values=[""])`.
 
 | Scenario | Mean FDP ± MCSE | Power ± MCSE | Limitation |
 | --- | --- | --- | --- |
@@ -41,7 +43,11 @@ All 72 fits completed. Both tools had identical decisions and met the
 precision target. Null location and scale errors were below 4.1e-7.
 All empirical probabilities passed, with maximum tail error 2.87e-8.
 **The BH comparison failed** at seeds 64110, 64201, 64209 and 64216,
-one adjusted value each. Maximum BH error was 1.97e-6 or less. R emitted
-warnings during calibration. Keep the original gate and investigate #10.
+one adjusted value each. Maximum BH error was 1.97e-6 or less. R printed
+72 warnings, one per replicate. Each is the benign data.frame message "row
+names were found from a short variable and have been discarded", raised
+because reference.R stores the named null parameters. satuRn's
+p.adjust_empirical emitted no warnings on any of the 72 inputs. Keep the
+original gate and investigate #10.
 These measurements isolate correction on shared inputs and do not validate
 a complete R fit or biological FDR control.

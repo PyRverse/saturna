@@ -59,3 +59,26 @@ def test_empirical_difference_is_the_null_estimate(primary):
 def test_unrestricted_set_is_rejected_as_documented():
     with pytest.raises(ModelFitError, match="effectively zero"):
         compare.fit_dtu(*compare.load_inputs())
+
+
+@pytest.mark.parametrize("change", ["unchanged", "invert", "stale_fdr"])
+def test_regression_gate_checks_returned_values(primary, monkeypatch, tmp_path, change):
+    result = primary[0].copy()
+    if change == "invert":
+        result["empirical_pvalue"] = 1 - result["empirical_pvalue"]
+    elif change == "stale_fdr":
+        # Inside the R tolerance, but inconsistent with the actual p-values.
+        result.iloc[0, result.columns.get_loc("empirical_fdr")] -= 1e-8
+    monkeypatch.setattr(compare, "run_saturna", lambda: result)
+    monkeypatch.setattr("sys.argv", ["compare.py", "--output", str(tmp_path)])
+    with pytest.raises(SystemExit) as outcome:
+        compare.main()
+    report = json.loads((tmp_path / "pasilla.json").read_text())
+    assert report["passed"] == (change == "unchanged")
+    assert outcome.value.code == (0 if change == "unchanged" else 1)
+    checks = report["discrepancy_checks"]
+    if change == "invert":
+        assert not checks["D2: returned empirical p-values within 1e-6 absolute error of satuRn"]
+    if change == "stale_fdr":
+        assert report["primary"]["quantities"]["empirical_fdr"]["passed"]
+        assert not checks["D2: returned empirical FDR matches independent BH adjustment"]

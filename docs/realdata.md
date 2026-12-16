@@ -158,6 +158,15 @@ failed one with the D2 checks:
 - null location and scale differ by less than 1e-5;
 - both nulls reach the same likelihood within 1e-8.
 
+The current gate also checks the returned empirical p-values directly. The
+historical and Linux runs had maximum absolute errors of 5.01e-7 and 5.06e-7.
+A post hoc ceiling of 1e-6 allows some optimizer variation on this dataset.
+Each value must be in [0, 1] and match a replay using Saturna's own fitted
+null. SciPy independently recomputes BH from the returned values. Both internal
+comparisons use a relative tolerance of 1e-12 and zero absolute tolerance.
+These checks were added after the archived report. The original tolerances
+and recorded failure remain unchanged.
+
 The report shows both the pre-registered outcome (FAIL) and the gate outcome
 (PASS).
 
@@ -192,3 +201,24 @@ python -m pytest tests/test_pasilla.py
 `prepare.py` and `reference.py` regenerate byte-identical inputs and reference
 outputs; `manifest.json` records their SHA-256 hashes. `compare.py` and the
 tests need only Python and the committed files.
+
+## Cross-runtime replay, 2026-12-13
+
+Run `python benchmarks/pasilla/replay_nulls.py` after the comparison above.
+It checks both manifest hashes and uses identical R p-values and statistics
+for each fitted null. The archived run used Python 3.12.10, NumPy 2.5.4 and
+SciPy 1.18.1. Linux used Python 3.11.18, NumPy 2.4.6 and SciPy 1.17.1.
+
+| Fitted null | Location | Scale | Outside tolerance | Max absolute error vs R |
+| --- | ---: | ---: | ---: | ---: |
+| Archived | −0.021115134871 | 1.649012539855 | 364 | 5.015e-7 |
+| Linux | −0.021115138205 | 1.649012528666 | 386 | 5.058e-7 |
+| satuRn | −0.021114861744 | 1.649013962779 | 0 | 1.666e-15 |
+
+Changing only the fitted parameters shifts any empirical p-value by at most
+4.3311e-9 between Python runs and reproduces both failure counts exactly.
+Both full runs agree with R on the same 293 regular and zero empirical calls
+at 0.05. The two Python negative log-likelihoods on the same R window differ
+by less than 1e-11. This is consistent with numerical variation in the fitted
+null. The replay cannot separate effects of the optimizer, rounding in its
+inputs, library versions or platform. The original tolerance failure remains.

@@ -119,9 +119,11 @@ def fit_dtu(
     information_factor = np.empty((m, p, p))
     dispersions, degrees = np.empty(m), np.empty(m)
     iterations = np.empty(m, dtype=np.int64)
-    for gene in dict.fromkeys(genes):
-        rows = np.flatnonzero(np.array(genes) == gene)
-        if rows.size < 2:
+    rows_by_gene: dict[str, list[int]] = {}
+    for row, gene in enumerate(genes):
+        rows_by_gene.setdefault(gene, []).append(row)
+    for gene, rows in rows_by_gene.items():
+        if len(rows) < 2:
             raise ValueError(f"Gene {gene!r} has only one transcript; filter single-isoform genes")
         totals = values[rows].sum(axis=0)
         if np.any(totals > 2**52):

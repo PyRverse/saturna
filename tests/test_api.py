@@ -160,3 +160,13 @@ def test_correlated_design_preserves_complementary_transcript_tests():
     result = test_dtu(fit, [0, 1, 1], empirical=False)
     assert_allclose(result.pvalue.iloc[::2], result.pvalue.iloc[1::2], rtol=2e-7, atol=1e-9)
     assert_allclose(result.standard_error.iloc[::2], result.standard_error.iloc[1::2], rtol=2e-7)
+
+
+def test_interleaved_genes_preserve_transcript_order(small):
+    counts, genes, design = small
+    frame = pd.DataFrame(counts, index=["tx4", "tx2", "tx3", "tx1"])
+    expected = dtu(frame, genes, design, [0, 1], empirical=False)
+    order = [2, 0, 3, 1]
+    shuffled = frame.iloc[order]
+    actual = dtu(shuffled, np.array(genes)[order], design, [0, 1], empirical=False)
+    pd.testing.assert_frame_equal(actual, expected.iloc[order])

@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import scipy
-from scipy.stats import norm, spearmanr
+from scipy.stats import false_discovery_control, norm, spearmanr
 
 import saturna
 from saturna import fit_dtu, test_dtu
@@ -335,7 +335,19 @@ def main() -> None:
             sensitivity["saturna"]["rejected"],
     }
     nll = diagnosis["negative_log_likelihood_on_satuRn_window"]
+    observed = result["empirical_pvalue"].to_numpy(float)
+    replay = empirical_pvalues(result["pvalue"], result["statistic"],
+                               EmpiricalNull(null["location"], null["scale"], 0))
+    valid = bool(np.all((observed >= 0) & (observed <= 1)))
     discrepancy_checks = {
+        "D2: returned empirical p-values within 1e-6 absolute error of satuRn":
+            valid and quantities["empirical_pvalue"]["max_absolute_error"] <= 1e-6,
+        "D2: returned empirical p-values match Saturna's fitted null":
+            bool(np.allclose(observed, replay, rtol=1e-12, atol=0)),
+        "D2: returned empirical FDR matches independent BH adjustment":
+            valid and bool(np.allclose(result["empirical_fdr"],
+                                       false_discovery_control(observed, method="bh"),
+                                       rtol=1e-12, atol=0)),
         "D1: rejection is a zero-dispersion error on an uninformative transcript":
             sensitivity["saturna"].get("zero_dispersion_on_uninformative_transcript", False),
         "D2: every quantity except empirical_pvalue within pre-registered tolerance": all(

@@ -56,7 +56,17 @@ rows <- sort(unlist(selected, use.names = FALSE))
 print(c(mapped = sum(!is.na(mapping)), expressed = sum(pass),
         transcripts = length(rows), genes = length(selected)))
 stopifnot(length(rows) == 46688L, length(selected) == 10671L, sum(pass) == 53304L)
-out <- data.frame(transcript_id = rownames(x)[rows], gene_id = unname(mapping[rows]),
-                  x[rows, ], check.names = FALSE)
-write.csv(out, file("counts.csv"), row.names = FALSE)
+# Write 17 significant digits so both tools read the same doubles, then verify the round trip.
+values <- x[rows, , drop = FALSE]
+ids <- c(rownames(values), unname(mapping[rows]))
+stopifnot(!any(grepl("[,\"\n]", ids)))
+text <- matrix(sprintf("%.17g", values), nrow(values), dimnames = dimnames(values))
+out <- data.frame(transcript_id = rownames(values), gene_id = unname(mapping[rows]),
+                  text, check.names = FALSE)
+write.csv(out, file("counts.csv"), row.names = FALSE, quote = FALSE)
+written <- read.csv(file("counts.csv"), check.names = FALSE, colClasses = "character")
+stopifnot(identical(written$transcript_id, rownames(values)),
+          identical(unname(as.matrix(written[, colnames(values)])), unname(text)),
+          identical(matrix(as.numeric(as.matrix(written[, colnames(values)])), nrow(values)),
+                    unname(values)))
 write.csv(data.frame(sample_id = samples$GEO, design), file("design.csv"), row.names = FALSE)

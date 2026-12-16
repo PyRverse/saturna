@@ -44,14 +44,23 @@ to gene_id mapping. Exclude missing and multiply mapped transcript IDs. Require
 at least 10 counts in at least three samples, then at least two retained
 isoforms per gene and retained gene totals of at least 10 in every sample.
 Exclude entire genes if any isoform has within-line usage range at most 1e-10
-in both groups, to avoid zero residual dispersion. Preserve source order.
-The 232,530 rows map uniquely. There are 53,304 expressed rows and the final
-matrix has 46,688 transcripts from 10,671 genes by six samples.
+in both groups. Usage here is the raw retained count divided by the retained
+gene total. This is a conservative, data-defined exclusion aimed at
+perfectly explained isoforms. It does not reproduce Saturna's zero-dispersion
+condition exactly, because Saturna fits (y + 1) / (T + 2) for count y and gene
+total T: it can remove genes Saturna could fit, and it is not a proof that
+every retained gene has positive dispersion. Preserve source order.
+In the documented run, all 232,530 count rows mapped uniquely; the checker
+prints this number but does not enforce it. It enforces 53,304 expressed rows
+and a final matrix of 46,688 transcripts from 10,671 genes by six samples.
+The checker writes counts.csv with 17 significant digits and verifies that
+reading it back returns the same doubles.
 
 Use an intercept and HCC827 indicator with contrast (0, 1), four residual df.
 Treat the three cultures per line as independent. Passage, technical differences
 and line-specific genetics may contribute to differences. Do not extrapolate
-to patients. Use identical inputs and independent bulk fits, default nonrobust
+to patients. Use identical inputs: both tools read the written counts.csv and
+design.csv. Use independent bulk fits, default nonrobust
 moderation, no trend, and empirical correction in Saturna and satuRn 1.20.0
 (R 4.6.1, limma 3.68.4, locfdr 1.1.8). Record exact revisions and warnings.
 
@@ -66,7 +75,8 @@ differences below 1e-5. Apply BH over all retained transcripts per probability
 family. Require identical rejection sets at adjusted p < 0.05. Report every
 failure, nearest margins and discordant IDs. No post hoc replacement criterion.
 
-Empirical coverage requires at least one R rejection and an R adjusted value
-on each side of 0.05 within 0.005, inclusive of the outer bounds. Report
+Empirical coverage requires both of the following R empirical BH-adjusted
+values: at least one in [0.045, 0.05), which is also a rejection, and at least
+one in [0.05, 0.055]. Report
 counts, closest distances and identities even if agreement is trivial. If
 uninformative, keep coverage open and propose a new reviewed protocol.

@@ -30,3 +30,13 @@ def test_archive_rejects_untracked_inputs():
 def test_metadata_rejects_local_paths(path):
     with pytest.raises(ValueError, match="Machine-specific"):
         check_files({"METADATA": path}, {"METADATA": None})
+
+
+def test_short_local_paths_are_not_markers():
+    markers = runpy.run_path(str(ROOT / "scripts/check_distributions.py"))["local_paths"](
+        "/", "/src", "/srv/build/saturna"
+    )
+    assert markers == {b"/srv/build/saturna"}
+    check_files({"NOTICE.md": b"see /src/saturna and /"}, {"NOTICE.md": None}, markers)
+    with pytest.raises(ValueError, match="Machine-specific"):
+        check_files({"NOTICE.md": b"/srv/build/saturna/x"}, {"NOTICE.md": None}, markers)

@@ -8,9 +8,22 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+USER_PATH = re.compile(rb"(?:/(?:home|Users)/|[A-Za-z]:\\Users\\)[^/\\\s]+")
 
 
-def check_files(files, expected):
+def local_paths(*paths):
+    """Return specific local directories to search for; skip short ones such as / or /src."""
+    markers = set()
+    for path in paths:
+        path = Path(path)
+        if len(path.parts) >= 3:
+            markers.add(bytes(path))
+    return markers
+
+
+def check_files(files, expected, markers=None):
+    if markers is None:
+        markers = local_paths(ROOT, Path.home())
     if files.keys() != expected.keys():
         raise ValueError(
             f"Missing: {expected.keys() - files.keys()}, "
@@ -20,11 +33,7 @@ def check_files(files, expected):
         source = expected[name]
         if source and content != (ROOT / source).read_bytes():
             raise ValueError(f"Content differs from checkout in {name}")
-        if (
-            bytes(ROOT) in content
-            or bytes(Path.home()) in content
-            or re.search(rb"(?:/(?:home|Users)/|[A-Za-z]:\\Users\\)[^/\\\s]+", content)
-        ):
+        if any(marker in content for marker in markers) or USER_PATH.search(content):
             raise ValueError(f"Machine-specific path in {name}")
 
 

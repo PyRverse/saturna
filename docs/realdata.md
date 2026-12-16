@@ -2,9 +2,12 @@
 
 This is Saturna's first real-data benchmark. It compares Saturna with the genuine
 satuRn 1.20.0 reference on a public bulk RNA-seq experiment, using identical
-transcript filtering, gene mapping, design, and contrast. The generated report is
-[reports/validated/pasilla.md](../reports/validated/pasilla.md); the benchmark
-code and committed inputs and outputs are in [benchmarks/pasilla](../benchmarks/pasilla).
+transcript filtering, gene mapping, design, and contrast. The original archived
+report is [reports/validated/pasilla.md](../reports/validated/pasilla.md). The
+run with the current regression gate is archived separately as
+[reports/validated/pasilla-gate-2026-12-16.md](../reports/validated/pasilla-gate-2026-12-16.md).
+The benchmark code and committed inputs and outputs are in
+[benchmarks/pasilla](../benchmarks/pasilla).
 
 **Outcome.** All fit and regular-test quantities agree within the synthetic
 suite's tolerances (maximum relative error 7.9e-11). Calls are identical at FDR
@@ -159,13 +162,21 @@ failed one with the D2 checks:
 - both nulls reach the same likelihood within 1e-8.
 
 The current gate also checks the returned empirical p-values directly. The
-historical and Linux runs had maximum absolute errors of 5.01e-7 and 5.06e-7.
-A post hoc ceiling of 1e-6 allows some optimizer variation on this dataset.
+historical and Linux runs had maximum absolute errors of 5.01e-7 and 5.06e-7
+and maximum relative errors of 1.106e-5 and 1.114e-5. Post hoc ceilings of
+1e-6 absolute and 2e-5 relative allow some optimizer variation on this dataset.
+The relative ceiling matters in the tail: at the smallest empirical p-value
+(3.7e-4) a 0.2% error stays below the absolute ceiling, and the tests check
+that the relative ceiling rejects it.
 Each value must be in [0, 1] and match a replay using Saturna's own fitted
 null. SciPy independently recomputes BH from the returned values. Both internal
 comparisons use a relative tolerance of 1e-12 and zero absolute tolerance.
-These checks were added after the archived report. The original tolerances
-and recorded failure remain unchanged.
+These checks were added after the original archived report, which does not
+list them. The original tolerances and recorded failure remain unchanged.
+The Linux run with all current checks is archived as
+reports/validated/pasilla-gate-2026-12-16.md (and .json): pre-registered
+criteria FAIL with 386 empirical p-values outside the original tolerance, and
+the regression gate PASS.
 
 The report shows both the pre-registered outcome (FAIL) and the gate outcome
 (PASS).

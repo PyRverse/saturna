@@ -32,6 +32,10 @@ EMPIRICAL_TOLERANCE = {"rtol": 3e-6, "atol": 3e-8}
 FDR_THRESHOLD = 0.05
 SECONDARY_THRESHOLDS = (0.01, 0.10)
 NULL_PARAMETER_TOLERANCE = 1e-5  # locfdr's locmle stops at a 1e-5 Newton step
+NULL_LIKELIHOOD_TOLERANCE = 1e-8
+# Post hoc ceilings for returned empirical p-values, chosen after the archived run.
+EMPIRICAL_ABSOLUTE_CEILING = 1e-6
+EMPIRICAL_RELATIVE_CEILING = 2e-5
 CONTRAST = [0, 1, 0]
 QUANTITIES = {  # Saturna name: (satuRn column, tolerance)
     "coef_intercept": ("coef_intercept", REGULAR_TOLERANCE),
@@ -268,13 +272,17 @@ def write_markdown(report: dict, path: Path) -> None:
     d = report["empirical_null_diagnosis"]
     replay = d["replay_with_satuRn_null"]
     nll = d["negative_log_likelihood_on_satuRn_window"]
+    nll_difference = nll["satuRn"] - nll["saturna"]
+    nll_status = ("within" if abs(nll_difference) < NULL_LIKELIHOOD_TOLERANCE
+                  else "outside")
     lines += [
         "", f"Empirical-null differences: location {d['location_difference']:.3g}, scale "
         f"{d['scale_difference']:.3g}. Saturna's empirical-p formula evaluated with satuRn's "
         f"fitted null reproduces satuRn's empirical p-values with maximum relative error "
         f"{replay['max_relative_error']:.3g}. Negative log-likelihood on satuRn's final "
         f"truncation window: Saturna {nll['saturna']:.17g}, satuRn {nll['satuRn']:.17g} "
-        f"(difference {nll['satuRn'] - nll['saturna']:.3g}, at floating-point resolution)."]
+        f"(difference {nll_difference:.3g}, {nll_status} the "
+        f"{NULL_LIKELIHOOD_TOLERANCE:g} likelihood check)."]
     s = report["unrestricted"]
     u, shared = s["satuRn_uninformative"], s["satuRn_shared_transcripts_primary_vs_unrestricted"]
     lines += [
@@ -341,7 +349,11 @@ def main() -> None:
     valid = bool(np.all((observed >= 0) & (observed <= 1)))
     discrepancy_checks = {
         "D2: returned empirical p-values within 1e-6 absolute error of satuRn":
-            valid and quantities["empirical_pvalue"]["max_absolute_error"] <= 1e-6,
+            valid and quantities["empirical_pvalue"]["max_absolute_error"]
+            <= EMPIRICAL_ABSOLUTE_CEILING,
+        "D2: returned empirical p-values within 2e-5 relative error of satuRn (post hoc)":
+            valid and quantities["empirical_pvalue"]["max_relative_error"]
+            <= EMPIRICAL_RELATIVE_CEILING,
         "D2: returned empirical p-values match Saturna's fitted null":
             bool(np.allclose(observed, replay, rtol=1e-12, atol=0)),
         "D2: returned empirical FDR matches independent BH adjustment":
@@ -358,7 +370,7 @@ def main() -> None:
             max(diagnosis["location_difference"], diagnosis["scale_difference"])
             < NULL_PARAMETER_TOLERANCE,
         "D2: both nulls reach the same likelihood on satuRn's final window (within 1e-8)":
-            abs(nll["saturna"] - nll["satuRn"]) < 1e-8,
+            abs(nll["saturna"] - nll["satuRn"]) < NULL_LIKELIHOOD_TOLERANCE,
     }
     gate = {name: ok for name, ok in criteria.items() if name != "Every quantity within tolerance"}
     gate.update(discrepancy_checks)

@@ -61,11 +61,17 @@ def test_unrestricted_set_is_rejected_as_documented():
         compare.fit_dtu(*compare.load_inputs())
 
 
-@pytest.mark.parametrize("change", ["unchanged", "invert", "stale_fdr"])
+@pytest.mark.parametrize(
+    "change", ["unchanged", "invert", "stale_fdr", "tail_scale_0.2%", "tail_scale_0.3%"])
 def test_regression_gate_checks_returned_values(primary, monkeypatch, tmp_path, change):
     result = primary[0].copy()
     if change == "invert":
         result["empirical_pvalue"] = 1 - result["empirical_pvalue"]
+    elif change.startswith("tail_scale"):
+        # Perturb the smallest empirical p-value (about 3.7e-4) by 0.2% or 0.3%.
+        tail = result["empirical_pvalue"] < 5e-4
+        assert tail.sum() == 1
+        result.loc[tail, "empirical_pvalue"] *= 1.002 if change.endswith("0.2%") else 1.003
     elif change == "stale_fdr":
         # Inside the R tolerance, but inconsistent with the actual p-values.
         result.iloc[0, result.columns.get_loc("empirical_fdr")] -= 1e-8
@@ -79,6 +85,12 @@ def test_regression_gate_checks_returned_values(primary, monkeypatch, tmp_path, 
     checks = report["discrepancy_checks"]
     if change == "invert":
         assert not checks["D2: returned empirical p-values within 1e-6 absolute error of satuRn"]
+    if change.startswith("tail_scale"):
+        # The 0.2% error passes the absolute ceiling, so only the relative ceiling catches it.
+        absolute = checks["D2: returned empirical p-values within 1e-6 absolute error of satuRn"]
+        assert absolute == change.endswith("0.2%")
+        assert not checks[
+            "D2: returned empirical p-values within 2e-5 relative error of satuRn (post hoc)"]
     if change == "stale_fdr":
         assert report["primary"]["quantities"]["empirical_fdr"]["passed"]
         assert not checks["D2: returned empirical FDR matches independent BH adjustment"]

@@ -85,3 +85,39 @@ For this diagnostic, reference.R now stores unnamed null parameters and two
 interval bounds, so it no longer prints the data.frame warnings noted above.
 tests/test_mixtures.py exercises the trace without R on synthetic outputs
 whose fitted nulls differ only in location.
+
+## Acceptance criteria for #5
+
+| Criterion | Evidence |
+| --- | --- |
+| Seeded independent simulations covering all-null, mixed and weak signals and unequal gene totals | Frozen settings at the top of this document; `run.py` uses PCG64 seeds 64100–64323 and draws gene totals uniformly from 80 to 800 |
+| 499/500-test switch | `test_auto_switch_with_valid_bulk_transcripts` (499 transcripts with a three-isoform gene, 500 with only two-isoform genes and 500 with three-isoform genes) and `test_switch_counts_valid_tests_not_rows` (one missing p-value or statistic among 500 rows disables the fit) |
+| Replicates and uncertainty targets recorded before measuring | 24 replicates per condition, MCSE target ≤0.05, stated above and in the claim on #5 before the run |
+| R versus Python null location, scale, empirical tail probabilities and BH decisions | `run.py` output archived in [replicates.csv](replicates.csv); summary above. Location and scale errors below 4.1e-7, maximum empirical tail error 2.87e-8, all 43,200 BH decisions identical. Four BH values fail the original gate (#10) |
+| FDP and power with uncertainty, rejected fits retained | Scenario table above. All 72 fits completed, so no fits were rejected. Failed seeds are listed without replacement |
+| Deterministic degeneracy and extreme-tail tests | `test_extreme_pvalues_transform_and_degenerate_tails_are_rejected` (zero and underflowing p-values, all-zero and constant statistics) and `test_few_extreme_statistics_leave_the_null_fit_stable` (see below) |
+| Opt-in simulation command | `python benchmarks/mixtures/run.py`. CI runs only tests/test_mixtures.py |
+| Independent optimizer and NOTICE.md boundary | src/saturna/_empirical.py uses SciPy L-BFGS-B. reference.R calls satuRn's locfdr routine only in the installed R package. trace.py solves moment equations independently with SciPy |
+
+`test_few_extreme_statistics_leave_the_null_fit_stable` fits 2000 seeded
+normal statistics with location 0.1 and scale 1.1 (seeds 64600–64602).
+Adding statistics with |z| ≥ 10 or p = 0 leaves the fitted location, scale
+and observation count identical, because they are filtered before the fit.
+Adding five finite extremes between |z| = 6 and 9, all outside the
+second-stage window, moves location and scale by less than 2.5e-3 (observed
+at most 2.1e-3). That bound is about a tenth of the location's sampling SE.
+The same test confirms that 10% contamination at z = 5 exceeds the bound.
+
+## Limitations
+
+| Limitation | Consequence |
+| --- | --- |
+| Shared moderated statistics feed both estimators | Measures calibration only, not a full R fit or moderation |
+| Four BH values outside 3e-8 + 3e-6 relative (#10) | Original gate fails and stays failed. Decisions at 0.05 agree |
+| 24 replicates per condition | MCSE target met, but rare false discovery events cannot be excluded |
+| Null scenario had calls in one replicate only | Mean null FDP is driven by a single run |
+| Weak signal power is about 3% | Little information about power near the detection limit |
+| Mixed signal power saturates at 1 | No discrimination between tools at strong effects |
+| One design (two groups of four), three isoforms, 200 genes | No claims for other designs, isoform counts or sizes |
+| Robustness bound covers only a few extremes | Heavier contamination near the central window moves the fit more |
+| Simulated multinomial counts | Not evidence of biological FDR control |

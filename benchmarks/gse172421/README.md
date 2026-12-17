@@ -112,6 +112,8 @@ reference.py runs check.R itself, so `$work` then also holds counts.csv and
 design.csv. manifest.json records SHA-256 digests of all five external files,
 the committed scripts and outputs, and the uncompressed result tables.
 compare.py stops if any digest differs. It needs Python and the inputs, not R.
+The two compressed result tables are in Git but excluded from the source
+archive to keep it small, so run compare.py from a Git checkout.
 Four R runs of the protocol analysis and two of the post hoc analysis on
 R 4.6.1 (Ubuntu 24.04, reference BLAS, OpenBLAS LAPACK,
 `LC_ALL=C`) gave byte-identical result tables. Two compare.py runs (Python

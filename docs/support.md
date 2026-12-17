@@ -35,12 +35,11 @@ Remove such genes first; benchmarks/pasilla/prepare.py shows one rule.
 satuRn instead fits them with zero dispersion, and those zeros lower the
 moderation prior for every other transcript (see docs/realdata.md, D1).
 
-This alpha has synthetic numerical parity evidence and one independent-bulk
-real-data benchmark (pasilla, docs/realdata.md). A second benchmark
-(GSE172421) failed its protocol because Saturna rejects two divergent fits
-that satuRn returns, and its empirical coverage was uninformative. On that benchmark, regular
-outputs and calls match satuRn; empirical p-values differ by up to 1.1e-5
-relative. This is not comprehensive biological validation, a calibration
+This alpha has synthetic numerical parity evidence and two independent-bulk
+real-data benchmarks (docs/realdata.md). On pasilla, regular outputs and
+calls match satuRn; empirical p-values differ by up to 1.1e-5 relative.
+GSE172421 failed its protocol and is described under Known limitations
+below. This is not comprehensive biological validation, a calibration
 study, or a performance claim. Larger and more diverse real datasets
 (especially ones with empirical calls), single-cell validation, broader
 diagnostic coverage, and upstream-complete parity remain future work.
@@ -66,3 +65,27 @@ trace.csv) are retained. The maintainer decided on 2026-12-17 to document
 this as a known limitation without changing runtime code. The largest
 empirical BH difference observed across all 72 replicates was 1.96e-6. This
 is an observation on one simulation design, not a guaranteed bound.
+
+**GSE172421 real-data benchmark
+([#4](https://github.com/PyRverse/saturna/issues/4)).** The frozen protocol
+in benchmarks/gse172421/ fails. Saturna rejects two of 46,688 transcripts,
+CHM13_T0016629 and CHM13_T0062381, with "Fitted probabilities reached a
+numerical boundary". satuRn 1.20.0 returns divergent fits for both without a
+warning, with HCC827 coefficients of −3.07e15 and −5.15e14 and dispersions
+of 8.4e17 and 4.5e17. Rejecting a model that has not converged is
+Saturna's documented behavior (see Model failure above), so there are no
+Saturna statistics to compare under the protocol. A post hoc sensitivity
+run, chosen after this failure and not a gate, removed the two genes from
+both tools (46,682 transcripts). All coefficients, dispersions, the prior,
+moderated statistics, regular p-values and BH matched within the synthetic
+tolerances, and all decisions at 0.05 agreed. Empirical p-values failed the
+3e-8 + 3e-6 relative tolerance for 11,947 transcripts (maximum absolute
+error 1.01e-6, maximum relative error 2.03e-5). This is the same null-fit
+pattern as Pasilla discrepancy D2 (docs/realdata.md): with satuRn's null,
+Saturna's formula reproduces satuRn within 1.4e-15. Empirical coverage was
+uninformative. satuRn made no empirical calls (null scale 1.89), so
+empirical decisions near 0.05 remain untested on real data. That gap is
+deferred to a new reviewed protocol. The failing protocol result and the
+archived report (reports/validated/gse172421-2026-12-17.md) are retained.
+The maintainer decided on 2026-12-17 to document this as a known limitation
+without changing runtime code.

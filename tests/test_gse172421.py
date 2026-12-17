@@ -28,6 +28,10 @@ def _load_compare():
 
 
 compare = _load_compare()
+# The compressed R tables are kept in Git but excluded from the source archive.
+needs_reference = pytest.mark.skipif(
+    not (FOLDER / "reference/results.csv.gz").exists(),
+    reason="R reference tables are not distributed in the sdist; use a Git checkout")
 
 
 def _pair(n=800, seed=172421):
@@ -144,6 +148,7 @@ def test_coverage_rule_uses_half_open_and_closed_bounds():
     assert not compare.coverage(ids, np.array([0.1, 0.2, 0.3, 1]))["informative"]
 
 
+@needs_reference
 def test_committed_reference_is_consistent():
     manifest, _ = compare.verify_manifest()
     reference = compare.load_reference()
@@ -164,6 +169,7 @@ def test_committed_reference_is_consistent():
                                                 "counts.csv", "design.csv"}
 
 
+@needs_reference
 def test_inputs_must_match_the_manifest(tmp_path):
     for name in ("counts.csv", "design.csv"):
         (tmp_path / name).write_text("x\n")

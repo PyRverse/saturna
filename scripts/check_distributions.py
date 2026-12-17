@@ -37,8 +37,31 @@ def check_files(files, expected, markers=None):
             raise ValueError(f"Machine-specific path in {name}")
 
 
+# Tracked files intentionally left out of the source archive. They must also be
+# listed in [tool.hatch.build.targets.sdist] exclude in pyproject.toml.
+SDIST_EXCLUDED = (
+    "benchmarks/gse172421/reference/results.csv.gz",
+    "benchmarks/gse172421/reference/posthoc.csv.gz",
+)
+
+
+def sdist_sources(tracked, stem, pyproject, excluded=SDIST_EXCLUDED):
+    """Expected source archive members: tracked files minus the declared exclusions."""
+    configured = (pyproject.get("tool", {}).get("hatch", {}).get("build", {})
+                  .get("targets", {}).get("sdist", {}).get("exclude", []))
+    if sorted(configured) != sorted(excluded):
+        raise ValueError(f"sdist exclusions {configured} differ from expected {list(excluded)}")
+    missing = set(excluded) - set(tracked)
+    if missing:
+        raise ValueError(f"Excluded sdist files are not tracked: {sorted(missing)}")
+    sources = {f"{stem}/{path}": path for path in tracked if path and path not in excluded}
+    sources[f"{stem}/PKG-INFO"] = None
+    return sources
+
+
 def main():
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    project = pyproject["project"]
     stem = f"saturna-{project['version']}"
     artifacts = {
         path.name for path in (ROOT / "dist").iterdir() if path.name.endswith((".whl", ".tar.gz"))
@@ -46,8 +69,7 @@ def main():
     if artifacts != {f"{stem}.tar.gz", f"{stem}-py3-none-any.whl"}:
         raise ValueError(f"Expected only the current source and wheel builds, found {artifacts}")
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
-    sources = {f"{stem}/{path}": path for path in tracked if path}
-    sources[f"{stem}/PKG-INFO"] = None
+    sources = sdist_sources(tracked, stem, pyproject)
     with tarfile.open(ROOT / "dist" / f"{stem}.tar.gz") as archive:
         files = {}
         for member in archive:

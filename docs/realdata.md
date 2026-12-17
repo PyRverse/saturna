@@ -233,3 +233,18 @@ at 0.05. The two Python negative log-likelihoods on the same R window differ
 by less than 1e-11. This is consistent with numerical variation in the fitted
 null. The replay cannot separate effects of the optimizer, rounding in its
 inputs, library versions or platform. The original tolerance failure remains.
+
+## Second benchmark: GSE172421, 2026-12-17
+
+The frozen protocol and its run are in
+[benchmarks/gse172421](../benchmarks/gse172421/README.md). The archived report
+is [reports/validated/gse172421-2026-12-17.md](../reports/validated/gse172421-2026-12-17.md).
+**The protocol comparison failed.** Saturna rejects two of 46,688 transcripts
+because their quasi-binomial fits reach a numerical boundary. satuRn returns
+divergent fits for the same two transcripts without a warning, with
+coefficients near −1e15 and dispersions near 1e17. Empirical coverage was
+uninformative: satuRn's empirical null has scale 1.89 and makes no
+empirical calls. A post hoc sensitivity run without those two genes
+(not a gate) matched all regular quantities and the moderation prior within
+the synthetic tolerances, the null within 3.7e-6 and all decisions. As in
+Pasilla, 11,947 empirical p-values fell outside 3e-6 relative (maximum 2.03e-5).

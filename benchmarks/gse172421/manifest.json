@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generator": "Actual Rscript execution of check.R, excluded.R and satuRn.R",
+  "protocol": {
+    "files": [
+      "benchmarks/gse172421/README.md",
+      "benchmarks/gse172421/check.R"
+    ],
+    "last_commit_of_check_R": "fec4b4c6154ce5d9f25de7878928a02152a2edd7"
+  },
+  "data_origin": "GSE172421 Salmon counts from ChenLaboratory/DTE_DTU_workflow e7dab35 and CHM13 draft v2.0 annotation; see README.md",
+  "runtime": {
+    "R": "4.6.1",
+    "packages": {
+      "satuRn": "1.20.0",
+      "limma": "3.68.4",
+      "locfdr": "1.1.8",
+      "SummarizedExperiment": "1.42.0",
+      "jsonlite": "2.0.0"
+    }
+  },
+  "recipe": [
+    "python benchmarks/gse172421/reference.py <input dir> --rscript Rscript",
+    "python benchmarks/gse172421/compare.py --input <input dir> --output reports/latest/gse172421"
+  ],
+  "external_sha256": {
+    "counts.RDS": "2f853dde6d80c34f158a84e4cb51089e026c868c6bb3db0ad0dc9db084be68d1",
+    "targets.txt": "fc55eaecf51b503a7533ead2d0ed4fabfeba08bdf4b1a77955472bc7fb258915",
+    "chm13.gff3": "208916f524867f125d5372d57481dc0845f0a74fce9c1f39a0a5f8ea02732d98",
+    "counts.csv": "7bf9c0a3debfd781d327a33a1d345737124ab7da912b499bd6dc84841275c2be",
+    "design.csv": "5414e3b8683e9e9296f047501e328f25ac720db6d9a7ec2285bd7ae1a4b66f37"
+  },
+  "uncompressed_sha256": {
+    "reference/results.csv": "b50d243b674d169720ffdab08dbb843f08d5ae23167c443a062becf0e588d604",
+    "reference/posthoc.csv": "0540cb5dabccd68edc271e68da3a89e563f95de70f18218b3eb07a15c7501f1a"
+  },
+  "sha256": {
+    "check.R": "6f793f3e19b2a2be79632b1707ab57c0266b43aab080cfc34565ff724157005c",
+    "excluded.R": "2eab6880338863db586f5dab5a43c74260e569b94421e3b35c9814dead290484",
+    "satuRn.R": "1a7c2e9aa1513455e812904ef707bcb7800a836eb7eef2422b59a05085dee169",
+    "reference.py": "47bf5ad4ca8d55a39d20c1f5641d2878a3e8bb5266ca1836a6b43eea830e5d97",
+    "posthoc-genes.txt": "de9c393a9208d44848118945b2808c207c8838b501d209fa51945aaffc697756",
+    "reference/results.csv.gz": "d9a9c98f7bf1a202361b5c1bc5469525f08f93d21565eeba0f8be99d7b151b2a",
+    "reference/excluded.csv": "a1f8db86b9ad60cfda3bdd2303b69bd426e6182ff1d61d42296a283790f9c76b",
+    "reference/runtime.json": "f601e9fc85c134f62fd0814a46ee51ff55458dc2221ed590f06ade3f491f1c54",
+    "reference/posthoc.csv.gz": "3aa0496b7add85233d8ea96018703579879d91675a3206e20acc2d96887d573d",
+    "reference/posthoc.json": "a6391842a2091cf2ac4f71c919e13d2221a7139221e322dcc0215dabe724bb25",
+    "reference/rscript.log": "64bb1d1d4005aacfe0769c6e05e62a8144d78f3902cf45eeee15fe24069cbf16"
+  }
+}

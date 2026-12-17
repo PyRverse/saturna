@@ -46,10 +46,11 @@ the audit; no clean-room development claim is made. R fixtures execute the
 installed reference packages separately; neither R nor locfdr is a runtime
 dependency or bundled with Saturna.
 
-benchmarks/pasilla/satuRn.R repeats the estimation steps of satuRn's
-p.adjust_empirical in R so the fitted null can be reported. It calls the
-locfdr_locmle function installed with satuRn rather than copying it. The script
-is reference tooling and is not part of the Python package.
+benchmarks/pasilla/satuRn.R and benchmarks/gse172421/satuRn.R repeat the
+estimation steps of satuRn's p.adjust_empirical in R so the fitted null can be
+reported. They and benchmarks/mixtures/reference.R call the locfdr_locmle
+function installed with satuRn rather than copying it. These scripts are
+reference tooling and are not part of the Python package or wheel.
 
 The Saturna IRLS implementation uses standard grouped-binomial equations and
 matches R GLM initialization and stopping conventions. It is newly written
@@ -65,3 +66,14 @@ Brooks et al. (2011, Genome Research 21:193-202) for the modENCODE project. They
 are used under the ENCODE/modENCODE data release policy, which places no
 restrictions on use and asks users to cite the consortium. Only the filtering
 and reformatting described in benchmarks/pasilla/prepare.py were applied.
+
+benchmarks/gse172421 distributes no input data. It records download URLs,
+SHA-256 digests and processing scripts for the GSE172421 Salmon counts from
+ChenLaboratory/DTE_DTU_workflow (Chen Laboratory; see that repository's
+license) and the T2T CHM13 draft v2.0 annotation (T2T Consortium; see
+https://github.com/marbl/CHM13). Users obtain these inputs themselves under
+the GEO, workflow and T2T terms linked in benchmarks/gse172421/README.md. The
+committed outputs are satuRn statistics computed from them, with transcript
+and gene identifiers from the annotation. Please cite the original study
+(PubMed 37783886) and the workflow protocol (doi:10.1038/s41596-026-01443-w)
+when using these results.

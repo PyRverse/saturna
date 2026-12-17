@@ -44,6 +44,26 @@ benchmarks/pasilla/manifest.json hashes the source descriptor, scripts, inputs,
 and outputs; tests/test_pasilla.py and compare.py verify it. See
 docs/realdata.md.
 
+## Second real-data benchmark (GSE172421)
+
+benchmarks/gse172421 records a recipe, not data. Its inputs are the Salmon
+counts.RDS and targets.txt from ChenLaboratory/DTE_DTU_workflow at revision
+e7dab35ccfbd34a7f0e49a10305db8c67cd8a971 and the T2T CHM13 draft v2.0 gene
+annotation. check.R verifies all three SHA-256 digests before reading them.
+The counts are not committed. satuRn.R, excluded.R and reference.py were
+actually executed on 2026-12-17 with the runtime listed above. The committed
+outputs are satuRn statistics and transcript and gene identifiers.
+benchmarks/gse172421/manifest.json records hashes of the external inputs,
+scripts, compressed and uncompressed outputs. The two compressed result
+tables are kept in Git but excluded from the source archive.
+
+## Controlled mixtures
+
+benchmarks/mixtures simulates seeded multinomial counts in Python. reference.R
+applies satuRn's installed empirical correction to the same statistics.
+The archived replicates.csv and trace.csv come from runs with the runtime
+listed above; the seeds and settings are fixed in its README.
+
 ## Synthetic fixtures
 
 Covered inputs: 24 balanced transcripts, 24 transcripts with gene-specific zero

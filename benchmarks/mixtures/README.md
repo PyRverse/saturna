@@ -51,3 +51,37 @@ p.adjust_empirical emitted no warnings on any of the 72 inputs. Keep the
 original gate and investigate #10.
 These measurements isolate correction on shared inputs and do not validate
 a complete R fit or biological FDR control.
+
+## Calibration and BH diagnostic for #10
+
+Run `python benchmarks/mixtures/trace.py` from the repository root using
+the same pinned R environment. It replays the four archived failures and
+writes reports/latest/mixtures/trace.csv. It first stops unless each
+regenerated Python null matches the archived py_location and py_scale within
+1e-8. Exit 1 means an original BH threshold still fails. The [observed trace](trace.csv) uses zero-based
+transcript IDs and one-based ranks.
+
+| Seed | Transcript | Rank | Empirical p difference (Python − R) | Absolute BH error | Allowed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 64110 | 266 | 1 | 1.93e-9 | 1.158e-6 | 7.040e-7 |
+| 64201 | 40 | 9 | -1.79e-8 | 1.196e-6 | 1.162e-6 |
+| 64209 | 37 | 10 | 2.60e-8 | 1.557e-6 | 1.503e-6 |
+| 64216 | 82 | 2 | -4.23e-9 | 1.270e-6 | 1.082e-6 |
+
+In each case the transcript itself sets its adjusted value. Multiplication
+by 600/rank explains the discrepancy. With R's empirical p-values, Python
+reproduces BH within 1e-12 absolute. With R's null parameters, Python also
+reproduces both empirical probabilities and BH within 1e-12.
+
+The two second-stage intervals retain the same observations on the shared
+z scores. An independent SciPy solve equates the truncated normal's first
+two conditional moments to sample moments on each interval. The maximum
+parameter distance to the corresponding root was 9.49e-10 for Python and
+4.51e-7 for R. Changing intervals moved the root by at most 4.82e-8.
+This isolates optimizer differences without translating locfdr code. The
+original gate remains failed pending independent review.
+
+For this diagnostic, reference.R now stores unnamed null parameters and two
+interval bounds, so it no longer prints the data.frame warnings noted above.
+tests/test_mixtures.py exercises the trace without R on synthetic outputs
+whose fitted nulls differ only in location.

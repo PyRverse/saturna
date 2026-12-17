@@ -18,7 +18,8 @@ calibrate <- function(x) {
                                  d=first[1], s=first[2], Cov.in=cov)$mle
     stopifnot(max(abs(2*pnorm(-abs((z-mle[1])/mle[2]))-adj$pval))<1e-12,
               all(is.finite(adj$FDR)))
-    data.frame(id=x$id, location=mle[1], scale=mle[2], p=adj$pval, bh=adj$FDR)
+    data.frame(id=x$id, location=unname(mle[1]), scale=unname(mle[2]), p=adj$pval, bh=adj$FDR,
+               lower=unname(first[1]-width*first[2]), upper=unname(first[1]+width*first[2]))
 }
 for (path in list.files(root, "^input-", full.names=TRUE)) {
     out <- sub("input-", "ref-", basename(path))

@@ -1,6 +1,6 @@
 # Supported inputs and intentional boundaries
 
-| Area | In 0.1.0a1 | Boundary |
+| Area | In 0.1.0rc1 | Boundary |
 | --- | --- | --- |
 | Data | Dense transcripts × independent bulk samples | No single-cell claim, sparse matrices, quantifier import, or pseudo-replication |
 | Counts | Finite nonnegative numeric values, including fractional estimated counts | Missing, boolean, complex, negative and infinite values rejected |
@@ -35,7 +35,8 @@ Remove such genes first; benchmarks/pasilla/prepare.py shows one rule.
 satuRn instead fits them with zero dispersion, and those zeros lower the
 moderation prior for every other transcript (see docs/realdata.md, D1).
 
-This alpha has synthetic numerical parity evidence and two independent-bulk
+This release candidate has synthetic numerical parity evidence, controlled
+mixture simulations (benchmarks/mixtures/) and two independent-bulk
 real-data benchmarks (docs/realdata.md). On pasilla, regular outputs and
 calls match satuRn; empirical p-values differ by up to 1.1e-5 relative.
 GSE172421 failed its protocol and is described under Known limitations
@@ -43,6 +44,23 @@ below. This is not comprehensive biological validation, a calibration
 study, or a performance claim. Larger and more diverse real datasets
 (especially ones with empirical calls), single-cell validation, broader
 diagnostic coverage, and upstream-complete parity remain future work.
+
+## Outside this release
+
+These are not implemented or not supported in 0.1.0rc1. Do not rely on
+Saturna for them:
+
+- single-cell inference, pseudo-bulk aggregation or pseudo-replication;
+- repeated measures, block correlation, random effects, weights or offsets;
+- robust or trended limma moderation, missing-feature moderation;
+- multi-df omnibus tests, stageR or gene-level confirmatory testing,
+  correction across contrasts;
+- sparse or delayed arrays, SummarizedExperiment or other R containers,
+  formula parsing, quantifier import;
+- plotDTU or any plotting;
+- validated empirical decisions near a threshold on real data (open, #15);
+- statistical calibration or FDR-control guarantees beyond the controlled
+  mixture study, and any performance claim.
 
 ## Known limitations
 

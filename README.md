@@ -4,17 +4,23 @@
 models to transcript count matrices, moderates dispersion across transcripts,
 and tests numeric contrasts. The name is a short, pronounceable nod to satuRn.
 
-Version **0.1.0a1** is an early implementation for **independent bulk samples**.
-It reproduces a documented subset of satuRn 1.20.0 and runs without R. Genuine
+Version **0.1.0rc1** is a release candidate for **independent bulk samples**:
+quasi-binomial fits, moderated tests, BH and empirical calibration. It is not
+published to PyPI. It reproduces a documented subset of satuRn 1.20.0 and runs
+without R. Genuine
 R-generated fixtures cover model fitting, equal and unequal residual degrees of
 freedom, covariates, moderation, and empirical-null correction. This is a port
 with a bounded support contract, not a drop-in replacement for the entire R package.
 
+Install from a source checkout, either for development or as a built wheel:
+
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev]"          # development
+python -m build && python -m pip install dist/saturna-0.1.0rc1-py3-none-any.whl
 ```
 
-From the repository root, analyze the bundled synthetic dataset:
+The wheel contains only the package. The example data below are in the
+checkout. From the repository root, analyze the bundled synthetic dataset:
 
 ```python
 import pandas as pd
@@ -58,14 +64,20 @@ python -m build
 Tests compare against checked-in R outputs without requiring R. The [reference
 instructions](reference/README.md) explain regeneration.
 
-A [real-data benchmark](docs/realdata.md) compares Saturna with satuRn on the
-public pasilla knockdown experiment (10,003 transcripts, 7 independent bulk
-samples). Fit and regular-test outputs agree to within 7.9e-11 relative error,
+Two [real-data benchmarks](docs/realdata.md) compare Saturna with satuRn.
+On the pasilla knockdown experiment (10,003 transcripts, 7 independent bulk
+samples), fit and regular-test outputs agree to within 7.9e-11 relative error,
 and calls at FDR 0.05 are identical (293 transcripts). Empirical p-values differ
 by up to 1.1e-5 relative, because the independent empirical-null optimizer stops
-at a slightly different point. Genes whose transcripts quantified identically
+at a slightly different point. This fails the original empirical tolerance; a
+documented post hoc gate passes. Genes whose transcripts quantified identically
 must be filtered before using Saturna. Run it with
-`python benchmarks/pasilla/compare.py`. The [provenance and
+`python benchmarks/pasilla/compare.py`. The second benchmark (GSE172421,
+46,688 transcripts, six cultures) fails its frozen protocol: Saturna rejects two
+divergent fits that satuRn returns. Neither dataset produced empirical calls,
+so empirical decisions near a threshold are untested on real data (#15). See
+the [known limitations](docs/support.md#known-limitations) and the
+[release notes](docs/release-0.1.0rc1.md). The [provenance and
 license audit](docs/provenance.md) identify exact upstream sources and the separate
 empirical optimizer. [NOTICE.md](NOTICE.md) retains author and license notices.
 

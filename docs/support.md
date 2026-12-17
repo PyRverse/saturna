@@ -36,7 +36,9 @@ satuRn instead fits them with zero dispersion, and those zeros lower the
 moderation prior for every other transcript (see docs/realdata.md, D1).
 
 This alpha has synthetic numerical parity evidence and one independent-bulk
-real-data benchmark (pasilla, docs/realdata.md). On that benchmark, regular
+real-data benchmark (pasilla, docs/realdata.md). A second benchmark
+(GSE172421) failed its protocol because Saturna rejects two divergent fits
+that satuRn returns, and its empirical coverage was uninformative. On that benchmark, regular
 outputs and calls match satuRn; empirical p-values differ by up to 1.1e-5
 relative. This is not comprehensive biological validation, a calibration
 study, or a performance claim. Larger and more diverse real datasets

@@ -1,0 +1,27 @@
+$ Rscript --vanilla check.R
+     mapped   expressed transcripts       genes
+     232530       53304       46688       10671
+
+$ Rscript --vanilla excluded.R
+                                    rows
+                                  232530
+                   unmapped_or_ambiguous
+                                       0
+                        below_expression
+                                  179226
+isoform usage constant within both lines
+                                       7
+                                retained
+                                   46688
+retained gene total below 10 in a sample
+                                    1225
+                 single retained isoform
+                                    5384
+
+$ Rscript --vanilla satuRn.R
+null device
+          1
+
+$ Rscript --vanilla satuRn.R posthoc
+null device
+          1

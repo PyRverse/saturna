@@ -48,7 +48,8 @@ one adjusted value each. Maximum BH error was 1.97e-6 or less. R printed
 names were found from a short variable and have been discarded", raised
 because reference.R stores the named null parameters. satuRn's
 p.adjust_empirical emitted no warnings on any of the 72 inputs. Keep the
-original gate and investigate #10.
+original gate and investigate #10. The scope decision is recorded under
+[Known limitations](../../docs/support.md#known-limitations).
 These measurements isolate correction on shared inputs and do not validate
 a complete R fit or biological FDR control.
 

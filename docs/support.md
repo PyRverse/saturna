@@ -44,3 +44,25 @@ relative. This is not comprehensive biological validation, a calibration
 study, or a performance claim. Larger and more diverse real datasets
 (especially ones with empirical calls), single-cell validation, broader
 diagnostic coverage, and upstream-complete parity remain future work.
+
+## Known limitations
+
+**Empirical BH values in controlled mixtures
+([#10](https://github.com/PyRverse/saturna/issues/10)).** In the
+prespecified comparison in benchmarks/mixtures/ (#5), four empirical BH
+values fall outside the original 3e-8 absolute plus 3e-6 relative tolerance,
+one each at seeds 64110, 64201, 64209 and 64216 (absolute errors
+1.16e-6 to 1.56e-6). All empirical p-values pass their tolerance, and all
+43,200 BH decisions at 0.05 (72 replicates of 600 transcripts) agree with
+satuRn. benchmarks/mixtures/trace.py shows that each failing value is set
+by the transcript's own empirical p-value. When both tools are given the
+same null parameters, p-values and BH agree within 1e-12. The difference
+comes from where each optimizer stops on the same truncation interval.
+R's locmle stops 2.9e-7 to 4.5e-7 from the exact root of the truncated
+normal moment equations, Python's SciPy fit 8e-12 to 9.5e-10. The small
+p-value difference is multiplied by 600/rank in BH. The original gate and
+the failing archived results (benchmarks/mixtures/replicates.csv and
+trace.csv) are retained. The maintainer decided on 2026-12-17 to document
+this as a known limitation without changing runtime code. The largest
+empirical BH difference observed across all 72 replicates was 1.96e-6. This
+is an observation on one simulation design, not a guaranteed bound.

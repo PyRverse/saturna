@@ -6,9 +6,10 @@ from saturna import EmpiricalNullError, dtu
 from saturna._empirical import EmpiricalNull, empirical_pvalues, estimate_empirical_null
 
 
-@pytest.mark.parametrize("n", [499, 500])
-def test_auto_switch_with_valid_bulk_transcripts(n):
-    sizes = [2] * ((n - 3) // 2) + [3] if n % 2 else [2] * (n // 2)
+@pytest.mark.parametrize(("n", "three_isoform_genes"), [(499, 1), (500, 0), (500, 2)])
+def test_auto_switch_with_valid_bulk_transcripts(n, three_isoform_genes):
+    sizes = [3] * three_isoform_genes + [2] * ((n - 3 * three_isoform_genes) // 2)
+    assert sum(sizes) == n
     rng = np.random.default_rng(64099)
     x = np.column_stack([np.ones(8), np.repeat([0, 1], 4)])
     y = rng.poisson(100, size=(n, 8))
@@ -17,13 +18,38 @@ def test_auto_switch_with_valid_bulk_transcripts(n):
         with pytest.warns(UserWarning, match="Fewer than 500"):
             result = dtu(y, genes, x, [0, 1])
         assert result.empirical_pvalue.isna().all()
+        assert result.attrs["empirical_null"]["applied"] is False
+        with pytest.raises(EmpiricalNullError, match="at least 500 valid tests"):
+            dtu(y, genes, x, [0, 1], empirical=True)
     else:
         result = dtu(y, genes, x, [0, 1])
         assert np.isfinite(result.empirical_pvalue).all()
+        assert result.attrs["empirical_null"]["observations"] == n
+        disabled = dtu(y, genes, x, [0, 1], empirical=False)
+        assert disabled.empirical_pvalue.isna().all()
     assert np.isfinite(result.pvalue).sum() == n
 
 
-def test_extreme_tails_excluded_from_fit_but_transformed():
+def test_switch_counts_valid_tests_not_rows():
+    rng = np.random.default_rng(64098)
+    z = rng.normal(0, 1, 500)
+    p, t = 2 * norm.sf(np.abs(z)), -z
+    assert estimate_empirical_null(p, t).observations == 500
+    for missing in (np.nan, np.inf):
+        p_missing = p.copy()
+        p_missing[0] = missing
+        with pytest.raises(EmpiricalNullError, match="at least 500 valid tests"):
+            estimate_empirical_null(p_missing, t)
+    t_missing = t.copy()
+    t_missing[0] = np.nan
+    with pytest.raises(EmpiricalNullError, match="at least 500 valid tests"):
+        estimate_empirical_null(p, t_missing)
+
+
+def test_extreme_pvalues_transform_and_degenerate_tails_are_rejected():
+    # Transformation only: under the standard null the empirical p-values equal
+    # the regular ones, including zero and underflowing tails. Fit stability is
+    # tested separately below.
     p = np.array([0, 1e-250, 2 * norm.sf(11), 1.0])
     observed = empirical_pvalues(p, np.ones(4), EmpiricalNull(0, 1, 500))
     np.testing.assert_allclose(observed, p, rtol=1e-11, atol=0)
@@ -31,6 +57,37 @@ def test_extreme_tails_excluded_from_fit_but_transformed():
         estimate_empirical_null(np.zeros(500), np.ones(500))
     with pytest.raises(EmpiricalNullError, match="central spread"):
         estimate_empirical_null(np.full(500, 0.25), np.ones(500))
+
+
+def _fit_signed(z):
+    z = np.asarray(z, dtype=float)
+    return estimate_empirical_null(2 * norm.sf(np.abs(z)), -z)
+
+
+@pytest.mark.parametrize("seed", [64600, 64601, 64602])
+def test_few_extreme_statistics_leave_the_null_fit_stable(seed):
+    z = np.random.default_rng(seed).normal(0.1, 1.1, 2000)
+    base = _fit_signed(z)
+    # |z| >= 10 and p = 0 (z = +-inf) are filtered before the fit, so the
+    # fitted null is exactly unchanged.
+    filtered = _fit_signed(np.r_[z, 11.0, -12.0, 40.0, -40.0])
+    assert (filtered.location, filtered.scale, filtered.observations) == (
+        base.location, base.scale, base.observations)
+    # Finite extremes inside the filter but far outside the truncation window
+    # change only the starting window and observation count. The bound below
+    # is a tenth of the sampling SE of the location (about 0.025 here).
+    extremes = np.array([6.0, -6.5, 7.0, 8.0, -9.0])
+    shifted = _fit_signed(np.r_[z, extremes])
+    width = 4.3 * np.exp(-0.26 * np.log10(shifted.observations)) * shifted.scale
+    assert np.all(np.abs(extremes - shifted.location) > width)
+    assert shifted.observations == base.observations + extremes.size
+    assert abs(shifted.location - base.location) < 2.5e-3
+    assert abs(shifted.scale - base.scale) < 2.5e-3
+    # Large contamination is not bounded the same way: 10% of statistics at
+    # z = 5 move the fit by more, so the stability claim is limited to a few.
+    contaminated = _fit_signed(np.r_[z, np.full(200, 5.0)])
+    assert abs(contaminated.location - base.location) > 2.5e-3 or (
+        abs(contaminated.scale - base.scale) > 2.5e-3)
 
 
 def test_archived_bh_failures_follow_rank_scaling():

@@ -156,7 +156,8 @@ def quantity_metrics(ids, actual, expected, tolerance) -> dict:
         "elements": int(expected.size), **tolerance, "passed": bool(close.all()),
         "outside_tolerance": int((~close).sum()),
         "max_absolute_error": float(np.nanmax(difference)),
-        "max_relative_error": float(np.nanmax(difference[nonzero] / np.abs(expected[nonzero]))),
+        "max_relative_error": float(np.nanmax(difference[nonzero] / np.abs(expected[nonzero])))
+        if nonzero.any() else None,
         "max_error_to_allowed": float(np.nanmax(difference / allowed)),
         "outside_ids": [str(x) for x in ids[~close]],
     }
@@ -198,7 +199,8 @@ def coverage(ids, r_empirical_fdr) -> dict:
     }
 
 
-def evaluate(result: pd.DataFrame, reference: pd.DataFrame, r_runtime: dict) -> dict:
+def evaluate(result: pd.DataFrame, reference: pd.DataFrame, r_runtime: dict,
+             *, coefficient="coef_HCC827") -> dict:
     """Apply the frozen protocol criteria to aligned Saturna and satuRn outputs."""
     ids = reference.index.to_numpy()
     same_order = list(result.index) == list(reference.index)
@@ -207,12 +209,16 @@ def evaluate(result: pd.DataFrame, reference: pd.DataFrame, r_runtime: dict) -> 
     if not same_order:  # nothing else can be compared row by row
         return {"criteria": {"Identical ordered transcript and gene IDs": False},
                 "passed": False}
-    r_columns = [c for c, _ in QUANTITIES.values()]
+    quantities_spec = QUANTITIES.copy()
+    if coefficient != "coef_HCC827":
+        del quantities_spec["coef_HCC827"]
+        quantities_spec[coefficient] = (coefficient, REGULAR_TOLERANCE)
+    r_columns = [c for c, _ in quantities_spec.values()]
     r_finite = bool(np.isfinite(reference[r_columns].to_numpy(float)).all())
-    py_finite = bool(np.isfinite(result[list(QUANTITIES)].to_numpy(float)).all())
+    py_finite = bool(np.isfinite(result[list(quantities_spec)].to_numpy(float)).all())
     quantities = {name: quantity_metrics(ids, result[name].to_numpy(float),
                                          reference[column].to_numpy(float), tolerance)
-                  for name, (column, tolerance) in QUANTITIES.items()}
+                  for name, (column, tolerance) in quantities_spec.items()}
     prior_py = result.attrs["moderation_prior"]
     prior = {key: {"saturna": prior_py[key], "satuRn": r_runtime[f"prior_{key}"],
                    "passed": bool(_close(prior_py[key], r_runtime[f"prior_{key}"],
@@ -296,8 +302,10 @@ def _agreement_lines(e: dict) -> list[str]:
               "Max error / allowed | rtol | atol |",
               "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for name, m in e["quantities"].items():
+        relative = m["max_relative_error"]
+        relative_text = "n/a" if relative is None else f"{relative:.3g}"
         lines.append(f"| {name} | {m['passed']} | {m['outside_tolerance']} | "
-                     f"{m['max_absolute_error']:.3g} | {m['max_relative_error']:.3g} | "
+                     f"{m['max_absolute_error']:.3g} | {relative_text} | "
                      f"{m['max_error_to_allowed']:.3g} | {m['rtol']:.0e} | {m['atol']:.0e} |")
     lines += ["", "| Quantity | Saturna | satuRn | Absolute difference |",
               "| --- | ---: | ---: | ---: |"]

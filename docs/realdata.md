@@ -269,8 +269,13 @@ inputs, substituting only Saturna's fitted scale produced 1,514 misses
 and substituting only its location produced none. No observed decision
 changed. The controlled crossing in the replay is synthetic.
 
-## Ordered GTEx contrasts, protocol only
+## GTEx v8 heart comparison, 2026-12-21
 
-The [next protocol](../benchmarks/gtex-sequence/README.md) fixes three
-contrasts and their order. satuRn's results alone decide which one is used.
-No model has been fitted to them, and coverage remains open.
+The [ordered protocol](../benchmarks/gtex-sequence/README.md) fixed three
+contrasts and used satuRn's results alone to choose one. The first qualified.
+On [atrial appendage versus left ventricle](../benchmarks/gtex-sequence/results.md)
+(37,870 transcripts, 48 donors), R had 22 empirical BH values in
+[0.045, 0.05) and 27 in [0.05, 0.055]. Both tools made the same 3,113 regular
+and 270 empirical calls. **The numerical comparison failed**: 1,692 empirical
+p-values and 4,379 empirical BH values exceeded their unchanged budgets, by at
+most 2.96 times. This covers decisions near 0.05 on one real contrast.

@@ -21,6 +21,11 @@ No tag or package has been published. Evidence and sign-off are in
 - Known limitations in docs/support.md for #10 (PR #13) and GSE172421 (PR #16).
 - Release notes, this changelog and an out-of-scope list in docs/support.md.
 
+- GTEx v8 studies for empirical BH coverage (#15): artery screen (PR #19,
+  stopped), skin comparison (PR #21, no coverage) and an ordered protocol
+  (PR #24) whose heart contrast covers both sides of 0.05. All calls match
+  satuRn there. The empirical numerical budgets fail and are retained.
+
 ### Changed
 - Version 0.1.0a1 to 0.1.0rc1 in pyproject.toml and saturna.__version__.
 - Transcript rows are grouped by gene once per fit (PR #1). Output and row

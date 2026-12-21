@@ -248,3 +248,9 @@ empirical calls. A post hoc sensitivity run without those two genes
 (not a gate) matched all regular quantities and the moderation prior within
 the synthetic tolerances, the null within 3.7e-6 and all decisions. As in
 Pasilla, 11,947 empirical p-values fell outside 3e-6 relative (maximum 2.03e-5).
+
+## GTEx v8 regular screen, 2026-12-20
+
+The [artery contrast](../benchmarks/gtex-v8/results.md) failed the
+prespecified regular z scale screen (1.4623, required below 1.3).
+The protocol stopped before empirical calibration. Coverage remains open.

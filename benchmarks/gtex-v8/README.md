@@ -10,7 +10,7 @@ choice guarantees empirical BH values near 0.05.
 
 ## Pin the public inputs
 
-Use the GTEx Consortium's [v8 release](https://gtexportal.org/home/datasets/)
+Use the GTEx Consortium's [data portal](https://gtexportal.org/) for v8
 and cite the [GTEx atlas](https://doi.org/10.1126/science.aaz1776).
 Fetch the RSEM transcript expected counts and sample attributes in a new
 external directory. Allow space for a 4.67 GB compressed matrix. Verify

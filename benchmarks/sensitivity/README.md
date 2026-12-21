@@ -85,6 +85,24 @@ the R replay, measured at the originally failing row.
 | 64209 | 37 | 10 | +2.064e-7 | +1.351e-6 | 0.472029 (9) |
 | 64216 | 82 | 2 | −4.285e-7 | −8.416e-7 | 0.191750 (1) |
 
+## A separate refit can drift
+
+Two minimum-dependency CI jobs on the same code disagreed on whether
+a fresh skin fit reproduced the archived Python pair within 1e-8. The
+[local minimum-dependency run](minimum-refit.json) reproduced the larger
+difference twice. Its location shifted by −2.564e-8 and its scale by
+−8.971e-9. The refit gave 1,559 BH misses, including 63 new misses and
+11 previously failing rows now within budget. The largest error was
+3.529e-6. The same one empirical call remained. These runs do not
+isolate which dependency or platform detail accounts for the variation.
+
+To reproduce the check, run the skin command below without `--mixtures`
+with NumPy 1.26.0, SciPy 1.12.0 and pandas 2.1.0 on Python 3.11.18.
+Compare the `sha256`, `stages` and `refit` sections of the skin result.
+The refit criterion remains 1e-8 absolute per parameter. A mismatch
+produces **exit 2** after writing the measurements. The frozen pair
+still reproduces all 1,507 original misses on these dependencies.
+
 ## Reproduce
 
 Use a Git checkout with the development dependencies. The archived run
@@ -101,10 +119,10 @@ python -m pytest -q tests/test_sensitivity.py
 python -m benchmarks.sensitivity.replay --mixtures
 ```
 
-Omit `--mixtures` for skin alone. The benchmark exits 1 in either
-mode for the retained discrepancies. Check the printed counts and the
-new outputs in `reports/latest/sensitivity/`. The archived joint run
-produced the following SHA-256 digests.
+Omit `--mixtures` for skin alone. With the archived dependencies the
+benchmark exits 1 in either mode for the retained discrepancies. Check
+the printed counts and the new outputs in `reports/latest/sensitivity/`.
+The archived joint run produced the following SHA-256 digests.
 
 ```text
 eadc50e44c4080ab0a8f09d55f3d9503e32fe0bbba67cfe35138ca67108bad2e  failures.csv
@@ -117,8 +135,10 @@ eadc50e44c4080ab0a8f09d55f3d9503e32fe0bbba67cfe35138ca67108bad2e  failures.csv
   loader checks the original digests, ordered IDs, regular tolerances and
   [failed ID list](../../reports/validated/gtex-skin-2026-12-21.json).
   The mixture replay regenerates shared regular inputs and checks the
-  archived fits, maxima and failed IDs. Python refits must reproduce
-  archived parameters within 1e-8 before using the archived pair for swaps.
+  archived fits, maxima and failed IDs. The swaps always use the archived
+  final pairs. The separate `refit` check uses a fresh Python fit on the
+  same regular inputs. The windows come from this run's first-stage fits,
+  with both frozen second-stage pairs evaluated on each window.
 - `selection.csv` gives both inclusion masks per stage in input order.
   Hash the selected UTF-8 IDs joined by LF without a final newline.
   Reconstruct the initial windows from each regular table using the

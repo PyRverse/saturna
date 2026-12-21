@@ -61,8 +61,14 @@ def test_stale_regular_data_rejected(tmp_path):
     not (replay.BENCHMARKS / "gtex-skin/archive/results.csv.gz").exists(), reason="Git archive only"
 )
 def test_skin_reproduces_archived_failures_and_separates_scale(tmp_path):
-    assert replay.run(tmp_path, mixtures=False) == 1
+    status = replay.run(tmp_path, mixtures=False)
     result = json.loads((tmp_path / "summary.json").read_text())["skin"]
+    # Refitting can drift on a different platform. The frozen pair must still
+    # reproduce the exact archived comparison and the drift must fail separately.
+    second = result["stages"]["second"]
+    delta = np.max(np.abs(np.subtract(second["python_refit"], second["python_fit"])))
+    assert result["refit"]["passed"] == (delta <= 1e-8)
+    assert status == (2 if delta > 1e-8 else 1)
     rows = pd.read_csv(tmp_path / "failures.csv")
     assert len(rows) == 1507 and rows.driver.nunique() == 262
     assert result["worst_failure"]["driver"] == "ENST00000474413.5"
@@ -109,3 +115,13 @@ def test_archived_mixture_controls_retain_failures_and_shared_null_check():
         assert control["worst_failure"]["driver_rank"] == rank
         assert control["worst_failure"]["multiplier"] == 600 / rank
         assert not control["stages"]["second"]["selection_changes"]
+
+
+def test_refit_mismatch_keeps_its_own_failure_status():
+    # Observed minimum-dependency refit relative to the archived skin pair.
+    pair = (0.05870292482749805, 1.2503562065579554)
+    refit = (0.05870289918407312, 1.2503561975873163)
+    result = replay.check_refit(pair, refit)
+    assert not result["passed"]
+    assert result["max_error"] == pytest.approx(2.56434249e-8, abs=1e-15)
+    assert replay.check_refit(pair, pair)["passed"]

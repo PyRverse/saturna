@@ -1,6 +1,61 @@
 {
   "skin": {
     "n": 50862,
+    "refit": {
+      "max_error": 0.0,
+      "passed": true,
+      "comparison": {
+        "p_max": 2.576964211464805e-07,
+        "bh_max": 3.4405864054454227e-06,
+        "p_outside": 0,
+        "bh_outside": 1507,
+        "rank_changes": {
+          "ENST00000486263.1": [
+            8358,
+            8357
+          ],
+          "ENST00000533567.5": [
+            23931,
+            23930
+          ],
+          "ENST00000625161.1": [
+            8357,
+            8358
+          ],
+          "ENST00000530052.1": [
+            23930,
+            23931
+          ]
+        },
+        "driver_changes": {
+          "ENST00000301332.2": [
+            "ENST00000515388.1",
+            "ENST00000301332.2"
+          ]
+        },
+        "calls": 1,
+        "lost": [],
+        "gained": [],
+        "below": {
+          "value": 0.0445508153920761,
+          "ids": [
+            "ENST00000469435.1"
+          ]
+        },
+        "at_or_above": {
+          "value": 0.09724734691359467,
+          "ids": [
+            "ENST00000492125.1",
+            "ENST00000200453.5",
+            "ENST00000360787.8",
+            "ENST00000493100.1",
+            "ENST00000464592.5"
+          ]
+        }
+      },
+      "new_failures": [],
+      "resolved_failures": []
+    },
     "only_scale_failures": [
       "ENST00000479226.1",
       "ENST00000444415.7",
@@ -398,6 +453,30 @@
   },
   "64110": {
     "n": 600,
+    "refit": {
+      "max_error": 0.0,
+      "passed": true,
+      "comparison": {
+        "p_max": 2.912118223785676e-07,
+        "bh_max": 1.1576493458009818e-06,
+        "p_outside": 0,
+        "bh_outside": 1,
+        "rank_changes": {},
+        "driver_changes": {},
+        "calls": 0,
+        "lost": [],
+        "gained": [],
+        "below": null,
+        "at_or_above": {
+          "value": 0.2246512936341728,
+          "ids": [
+            "266"
+          ]
+        }
+      },
+      "new_failures": [],
+      "resolved_failures": []
+    },
     "only_scale_failures": [],
     "only_native_failures": [],
     "stages": {
@@ -637,6 +716,31 @@
   },
   "64201": {
     "n": 600,
+    "refit": {
+      "max_error": 0.0,
+      "passed": true,
+      "comparison": {
+        "p_max": 2.6259690960594995e-07,
+        "bh_max": 1.3760348908098408e-06,
+        "p_outside": 0,
+        "bh_outside": 1,
+        "rank_changes": {},
+        "driver_changes": {},
+        "calls": 0,
+        "lost": [],
+        "gained": [],
+        "below": null,
+        "at_or_above": {
+          "value": 0.1746394302809441,
+          "ids": [
+            "24",
+            "67"
+          ]
+        }
+      },
+      "new_failures": [],
+      "resolved_failures": []
+    },
     "only_scale_failures": [
       "24",
       "67"
@@ -888,6 +992,38 @@
   },
   "64209": {
     "n": 600,
+    "refit": {
+      "max_error": 0.0,
+      "passed": true,
+      "comparison": {
+        "p_max": 2.4564396217119366e-07,
+        "bh_max": 1.9611256568685675e-06,
+        "p_outside": 0,
+        "bh_outside": 1,
+        "rank_changes": {},
+        "driver_changes": {},
+        "calls": 0,
+        "lost": [],
+        "gained": [],
+        "below": null,
+        "at_or_above": {
+          "value": 0.4720301846032265,
+          "ids": [
+            "0",
+            "3",
+            "15",
+            "18",
+            "25",
+            "27",
+            "28",
+            "40",
+            "85"
+          ]
+        }
+      },
+      "new_failures": [],
+      "resolved_failures": []
+    },
     "only_scale_failures": [],
     "only_native_failures": [
       "37"
@@ -1185,6 +1321,30 @@
   },
   "64216": {
     "n": 600,
+    "refit": {
+      "max_error": 0.0,
+      "passed": true,
+      "comparison": {
+        "p_max": 3.1907556641286305e-07,
+        "bh_max": 1.2700936685150488e-06,
+        "p_outside": 0,
+        "bh_outside": 1,
+        "rank_changes": {},
+        "driver_changes": {},
+        "calls": 0,
+        "lost": [],
+        "gained": [],
+        "below": null,
+        "at_or_above": {
+          "value": 0.19174951193759662,
+          "ids": [
+            "60"
+          ]
+        }
+      },
+      "new_failures": [],
+      "resolved_failures": []
+    },
     "only_scale_failures": [],
     "only_native_failures": [
       "82"

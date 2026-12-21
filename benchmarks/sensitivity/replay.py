@@ -128,8 +128,6 @@ def fit_trace(ids, regular, r_regular, py_pair, r_pair, r_bounds):
     py_first = _truncated_normal_mle(z, *bounds, start)
     second = interval(py_first, width)
     refit = _truncated_normal_mle(z, *second, py_first)
-    # Use archived final parameters for the swaps, even if SciPy varies by platform.
-    np.testing.assert_allclose(refit, py_pair, rtol=0, atol=1e-8)
     lo, hi = r_bounds
     r_first = (lo + hi) / 2, (hi - lo) / (2 * r_width)
     stages, membership = {}, {}
@@ -150,6 +148,12 @@ def fit_trace(ids, regular, r_regular, py_pair, r_pair, r_bounds):
         )
     stages["second"]["python_refit"] = refit
     return stages, membership
+
+
+def check_refit(archived, refit):
+    """Keep the refit criterion separate from replay on the two frozen pairs."""
+    error = float(np.max(np.abs(np.subtract(archived, refit))))
+    return dict(max_error=error, passed=error <= 1e-8)
 
 
 def calibrate(regular, pair):
@@ -222,8 +226,17 @@ def diagnose(ids, regular, r_regular, py_pair, r_pair, r_bounds, r_p, r_bh):
     rows = failure_rows(ids, variants)
     native_failed = outside(variants["native"].q, r_bh)
     scale_failed = outside(variants["scale_only"].q, r_bh)
+    refit_pair = stages["second"]["python_refit"]
+    fresh = calibrate(regular, refit_pair)
+    fresh_failed = outside(fresh.q, r_bh)
     summary = dict(
         n=len(ids),
+        refit=dict(
+            **check_refit(py_pair, refit_pair),
+            comparison=compare(ids, fresh, variants["reference"]),
+            new_failures=ids[fresh_failed & ~native_failed].tolist(),
+            resolved_failures=ids[native_failed & ~fresh_failed].tolist(),
+        ),
         only_scale_failures=ids[scale_failed & ~native_failed].tolist(),
         only_native_failures=ids[native_failed & ~scale_failed].tolist(),
         stages=stages,
@@ -344,6 +357,12 @@ def run(out, mixtures=False):
         failed |= bool(
             native["p_outside"] or native["bh_outside"] or native["lost"] or native["gained"]
         )
+    drift = {
+        name: s["refit"]["max_error"] for name, s in summaries.items() if not s["refit"]["passed"]
+    }
+    if drift:
+        print("Refit outside 1e-8:", drift)
+        return 2
     return int(failed)
 
 

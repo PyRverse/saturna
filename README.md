@@ -74,8 +74,10 @@ documented post hoc gate passes. Genes whose transcripts quantified identically
 must be filtered before using Saturna. Run it with
 `python benchmarks/pasilla/compare.py`. The second benchmark (GSE172421,
 46,688 transcripts, six cultures) fails its frozen protocol: Saturna rejects two
-divergent fits that satuRn returns. Neither dataset produced empirical calls,
-so empirical decisions near a threshold are untested on real data (#15). See
+divergent fits that satuRn returns. Neither dataset produced empirical calls.
+On a later [GTEx heart contrast](benchmarks/gtex-sequence/results.md) both tools
+made the same 270 empirical calls, with 49 values within 10% of the 0.05
+threshold, but 4,379 empirical BH values exceeded the numerical tolerance. See
 the [known limitations](docs/support.md#known-limitations) and the
 [release notes](docs/release-0.1.0rc1.md). The [provenance and
 license audit](docs/provenance.md) identify exact upstream sources and the separate

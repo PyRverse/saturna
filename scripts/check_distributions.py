@@ -47,6 +47,8 @@ SDIST_EXCLUDED = (
     "benchmarks/gtex-skin/archive/excluded.csv.gz",
     "benchmarks/gtex-skin/archive/regular.csv.gz",
     "benchmarks/gtex-skin/archive/results.csv.gz",
+    "benchmarks/gtex-sequence/archive/heart/excluded.csv.gz",
+    "benchmarks/gtex-sequence/archive/heart/results.csv.gz",
 )
 
 

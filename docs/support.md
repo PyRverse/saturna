@@ -40,7 +40,8 @@ mixture simulations (benchmarks/mixtures/) and two independent-bulk
 real-data benchmarks (docs/realdata.md). On pasilla, regular outputs and
 calls match satuRn; empirical p-values differ by up to 1.1e-5 relative.
 GSE172421 failed its protocol and is described under Known limitations
-below. This is not comprehensive biological validation, a calibration
+below. Later GTEx comparisons, including one with 270 empirical calls, are
+in docs/realdata.md. This is not comprehensive biological validation, a calibration
 study, or a performance claim. Larger and more diverse real datasets
 (especially ones with empirical calls), single-cell validation, broader
 diagnostic coverage, and upstream-complete parity remain future work.
@@ -58,11 +59,21 @@ Saturna for them:
 - sparse or delayed arrays, SummarizedExperiment or other R containers,
   formula parsing, quantifier import;
 - plotDTU or any plotting;
-- validated empirical decisions near a threshold on real data (open, #15);
+- empirical decisions within about 1e-6 of a threshold, where the known
+  null-fit difference could change a call (see Known limitations);
 - statistical calibration or FDR-control guarantees beyond the controlled
   mixture study, and any performance claim.
 
 ## Known limitations
+
+**Empirical values on GTEx heart
+([#15](https://github.com/PyRverse/saturna/issues/15)).** All 3,113 regular
+and 270 empirical calls match satuRn, with 49 R empirical BH values within
+10% of 0.05. Still, 1,692 empirical p-values and 4,379 empirical BH values
+fall outside the original tolerance (at most 2.0e-6 absolute, 2.96 times the
+budget), because the two optimizers stop at slightly different null scales.
+The closest value was 2.1e-4 from the threshold. See
+[the results](../benchmarks/gtex-sequence/results.md).
 
 **Empirical BH values in controlled mixtures
 ([#10](https://github.com/PyRverse/saturna/issues/10)).** In the

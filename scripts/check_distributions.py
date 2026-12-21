@@ -44,6 +44,9 @@ SDIST_EXCLUDED = (
     "benchmarks/gse172421/reference/posthoc.csv.gz",
     "benchmarks/gtex-v8/archive/regular.csv.gz",
     "benchmarks/gtex-v8/archive/excluded.csv.gz",
+    "benchmarks/gtex-skin/archive/excluded.csv.gz",
+    "benchmarks/gtex-skin/archive/regular.csv.gz",
+    "benchmarks/gtex-skin/archive/results.csv.gz",
 )
 
 

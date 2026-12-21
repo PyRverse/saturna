@@ -254,3 +254,11 @@ Pasilla, 11,947 empirical p-values fell outside 3e-6 relative (maximum 2.03e-5).
 The [artery contrast](../benchmarks/gtex-v8/results.md) failed the
 prespecified regular z scale screen (1.4623, required below 1.3).
 The protocol stopped before empirical calibration. Coverage remains open.
+
+## GTEx v8 skin comparison, 2026-12-21
+
+The [skin screen and full comparison](../benchmarks/gtex-skin/results.md)
+used 48 new donors across 24 batches. The regular screen passed (1.2560).
+Both tools rejected the same 334 regular tests and one empirical test.
+The empirical BH budget failed for 1,507 transcripts. Neither required
+interval contained an R empirical BH value. Coverage remains open.

@@ -1,0 +1,15 @@
+{
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pandas": "3.1.2",
+  "transcripts": 50862,
+  "genes": 10798,
+  "passed": true,
+  "central": 50862,
+  "scale": 1.2560208579114396,
+  "flagged": [],
+  "regular_calls": 334,
+  "regular_sha256": "b46c5b30b09f9b7f3c3496dc083d31c6fc94dd65e6cbc945b2b262ed7a331ade",
+  "warnings": []
+}

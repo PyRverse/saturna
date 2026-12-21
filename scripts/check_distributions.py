@@ -42,6 +42,8 @@ def check_files(files, expected, markers=None):
 SDIST_EXCLUDED = (
     "benchmarks/gse172421/reference/results.csv.gz",
     "benchmarks/gse172421/reference/posthoc.csv.gz",
+    "benchmarks/gtex-v8/archive/regular.csv.gz",
+    "benchmarks/gtex-v8/archive/excluded.csv.gz",
 )
 
 

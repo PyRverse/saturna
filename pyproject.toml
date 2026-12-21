@@ -19,11 +19,13 @@ dev = ["pytest>=8,<10", "ruff>=0.12,<1", "build>=1.2,<2"]
 packages = ["src/saturna"]
 
 [tool.hatch.build.targets.sdist]
-# Large compressed R reference tables stay in Git but not in the source archive.
+# Large compressed benchmark tables stay in Git but not in the source archive.
 # scripts/check_distributions.py expects exactly these exclusions.
 exclude = [
   "benchmarks/gse172421/reference/results.csv.gz",
   "benchmarks/gse172421/reference/posthoc.csv.gz",
+  "benchmarks/gtex-v8/archive/regular.csv.gz",
+  "benchmarks/gtex-v8/archive/excluded.csv.gz",
 ]
 
 [tool.pytest.ini_options]

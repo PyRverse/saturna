@@ -1,0 +1,43 @@
+{
+  "heart": {
+    "counts.csv": "415ee2b4af827ca31c3e4a8ed855f2cdadc4b2aefa4ea8391d8fabeb194ceb76",
+    "design.csv": "8c07b32122d932642ccd25385ae64052fe1ca36ebc3f9e5dcd64398d349f4a78",
+    "excluded.csv": "c5d1cdb7056b76dba8ae62d33c3ea3acc0f0f7ea0fd7fb721db58cf3907a2daf",
+    "binary64": "6c65f6129bd03b17d1b8fa33320979cd360ada2cb731fe9550578f982c4f8d10",
+    "transcripts": 37870,
+    "genes": 9022,
+    "excluded": {
+      "constant": 2,
+      "expression": 152950,
+      "isoforms": 6395,
+      "total": 2107
+    }
+  },
+  "esophagus": {
+    "counts.csv": "f27210a69e6b3d84a9b3ea00ecba725f39689c54e099f361a0ef2a77885175b7",
+    "design.csv": "66e29ecbc4f0e99ae6482925deeb265e2a00db7362d7ac1f715098f3b8681574",
+    "excluded.csv": "64f9cd265ce9de91e2b3d61e454a6bb1afa97a0696dd20eba01f9bf1f59492fc",
+    "binary64": "ea15326af5ab1d453db2846cfaac17f220fc5009600cb1a47a36703ed6bcf104",
+    "transcripts": 40544,
+    "genes": 9375,
+    "excluded": {
+      "expression": 150697,
+      "isoforms": 6411,
+      "total": 1672
+    }
+  },
+  "muscle-heart": {
+    "counts.csv": "75eab9c3bf1ca6fadd65915e1004f02edad9d817326454c55eb33d6ce1ee0501",
+    "design.csv": "437946064c8533462fbf9e714d92719f102bf33bfaaf87a42de3ba615033bd31",
+    "excluded.csv": "601f5bf0b337618fb86de8c87893d78848b93ccdbcce30cf0cc9bf56dfae7718",
+    "binary64": "379feaf3680edcbcdb89957cc440b520cedcc70db1561fab1b810bd714a449d9",
+    "transcripts": 33210,
+    "genes": 8197,
+    "excluded": {
+      "constant": 2,
+      "expression": 158149,
+      "isoforms": 6041,
+      "total": 1922
+    }
+  }
+}

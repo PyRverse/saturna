@@ -39,14 +39,14 @@ def artery_donors(rows):
     return used
 
 
-def select(rows, excluded, n=N):
+def select(rows, excluded, n=N, sites=SITES):
     batches = defaultdict(lambda: ([], []))
     for sample, row in rows.items():
         site, batch = row["SMTSD"], row["SMGEBTCH"]
-        if site in SITES and batch and row["SMRIN"] and donor(sample) not in excluded:
+        if site in sites and batch and row["SMRIN"] and donor(sample) not in excluded:
             rin = Decimal(row["SMRIN"])
             if rin >= 7:
-                batches[batch][SITES.index(site)].append((sample, rin))
+                batches[batch][sites.index(site)].append((sample, rin))
     used = set(excluded)
     pairs = []
     for batch in sorted(batches, key=rank):

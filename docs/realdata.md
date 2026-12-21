@@ -268,3 +268,9 @@ traces the 1,507 BH failures to 262 distinct driving ranks. On fixed R
 inputs, substituting only Saturna's fitted scale produced 1,514 misses
 and substituting only its location produced none. No observed decision
 changed. The controlled crossing in the replay is synthetic.
+
+## Ordered GTEx contrasts, protocol only
+
+The [next protocol](../benchmarks/gtex-sequence/README.md) fixes three
+contrasts and their order. satuRn's results alone decide which one is used.
+No model has been fitted to them, and coverage remains open.

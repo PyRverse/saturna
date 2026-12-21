@@ -262,3 +262,9 @@ used 48 new donors across 24 batches. The regular screen passed (1.2560).
 Both tools rejected the same 334 regular tests and one empirical test.
 The empirical BH budget failed for 1,507 transcripts. Neither required
 interval contained an R empirical BH value. Coverage remains open.
+
+The [null sensitivity replay](../benchmarks/sensitivity/README.md)
+traces the 1,507 BH failures to 262 distinct driving ranks. On fixed R
+inputs, substituting only Saturna's fitted scale produced 1,514 misses
+and substituting only its location produced none. No observed decision
+changed. The controlled crossing in the replay is synthetic.

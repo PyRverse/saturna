@@ -51,7 +51,7 @@ numeric designs, continuous covariates, one numeric contrast per call, nonrobust
 moderation without a trend, and the two-stage central empirical-null likelihood.
 Single-cell inference, repeated-measure correlation, robust/trend moderation,
 stageR, sparse or delayed arrays, formulas, quantification, and plotting are outside
-this release. See the [support matrix](docs/support.md) and [methods](docs/methods.md).
+this release. See the [support matrix](https://github.com/PyRverse/saturna/blob/main/docs/support.md) and [methods](https://github.com/PyRverse/saturna/blob/main/docs/methods.md).
 
 ```bash
 python -m pytest
@@ -62,9 +62,9 @@ python -m build
 ```
 
 Tests compare against checked-in R outputs without requiring R. The [reference
-instructions](reference/README.md) explain regeneration.
+instructions](https://github.com/PyRverse/saturna/blob/main/reference/README.md) explain regeneration.
 
-Two [real-data benchmarks](docs/realdata.md) compare Saturna with satuRn.
+Two [real-data benchmarks](https://github.com/PyRverse/saturna/blob/main/docs/realdata.md) compare Saturna with satuRn.
 On the pasilla knockdown experiment (10,003 transcripts, 7 independent bulk
 samples), fit and regular-test outputs agree to within 7.9e-11 relative error,
 and calls at FDR 0.05 are identical (293 transcripts). Empirical p-values differ
@@ -75,13 +75,13 @@ must be filtered before using Saturna. Run it with
 `python benchmarks/pasilla/compare.py`. The second benchmark (GSE172421,
 46,688 transcripts, six cultures) fails its frozen protocol: Saturna rejects two
 divergent fits that satuRn returns. Neither dataset produced empirical calls.
-On a later [GTEx heart contrast](benchmarks/gtex-sequence/results.md) both tools
+On a later [GTEx heart contrast](https://github.com/PyRverse/saturna/blob/main/benchmarks/gtex-sequence/results.md) both tools
 made the same 270 empirical calls, with 49 values within 10% of the 0.05
 threshold, but 4,379 empirical BH values exceeded the numerical tolerance. See
-the [known limitations](docs/support.md#known-limitations) and the
-[release notes](docs/release-0.1.0rc1.md). The [provenance and
-license audit](docs/provenance.md) identify exact upstream sources and the separate
-empirical optimizer. [NOTICE.md](NOTICE.md) retains author and license notices.
+the [known limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) and the
+[release notes](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc1.md). The [provenance and
+license audit](https://github.com/PyRverse/saturna/blob/main/docs/provenance.md) identify exact upstream sources and the separate
+empirical optimizer. [NOTICE.md](https://github.com/PyRverse/saturna/blob/main/NOTICE.md) retains author and license notices.
 
 Saturna is distributed under **GPL-3.0-or-later**. Please credit the original
 [satuRn method and package](https://doi.org/10.18129/B9.bioc.satuRn) and

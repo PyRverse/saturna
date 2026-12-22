@@ -40,6 +40,8 @@ def check_files(files, expected, markers=None):
 # Tracked files intentionally left out of the source archive. They must also be
 # listed in [tool.hatch.build.targets.sdist] exclude in pyproject.toml.
 SDIST_EXCLUDED = (
+    "benchmarks/pasilla/reference/primary.csv",
+    "benchmarks/pasilla/reference/unrestricted.csv",
     "benchmarks/gse172421/reference/results.csv.gz",
     "benchmarks/gse172421/reference/posthoc.csv.gz",
     "benchmarks/gtex-v8/archive/regular.csv.gz",

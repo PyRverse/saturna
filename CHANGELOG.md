@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0rc1 (unreleased, 2026-12-17)
+## 0.1.0rc2
+
+Packaging metadata, platform tests and a self-contained README example.
+No statistical code changed. See [docs/release-0.1.0rc2.md](docs/release-0.1.0rc2.md).
+
+## 0.1.0rc1 (not published, 2026-12-17)
 
 Release candidate for independent bulk transcript usage: quasi-binomial fits,
 nonrobust limma moderation, moderated tests, BH and empirical calibration.

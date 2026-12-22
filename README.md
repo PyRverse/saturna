@@ -4,35 +4,47 @@
 models to transcript count matrices, moderates dispersion across transcripts,
 and tests numeric contrasts. The name is a short, pronounceable nod to satuRn.
 
-Version **0.1.0rc1** is a release candidate for **independent bulk samples**:
-quasi-binomial fits, moderated tests, BH and empirical calibration. It is not
-published to PyPI. It reproduces a documented subset of satuRn 1.20.0 and runs
-without R. Genuine
+Version **0.1.0rc2** is a release candidate for **independent bulk samples**:
+quasi-binomial fits, moderated tests, BH and empirical calibration. It
+reproduces a documented subset of satuRn 1.20.0 and runs without R. Genuine
 R-generated fixtures cover model fitting, equal and unequal residual degrees of
 freedom, covariates, moderation, and empirical-null correction. This is a port
-with a bounded support contract, not a drop-in replacement for the entire R package.
+with a bounded support contract, not a drop-in replacement for the entire R
+package. It has had no independent statistical review.
 
-Install from a source checkout, either for development or as a built wheel:
+## Install
+
+Python 3.11 or newer is required.
 
 ```bash
-python -m pip install -e ".[dev]"          # development
-python -m build && python -m pip install dist/saturna-0.1.0rc1-py3-none-any.whl
+python -m pip install saturna==0.1.0rc2
 ```
 
-The wheel contains only the package. The example data below are in the
-checkout. From the repository root, analyze the bundled synthetic dataset:
+## Quickstart
+
+This example simulates 300 genes with two transcripts each. The first 30 genes
+switch transcripts between conditions.
 
 ```python
+import numpy as np
 import pandas as pd
 from saturna import fit_dtu, test_dtu
 
-counts = pd.read_csv("datasets/empirical/counts.csv", index_col="transcript_id")
-gene_ids = counts.pop("gene_id")
-design = pd.read_csv("datasets/empirical/design.csv", index_col="sample_id")
+rng = np.random.default_rng(1)
+condition = np.repeat([0, 1], 4)
+usage = np.full((300, 8), 0.5)
+usage[:30, condition == 1] = 0.8
+total = rng.integers(200, 1000, size=(300, 8))
+first = rng.binomial(total, rng.beta(50 * usage, 50 * (1 - usage)))
 
-fit = fit_dtu(counts, gene_ids, design)
+genes = [f"gene{i}" for i in range(300)]
+transcripts = [f"{g}.{k}" for k in "ab" for g in genes]
+counts = pd.DataFrame(np.vstack([first, total - first]), index=transcripts)
+design = pd.DataFrame({"intercept": 1.0, "treated": condition})
+
+fit = fit_dtu(counts, genes * 2, design)
 result = test_dtu(fit, [0, 1])
-print(result.sort_values("empirical_fdr").head())
+print(result.sort_values("pvalue").head())
 print(result.attrs["empirical_null"])
 ```
 
@@ -53,7 +65,12 @@ Single-cell inference, repeated-measure correlation, robust/trend moderation,
 stageR, sparse or delayed arrays, formulas, quantification, and plotting are outside
 this release. See the [support matrix](https://github.com/PyRverse/saturna/blob/main/docs/support.md) and [methods](https://github.com/PyRverse/saturna/blob/main/docs/methods.md).
 
+## Development
+
+From a source checkout:
+
 ```bash
+python -m pip install -e ".[dev]"
 python -m pytest
 python -m ruff check .
 python scripts/parity_report.py --output reports/latest
@@ -79,7 +96,7 @@ On a later [GTEx heart contrast](https://github.com/PyRverse/saturna/blob/main/b
 made the same 270 empirical calls, with 49 values within 10% of the 0.05
 threshold, but 4,379 empirical BH values exceeded the numerical tolerance. See
 the [known limitations](https://github.com/PyRverse/saturna/blob/main/docs/support.md#known-limitations) and the
-[release notes](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc1.md). The [provenance and
+[release notes](https://github.com/PyRverse/saturna/blob/main/docs/release-0.1.0rc2.md). The [provenance and
 license audit](https://github.com/PyRverse/saturna/blob/main/docs/provenance.md) identify exact upstream sources and the separate
 empirical optimizer. [NOTICE.md](https://github.com/PyRverse/saturna/blob/main/NOTICE.md) retains author and license notices.
 

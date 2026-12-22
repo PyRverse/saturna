@@ -1,6 +1,6 @@
 # Supported inputs and intentional boundaries
 
-| Area | In 0.1.0rc1 | Boundary |
+| Area | In 0.1.0rc2 | Boundary |
 | --- | --- | --- |
 | Data | Dense transcripts × independent bulk samples | No single-cell claim, sparse matrices, quantifier import, or pseudo-replication |
 | Counts | Finite nonnegative numeric values, including fractional estimated counts | Missing, boolean, complex, negative and infinite values rejected |
@@ -48,7 +48,7 @@ diagnostic coverage, and upstream-complete parity remain future work.
 
 ## Outside this release
 
-These are not implemented or not supported in 0.1.0rc1. Do not rely on
+These are not implemented or not supported in 0.1.0rc2. Do not rely on
 Saturna for them:
 
 - single-cell inference, pseudo-bulk aggregation or pseudo-replication;

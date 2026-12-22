@@ -35,13 +35,14 @@ def test_metadata_rejects_local_paths(path):
 
 
 def test_short_local_paths_are_not_markers():
+    build = Path("/srv/build/saturna")  # Uses backslashes on Windows.
     markers = runpy.run_path(str(ROOT / "scripts/check_distributions.py"))["local_paths"](
-        "/", "/src", "/srv/build/saturna"
+        "/", "/src", build
     )
-    assert markers == {b"/srv/build/saturna"}
+    assert markers == {bytes(build)}
     check_files({"NOTICE.md": b"see /src/saturna and /"}, {"NOTICE.md": None}, markers)
     with pytest.raises(ValueError, match="Machine-specific"):
-        check_files({"NOTICE.md": b"/srv/build/saturna/x"}, {"NOTICE.md": None}, markers)
+        check_files({"NOTICE.md": bytes(build / "x")}, {"NOTICE.md": None}, markers)
 
 
 def _pyproject(exclude):

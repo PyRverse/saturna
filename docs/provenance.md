@@ -56,6 +56,8 @@ outputs are satuRn statistics and transcript and gene identifiers.
 benchmarks/gse172421/manifest.json records hashes of the external inputs,
 scripts, compressed and uncompressed outputs. The two compressed result
 tables are kept in Git but excluded from the source archive.
+So are the two uncompressed Pasilla reference tables, `primary.csv` and
+`unrestricted.csv`. Run the Pasilla comparison from a Git checkout.
 
 ## Controlled mixtures
 

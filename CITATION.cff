@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the original methods it adapts (satuRn and limma)."
+type: software
+title: "Saturna: differential transcript usage in Python"
+authors:
+  - family-names: Li
+    given-names: Yaoxiang
+repository-code: "https://github.com/PyRverse/saturna"
+license: GPL-3.0-or-later

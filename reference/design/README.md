@@ -32,3 +32,12 @@ Written on 2026-12-22 before any of these files was compared with Python.
   2e-10 + 2e-8 x |R|, empirical p and BH values within 3e-8 + 3e-6 x |R|, missing values
   in the same places and the same calls at 0.05. These are the limits of
   docs/acceptance.md.
+
+## Result
+
+All 41 design matrices, 14 contrasts and all regular values are within the limits. The
+calls are the same. **One comparison fails:** six empirical BH values of the contrast BvA
+are up to 7.5e-7 away from satuRn, 1.25 times the limit. The empirical p-values are within
+their limit. The pattern is that of the controlled mixtures in docs/support.md, where the
+two optimizers stop at slightly different null scales; that was not checked separately
+here. The test marks this column as failing and keeps the limit.

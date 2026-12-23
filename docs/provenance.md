@@ -82,6 +82,18 @@ are stored here; the archived report holds only counts and maximum differences.
 The R sources of satuRn 1.22.0 (Bioconductor 3.24) were compared with 1.20.0 and are
 identical. No reference was made with 3.24.
 
+## Formulas and contrasts
+
+reference/design holds R's `model.matrix` for 41 formulas, `limma::makeContrasts` for 14
+texts and unmodified `testDTU` output for three contrasts, made on 2026-12-22 with the
+runtime listed above. Two runs gave identical files. The inputs are original synthetic data.
+
+_design.py and _contrasts.py are original code. The coding of categories follows the
+behaviour of R 4.6.1, checked against `model.matrix`: it is slightly wider than the
+description in R's help page `terms.object`. The orthogonal polynomials are the standard QR
+construction. [formulaic](https://github.com/matthewwardrop/formulaic) (MIT) is an optional
+dependency that expands formula operators; none of its code is included.
+
 ## Fitting and moderation code
 
 The handling of zero degrees of freedom and zero variances in _moderation.py was

@@ -6,8 +6,8 @@ means that only some uses are covered.
 
 | satuRn | Saturna | State |
 | --- | --- | --- |
-| `fitDTU` | `fit_dtu(counts, gene_ids, design)` | Partial: no formula, sparse or delayed matrices, SummarizedExperiment or parallel option |
-| `testDTU` | `test_dtu(fit, contrast)` | Partial: one contrast per call and no diagnostic plots |
+| `fitDTU` | `fit_dtu(counts, gene_ids, formula, samples=table)` | Partial: no sparse or delayed matrices, SummarizedExperiment or parallel option |
+| `testDTU` | `test_dtu(fit, contrasts)` | Partial: no diagnostic plots |
 | `plotDTU` | None | Missing |
 | `StatModel` (class and constructor) | `DTUFit`, one object for all transcripts | Different |
 | `getModel` | `DTUFit` arrays, one row per transcript | Different |
@@ -22,12 +22,19 @@ means that only some uses are covered.
 
 - **Counts and genes.** satuRn reads `isoform_id` and `gene_id` from the rowData of a
   SummarizedExperiment. Saturna takes a dense array or DataFrame and one gene ID per
-  row. Labels must match in order; nothing is sorted for you.
-- **Design.** satuRn takes a formula and calls `model.matrix`. Saturna takes the
-  numeric matrix, including the intercept column. Its columns must be in the order your
-  contrast expects.
-- **Contrast.** satuRn takes a matrix with one column per contrast. Saturna takes one
-  vector with one number per design column. Call `test_dtu` again for the next one.
+  row. Tables with names are matched by [name](support.md#labels).
+- **Design.** `fitDTU(se, ~ group + batch)` becomes
+  `fit_dtu(counts, genes, "~ group + batch", samples=table)`, where the table takes the
+  place of colData. The coefficients have R's names. A numeric matrix, including the
+  intercept column, works too. See [formulas](support.md#formulas) for what is supported.
+- **Reference level.** `relevel(group, ref = "B")` or `factor(group, levels = ...)` becomes
+  `pd.Categorical(group, ["B", "A", "C"])`. Check `fit.reference_levels`: text is sorted
+  differently in R and Python.
+- **Contrasts.** The matrix from `makeContrasts(BvA = groupB - groupA, levels = design)`
+  becomes the dict `{"BvA": "groupB - groupA"}`. A DataFrame with one column per contrast
+  works too. The results are a dict of tables, where satuRn adds rowData columns such as
+  `fitDTUResult_BvA`. limma wants `(Intercept)` and `groupB:batchx` renamed first; Saturna
+  takes them in [backticks](support.md#contrasts).
 - **`parallel`, `BPPARAM`, `verbose`, `diagplot1`, `diagplot2`, `sort`** have no
   counterpart. Results are always in input order, as with satuRn's `sort = FALSE`.
 - **`on_failure`, `divergent`, `empirical`, `max_iter`, `tolerance`** are Saturna's own.
@@ -62,6 +69,9 @@ far as we know. The ones most likely to matter are:
 - When a gene has no reads in the reference group, satuRn can report the difference of
   two other groups under the name of the contrast you asked for. Saturna leaves it
   missing.
+- Text categories can get another reference level, which changes the sign of effects.
+  Ordered categories are not coded as polynomials.
+- A missing covariate is an error. `model.matrix` drops the sample.
 - If two design columns carry the same information, satuRn drops the later one and tests
   the other without a message. Saturna leaves both untested and warns.
 - Empirical p-values differ slightly, because the null is fitted by another optimizer.

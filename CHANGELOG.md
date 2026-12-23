@@ -20,7 +20,20 @@
   regular results moved by less than 0.1% of their tolerance and empirical values by
   less than 2%. No call changed.
 
+- Samples, transcripts and the coefficients of a contrast are matched by name. Another
+  order used to be an error. Different, missing or repeated names still are.
+- A design that cannot represent a constant, usually a forgotten intercept, gives a
+  warning.
+
 ### Added
+- Formulas: `fit_dtu(counts, gene_ids, "~ group + batch", samples=table)` with the columns
+  of R's `model.matrix`. They need the optional extra `saturna[formula]`. `DTUFit` has the
+  new fields `formula` and `reference_levels`.
+- Several contrasts in one `test_dtu` call, as a DataFrame, a dict or a list of texts, and
+  contrasts written as text such as `"groupB - groupA"`.
+- References from `model.matrix`, `limma::makeContrasts` and `testDTU` for these features
+  (reference/design). One of the comparisons, empirical BH values of one contrast, exceeds
+  its limit.
 - `status` in `DTUFit` and as the last column of the result table, `status_counts` in its
   attributes, and `dropped_coefficients` in `DTUFit`.
 - A contrast that a gene's samples do not identify is left missing, with the status

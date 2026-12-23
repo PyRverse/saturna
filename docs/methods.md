@@ -3,7 +3,8 @@
 For transcript t in gene g and sample j, Saturna models the paired counts
 `(count[t,j] + 1, sum_other_transcripts[g,j] + 1)` using a logit-link
 quasi-binomial GLM. Samples with original gene total zero are omitted before
-the one-count additions. An explicit numeric design defines the linear predictor.
+the one-count additions. A numeric design, given directly or built from a formula, defines
+the linear predictor.
 No library-size normalization precedes this within-gene usage model.
 
 Many transcripts are fitted at once in blocks of limited size. A sample without counts

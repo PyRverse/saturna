@@ -1,25 +1,26 @@
 # Supported inputs and intentional boundaries
 
-| Area | In 0.1.0rc2 | Boundary |
+| Area | Now | Boundary |
 | --- | --- | --- |
 | Data | Dense transcripts × independent bulk samples | No single-cell claim, sparse matrices, quantifier import, or pseudo-replication |
 | Counts | Finite nonnegative numeric values, including fractional estimated counts | Missing, boolean, complex, negative and infinite values rejected |
 | Precision | Float64 arithmetic; gene totals at most 2^52 | Unrepresentable integer inputs rejected before casting mixed lists |
-| Mapping | One nonmissing gene ID per transcript; at least two transcripts per gene | Single-isoform genes must be filtered by the caller |
-| Design | Finite full-rank matrix; numeric covariates and explicit intercept | No formula parser, offsets, weights, random effects, or block correlation |
-| Empty gene samples | Removed per gene before fitting, as in satuRn | Retained design must remain full rank with positive residual df |
-| Model failure | Actionable exception identifying the transcript | No silent omission or p-values for failed models |
-| Degeneracy | Dispersion must exceed 1e-12; condition number at most 1e8 | Perfectly explained/nearly singular models rejected, unlike upstream's permissive behavior |
-| Moderation | limma nonrobust, no covariate trend; equal and unequal positive df | Robust, trend and missing-feature moderation not implemented |
+| Mapping | One nonmissing gene ID per transcript | Single-transcript genes get a status and missing results |
+| Design | Finite matrix; numeric covariates and explicit intercept; redundant columns dropped with a warning | No formula parser, offsets, weights, random effects, or block correlation |
+| Empty gene samples | Removed per gene before fitting, as in satuRn | Coefficients that are no longer identified are missing; no result without residual df |
+| Model failure | Runaway fits refitted; anything else gets a status and missing results | One warning with counts per status; `on_failure="raise"` stops instead |
+| Degeneracy | Zero dispersion kept and moderated as in limma | A design with scaled condition number above 1e8 gives a warning |
+| Moderation | limma nonrobust, no covariate trend; equal and unequal positive df | Robust and trended moderation not implemented |
 | Contrasts | One finite nonzero numeric vector per test_dtu call | Multi-df omnibus tests not implemented; call repeatedly for multiple contrasts |
-| Empirical null | Two-stage truncated-normal likelihood, >=500 valid tests | Independent optimizer; degeneracy/nonconvergence raises an error |
+| Empirical null | Two-stage truncated-normal likelihood, >=500 valid tests | Independent optimizer; a failure warns and leaves empirical values missing, or raises with `empirical=True` |
 | Multiplicity | BH across transcripts within each contrast | No stageR or gene-level confirmatory inference; no correction across contrasts |
 | Output | pandas DataFrame in input transcript order | No plotDTU equivalent or R container interoperability |
 
 Empirical correction assumes a usable central null population; 500 is the
 upstream eligibility rule, not a guarantee that a dataset satisfies the statistical
 assumptions. `empirical=True` requires eligibility and a successful estimate;
-`"auto"` skips with a warning only below 500 tests; `False` explicitly disables it.
+`"auto"` skips with a warning below 500 tests or if the estimate fails, and records the
+reason in `attrs["empirical_null"]`; `False` explicitly disables it.
 The optimizer rejects estimates at its numerical bounds (location ±20, standard
 deviation 0.02–20) and central samples without spread. It does not silently fall
 back to a nominal null when estimation fails.
@@ -28,12 +29,68 @@ Input DataFrame sample labels and gene Series indices must match exactly in
 order. No automatic sorting or alignment occurs. String conversion must retain
 distinct gene IDs, and transcript/coefficient names must remain unique.
 
-Real quantifier output can contain genes whose transcripts received identical
-counts in every sample, because the quantifier could not distinguish them.
-Their usage is constant, so Saturna rejects them as zero-dispersion models.
-Remove such genes first; benchmarks/pasilla/prepare.py shows one rule.
-satuRn instead fits them with zero dispersion, and those zeros lower the
-moderation prior for every other transcript (see docs/realdata.md, D1).
+## Status of each transcript
+
+| Status | Meaning | Results |
+| --- | --- | --- |
+| `ok` | Ordinary fit | Yes |
+| `refitted` | The first fit ran away or did not converge; step-halving found the maximum | Yes |
+| `zero_dispersion` | Usage is explained perfectly, for example by identical isoform counts | Yes, using the moderated variance |
+| `partially_estimable` | Some coefficients are not identified by this gene's samples | For contrasts that are identified |
+| `contrast_not_estimable` | This gene's samples do not identify the tested contrast | Missing p-value and estimate |
+| `diverged` | Ran away and was kept, only with `divergent="satuRn"` | Yes, but meaningless |
+| `single_transcript` | The gene has one transcript | Missing |
+| `no_reads` | The gene has no counts in any sample | Missing |
+| `too_few_samples` | No residual degrees of freedom are left after dropping samples without gene counts | Missing |
+| `not_converged` | No usable fit, even after step-halving | Missing |
+
+A transcript has one status. The more serious one is shown: a refitted transcript in a
+gene with missing coefficients is `refitted`. If a data set has fewer than three
+transcripts to moderate, a zero dispersion gives missing results.
+
+Rows with missing results take no part in moderation, BH or the empirical null, and do
+not count towards the 500 valid tests. The gene totals still include their counts.
+`fit_dtu(..., on_failure="raise")` stops at the first transcript that needs attention.
+
+Real quantifier output can contain genes whose transcripts received identical counts in
+every sample, because the quantifier could not distinguish them. They get
+`zero_dispersion`. As in satuRn, their zeros lower the variance prior and make other
+transcripts look more significant: on pasilla, regular calls rise from 293 to 373 (see
+docs/realdata.md, D1). Consider removing such genes first; benchmarks/pasilla/prepare.py
+shows one rule.
+
+## Named differences from satuRn
+
+These are the intended differences from satuRn 1.20.0. Anything else that differs beyond
+the limits in [acceptance.md](acceptance.md) is a defect or a known limitation.
+
+- **S1. Untestable genes.** Single-transcript genes and genes without reads have a
+  status and missing results. satuRn's `testDTU` stops with "argument is of length zero"
+  if they are present.
+- **S2. Runaway fits.** satuRn uses R's `glm`, which can end at coefficients near 1e15
+  without a warning. Saturna treats a fit as runaway if a linear predictor of a used
+  sample goes beyond ±30, where R's link becomes constant. It is refitted with
+  step-halving. Because satuRn's extreme dispersions also enter the variance prior, all
+  other p-values differ a little too. `divergent="satuRn"` reproduces satuRn's numbers
+  and that effect. They are rounding artefacts, checked on Linux x86-64 only.
+- **S3. Comparisons the samples do not identify.** If a gene has no reads in a whole
+  group, some coefficients cannot be estimated. Saturna reports a contrast only if the
+  gene's samples identify it. Otherwise it is missing. satuRn drops the last redundant
+  column and reports whatever the remaining ones mean, which can be another comparison
+  under the requested name. It can also omit a contrast that does have a value.
+- **S4. No residual degrees of freedom.** Saturna leaves these transcripts missing.
+  satuRn tests them with the prior variance alone if the fit exists.
+- **S5. Zero dispersion.** A dispersion of at most 1e-12 is rounding noise and is set to
+  exactly zero. limma's own floor for zeros applies when the prior is estimated.
+- **S6. Rows without a fit in moderation.** Saturna leaves them out. In satuRn their
+  missing degrees of freedom can make limma use its estimator for equal degrees of
+  freedom when the others are unequal, or the reverse.
+- **S7. Iterations.** Saturna allows 100 iterations and satuRn 25. `divergent="satuRn"`
+  uses 25.
+- **S8. Empirical null.** It is fitted by an independent optimizer, so empirical values
+  differ slightly (see Known limitations). If the fit fails, regular results are kept.
+- **S9. Redundant design columns.** Both tools drop the later ones. Saturna warns, and
+  gives a contrast that uses a dropped column a value only if the design identifies it.
 
 This release candidate has synthetic numerical parity evidence, controlled
 mixture simulations (benchmarks/mixtures/) and two independent-bulk
@@ -48,12 +105,12 @@ diagnostic coverage, and upstream-complete parity remain future work.
 
 ## Outside this release
 
-These are not implemented or not supported in 0.1.0rc2. Do not rely on
+These are not implemented or not supported. Do not rely on
 Saturna for them:
 
 - single-cell inference, pseudo-bulk aggregation or pseudo-replication;
 - repeated measures, block correlation, random effects, weights or offsets;
-- robust or trended limma moderation, missing-feature moderation;
+- robust or trended limma moderation;
 - multi-df omnibus tests, stageR or gene-level confirmatory testing,
   correction across contrasts;
 - sparse or delayed arrays, SummarizedExperiment or other R containers,
@@ -65,6 +122,19 @@ Saturna for them:
   mixture study, and any performance claim.
 
 ## Known limitations
+
+**Small studies.** A pilot counted false calls where no difference is expected, 50 data
+sets per case. With 3 against 3 samples the share of regular p-values below 0.05 was
+0.064 in simulated data (standard error 0.001) and 0.047 on average in random splits of
+24 GTEx heart donors, where single splits ranged from 0.018 to 0.205. Data sets with
+any call at FDR 0.05 numbered 2 and 1 of 50 with regular values, and 0 and 2 with
+empirical ones. satuRn and Saturna made identical calls. This was a pilot. It does not
+show that errors are controlled in general.
+
+**Single cells are not supported.** In the same pilot, treating cells from a few donors
+as independent samples gave between 10% and 39% of regular p-values below 0.05 without
+any real difference. Saturna is compared with satuRn's single-cell vignette data only to
+check the numbers.
 
 **Empirical values on GTEx heart
 ([#15](https://github.com/PyRverse/saturna/issues/15)).** All 3,113 regular
@@ -102,8 +172,10 @@ CHM13_T0016629 and CHM13_T0062381, with "Fitted probabilities reached a
 numerical boundary". satuRn 1.20.0 returns divergent fits for both without a
 warning, with HCC827 coefficients of −3.07e15 and −5.15e14 and dispersions
 of 8.4e17 and 4.5e17. Rejecting a model that has not converged is
-Saturna's documented behavior (see Model failure above), so there are no
-Saturna statistics to compare under the protocol. A post hoc sensitivity
+what 0.1.0rc2 does, so there are no Saturna statistics to compare under
+the protocol. Saturna now refits these two transcripts by default (S2), and
+with `divergent="satuRn"` it reproduces satuRn's numbers for all 46,688. That
+is a later comparison and does not change the outcome of the protocol. A post hoc sensitivity
 run, chosen after this failure and not a gate, removed the two genes from
 both tools (46,682 transcripts). All coefficients, dispersions, the prior,
 moderated statistics, regular p-values and BH matched within the synthetic

@@ -128,6 +128,12 @@ Saturna users must remove such genes before fitting. The rule in `prepare.py`
 is one documented way to do so. This is a deliberate support boundary, not a
 numerical defect, so Saturna is unchanged.
 
+*Update, 2026-12-22:* this describes Saturna up to 0.1.0rc2. Saturna now fits these
+genes as satuRn does, with the status `zero_dispersion`. Their effect on the other
+transcripts is unchanged, so removing them is still advisable. See
+[Unfiltered data](#unfiltered-data-2026-12-22). The archived comparison uses
+`on_failure="raise"` to keep its original criterion.
+
 **D2 — Empirical p-values differ by up to 1.1e-5 (relative) because the fitted
 null differs slightly.**
 
@@ -279,3 +285,46 @@ On [atrial appendage versus left ventricle](../benchmarks/gtex-sequence/results.
 and 270 empirical calls. **The numerical comparison failed**: 1,692 empirical
 p-values and 4,379 empirical BH values exceeded their unchanged budgets, by at
 most 2.96 times. This covers decisions near 0.05 on one real contrast.
+
+## Unfiltered data, 2026-12-22
+
+The runs above removed difficult genes or stopped at them. After Saturna gained a status
+for every transcript, three data sets were compared without removing any. The
+[limits](../benchmarks/unfiltered/README.md) were written before the final comparison,
+but trial code had already been compared on the same data. The archived numbers are in
+[reports/validated/unfiltered-2026-12-22.json](../reports/validated/unfiltered-2026-12-22.json).
+The reference is satuRn 1.20.0 with limma 3.68.4.
+
+| Data | Transcripts × samples | Tested, both | Missing, both | Regular calls | Empirical calls | Largest relative p difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| pasilla, all | 10,107 × 7 | 10,107 | 0 | 373, same | 0 | 2.8e-13 |
+| GSE172421, `divergent="satuRn"` | 46,688 × 6 | 46,688 | 0 | 3,442, same | 0 | 6.8e-13 |
+| satuRn vignette, contrast 1 | 9,151 × 60 | 9,149 | 2, same | 82, same | 1, same | 3.8e-11 |
+| satuRn vignette, contrast 2 | 9,151 × 60 | 9,149 | 2, same | 41, same | 0 | 3.5e-11 |
+
+All fixed criteria passed. The older budget for empirical values, which was only
+reported here, failed again: 345 empirical p-values on pasilla, 12,498 on GSE172421, and
+11 and 5 empirical FDR values on the two vignette contrasts.
+
+**Default mode on GSE172421.** Two transcripts are refitted instead of keeping satuRn's
+coefficients near 1e15. Coefficients and dispersions of the other 46,686 stay within the
+limit. The variance prior changes, and with it the regular calls: 3,458 against 3,442,
+of which 3,425 are shared. This is named difference S2 in [support.md](support.md).
+
+**How far R moves.** satuRn was rerun on the full pasilla data with the seven samples in
+20 random orders ([script](../benchmarks/unfiltered/reorder.R),
+[results](../reports/validated/unfiltered-2026-12-22-reordering.csv)). No quantity moved
+by more than 2.3e-13, no value went beyond the limits, and no call or missing value
+changed. Saturna's empirical p-values differ by up to 4.5e-7, so that difference comes
+from the optimizer and not from ordinary rounding. This was done for pasilla only.
+
+**Change from 0.1.0rc2.** The archived inputs were run with both versions: the four
+synthetic sets, filtered pasilla, GSE172421 without its two failed genes, and the GTEx
+artery, skin and heart contrasts. No regular or empirical call changed. The largest
+change in a regular quantity was 0.06% of its limit. In an empirical value it was 1.9% of
+its limit: 6.9e-9 absolute, on GSE172421. Archived failures remain failures. The number
+of GSE172421 empirical p-values beyond the budget is now 12,063 instead of 11,947, and
+the heart contrast still has 1,692 and 4,379 values beyond it.
+
+The vignette data are single cells. They show numerical agreement with satuRn and do not
+make single-cell use supported.

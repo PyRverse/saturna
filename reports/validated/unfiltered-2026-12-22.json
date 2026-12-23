@@ -1,0 +1,1328 @@
+{
+ "date": "2026-12-22",
+ "reference": "R 4.6.1, satuRn 1.20.0, limma 3.68.4, locfdr 1.1-8",
+ "limits": "benchmarks/unfiltered/README.md",
+ "comparisons": [
+  {
+   "name": "pasilla",
+   "passed": true,
+   "python_runtime": {
+    "python": "3.11.18",
+    "saturna": "0.1.0rc2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+   },
+   "runs": [
+    {
+     "divergent": "refit",
+     "transcripts": 10107,
+     "samples": 7,
+     "fit_cpu_seconds": 0.21,
+     "status": {
+      "ok": 10003,
+      "zero_dispersion": 104
+     },
+     "warnings": [
+      "104 of 10107 transcripts need attention, 0 of them without results: 104 zero_dispersion. See the status column"
+     ],
+     "fit": {
+      "coef_intercept": {
+       "max_absolute": 2.007283228522283e-13,
+       "max_relative": 4.1303471880448886e-13,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "coef_knockdown": {
+       "max_absolute": 1.9539925233402755e-13,
+       "max_relative": 4.186925943817168e-12,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "coef_paired_end": {
+       "max_absolute": 1.2434497875801753e-13,
+       "max_relative": 1.0770542512623315e-10,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "dispersion": {
+       "max_absolute": 4.843059286940843e-11,
+       "max_relative": 7.395014884451902e-14,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "residual_df": {
+       "max_absolute": 0.0,
+       "max_relative": 0.0,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "variance_posterior": {
+       "max_absolute": 8.003553375601768e-11,
+       "max_relative": 5.44922130374965e-14,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "df_posterior": {
+       "max_absolute": 3.9968028886505635e-14,
+       "max_relative": 7.772530341981417e-15,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      }
+     },
+     "contrasts": {
+      "knockdown": {
+       "tested": {
+        "saturna": 10107,
+        "satuRn": 10107
+       },
+       "quantities": {
+        "estimate": {
+         "max_absolute": 1.9539925233402755e-13,
+         "max_relative": 4.186925943817168e-12,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "standard_error": {
+         "max_absolute": 1.745270594710746e-13,
+         "max_relative": 1.0117035211711828e-13,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "statistic": {
+         "max_absolute": 4.547473508864641e-13,
+         "max_relative": 4.188891463784862e-12,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "pvalue": {
+         "max_absolute": 1.6053824936079764e-13,
+         "max_relative": 2.796352466923002e-13,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "fdr": {
+         "max_absolute": 2.1682655670929307e-13,
+         "max_relative": 2.79664521414559e-13,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "empirical_quantities": {
+        "empirical_pvalue": {
+         "max_absolute": 4.5474407484036306e-07,
+         "max_relative": 1.0798660510230654e-05,
+         "outside_limit": 345,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "empirical_fdr": {
+         "max_absolute": 3.1677709688704425e-07,
+         "max_relative": 3.1758536224884434e-07,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "regular_calls": {
+        "saturna": 373,
+        "satuRn": 373,
+        "both": 373
+       },
+       "empirical_calls": {
+        "saturna": 0,
+        "satuRn": 0,
+        "both": 0
+       },
+       "null_difference": {
+        "location": 1.3481293044750875e-07,
+        "scale": 1.4638541321332355e-06
+       }
+      }
+     },
+     "criteria": {
+      "regular quantities and missing values": true,
+      "regular calls": true,
+      "empirical calls": true,
+      "empirical null within 1e-5": true
+     },
+     "empirical values within the older budget (reported only)": false
+    }
+   ]
+  },
+  {
+   "name": "gse172421",
+   "passed": true,
+   "python_runtime": {
+    "python": "3.11.18",
+    "saturna": "0.1.0rc2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+   },
+   "runs": [
+    {
+     "divergent": "satuRn",
+     "transcripts": 46688,
+     "samples": 6,
+     "fit_cpu_seconds": 0.51,
+     "status": {
+      "diverged": 2,
+      "ok": 46686
+     },
+     "warnings": [
+      "2 of 46688 transcripts need attention, 0 of them without results: 2 diverged. See the status column"
+     ],
+     "fit": {
+      "coef_intercept": {
+       "max_absolute": 2.0250467969162855e-13,
+       "max_relative": 9.47220596423945e-11,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "coef_HCC827": {
+       "max_absolute": 3.0,
+       "max_relative": 1.2258573505785654e-10,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "dispersion": {
+       "max_absolute": 128.0,
+       "max_relative": 2.204694019426158e-13,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "residual_df": {
+       "max_absolute": 0.0,
+       "max_relative": 0.0,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "variance_posterior": {
+       "max_absolute": 64.0,
+       "max_relative": 1.5655230363750606e-13,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "df_posterior": {
+       "max_absolute": 0.0,
+       "max_relative": 0.0,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      }
+     },
+     "contrasts": {
+      "HCC827": {
+       "tested": {
+        "saturna": 46688,
+        "satuRn": 46688
+       },
+       "quantities": {
+        "estimate": {
+         "max_absolute": 3.0,
+         "max_relative": 1.2258573505785654e-10,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "standard_error": {
+         "max_absolute": 6.579625733138528e-12,
+         "max_relative": 2.305362722361207e-13,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "statistic": {
+         "max_absolute": 5.396794122702886e-13,
+         "max_relative": 1.2259041718217142e-10,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "pvalue": {
+         "max_absolute": 2.4436008771999695e-13,
+         "max_relative": 6.824677447642012e-13,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "fdr": {
+         "max_absolute": 4.0023540037736893e-13,
+         "max_relative": 6.824932608572992e-13,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "empirical_quantities": {
+        "empirical_pvalue": {
+         "max_absolute": 1.0342163708765284e-06,
+         "max_relative": 2.0815348219496186e-05,
+         "outside_limit": 12498,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "empirical_fdr": {
+         "max_absolute": 7.889044839615167e-08,
+         "max_relative": 7.889140492824674e-08,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "regular_calls": {
+        "saturna": 3442,
+        "satuRn": 3442,
+        "both": 3442
+       },
+       "empirical_calls": {
+        "saturna": 0,
+        "satuRn": 0,
+        "both": 0
+       },
+       "null_difference": {
+        "location": 1.8684544356162291e-07,
+        "scale": 3.8481141073631875e-06
+       }
+      }
+     },
+     "criteria": {
+      "regular quantities and missing values": true,
+      "regular calls": true,
+      "empirical calls": true,
+      "empirical null within 1e-5": true
+     },
+     "empirical values within the older budget (reported only)": false
+    },
+    {
+     "divergent": "refit",
+     "transcripts": 46688,
+     "samples": 6,
+     "fit_cpu_seconds": 0.48,
+     "status": {
+      "ok": 46686,
+      "refitted": 2
+     },
+     "warnings": [
+      "2 of 46688 transcripts need attention, 0 of them without results: 2 refitted. See the status column"
+     ],
+     "fit": {
+      "coef_intercept": {
+       "max_absolute": 2.0250467969162855e-13,
+       "max_relative": 9.47220596423945e-11,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "coef_HCC827": {
+       "max_absolute": 3071363745269637.0,
+       "max_relative": 1.0000000000000013,
+       "outside_limit": 2,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "dispersion": {
+       "max_absolute": 8.37454290824299e+17,
+       "max_relative": 0.9999999999999991,
+       "outside_limit": 2,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "residual_df": {
+       "max_absolute": 0.0,
+       "max_relative": 0.0,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "variance_posterior": {
+       "max_absolute": 5.257589671779617e+17,
+       "max_relative": 0.9999999999999992,
+       "outside_limit": 46687,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "df_posterior": {
+       "max_absolute": 0.08825735622037545,
+       "max_relative": 0.01385212809842101,
+       "outside_limit": 46688,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      }
+     },
+     "contrasts": {
+      "HCC827": {
+       "tested": {
+        "saturna": 46688,
+        "satuRn": 46688
+       },
+       "quantities": {
+        "estimate": {
+         "max_absolute": 3071363745269637.0,
+         "max_relative": 1.0000000000000013,
+         "outside_limit": 2,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "standard_error": {
+         "max_absolute": 1081502556201322.9,
+         "max_relative": 0.9999999999999983,
+         "outside_limit": 46687,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "statistic": {
+         "max_absolute": 3.9489935081778746,
+         "max_relative": 1.8587823992379935,
+         "outside_limit": 46687,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "pvalue": {
+         "max_absolute": 0.6375081919465314,
+         "max_relative": 168.04513009769389,
+         "outside_limit": 46687,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "fdr": {
+         "max_absolute": 0.7518681322712866,
+         "max_relative": 14.819581545245342,
+         "outside_limit": 46687,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "empirical_quantities": {
+        "empirical_pvalue": {
+         "max_absolute": 0.7170858296931949,
+         "max_relative": 4.971072416349515,
+         "outside_limit": 46622,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "empirical_fdr": {
+         "max_absolute": 3.6282575278656637e-06,
+         "max_relative": 3.6283015198170994e-06,
+         "outside_limit": 46688,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "regular_calls": {
+        "saturna": 3458,
+        "satuRn": 3442,
+        "both": 3425
+       },
+       "empirical_calls": {
+        "saturna": 0,
+        "satuRn": 0,
+        "both": 0
+       },
+       "null_difference": {
+        "location": 0.00019864210058342935,
+        "scale": 0.001869639836726389
+       }
+      }
+     },
+     "not_refitted": {
+      "coef_intercept": {
+       "max_absolute": 2.0250467969162855e-13,
+       "max_relative": 9.47220596423945e-11,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "coef_HCC827": {
+       "max_absolute": 2.042810365310288e-13,
+       "max_relative": 1.2258573505785654e-10,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "dispersion": {
+       "max_absolute": 1.0913936421275139e-11,
+       "max_relative": 2.204694019426158e-13,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "residual_df": {
+       "max_absolute": 0.0,
+       "max_relative": 0.0,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "variance_posterior": {
+       "max_absolute": 33.82819676687677,
+       "max_relative": 0.04093510871734067,
+       "outside_limit": 46685,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "df_posterior": {
+       "max_absolute": 0.08825735622037545,
+       "max_relative": 0.01385212809842101,
+       "outside_limit": 46686,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      }
+     },
+     "criteria": {
+      "coefficients and dispersions of transcripts not refitted": true
+     },
+     "empirical values within the older budget (reported only)": false
+    }
+   ]
+  },
+  {
+   "name": "vignette",
+   "passed": true,
+   "python_runtime": {
+    "python": "3.11.18",
+    "saturna": "0.1.0rc2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+   },
+   "runs": [
+    {
+     "divergent": "refit",
+     "transcripts": 9151,
+     "samples": 60,
+     "fit_cpu_seconds": 0.56,
+     "status": {
+      "ok": 9149,
+      "partially_estimable": 2
+     },
+     "warnings": [
+      "2 of 9151 transcripts need attention, 0 of them without results: 2 partially_estimable. See the status column",
+      "The contrast is not estimable for 2 of 9151 transcripts",
+      "The contrast is not estimable for 2 of 9151 transcripts"
+     ],
+     "fit": {
+      "coef_Tmem163": {
+       "max_absolute": 7.993605777301127e-15,
+       "max_relative": 9.98076707588023e-13,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "coef_Tnc": {
+       "max_absolute": 1.0658141036401503e-14,
+       "max_relative": 5.873241799619533e-13,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "coef_Hsd11b1": {
+       "max_absolute": 1.1546319456101628e-14,
+       "max_relative": 2.869334407842987e-12,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "dispersion": {
+       "max_absolute": 5.684341886080801e-13,
+       "max_relative": 1.361218077194304e-14,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "residual_df": {
+       "max_absolute": 0.0,
+       "max_relative": 0.0,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "variance_posterior": {
+       "max_absolute": 7.909193300292827e-10,
+       "max_relative": 1.616446380737037e-11,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      },
+      "df_posterior": {
+       "max_absolute": 9.21680509691214e-11,
+       "max_relative": 2.891099623651081e-12,
+       "outside_limit": 0,
+       "missing_only_in_saturna": 0,
+       "missing_only_in_satuRn": 0
+      }
+     },
+     "contrasts": {
+      "Contrast1": {
+       "tested": {
+        "saturna": 9149,
+        "satuRn": 9149
+       },
+       "quantities": {
+        "estimate": {
+         "max_absolute": 1.1546319456101628e-14,
+         "max_relative": 3.484563325767638e-12,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "standard_error": {
+         "max_absolute": 5.087485988042317e-12,
+         "max_relative": 8.081975411895813e-12,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "statistic": {
+         "max_absolute": 1.2606804489223578e-11,
+         "max_relative": 8.070622230582072e-12,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "pvalue": {
+         "max_absolute": 3.162581307947221e-12,
+         "max_relative": 3.765761479417254e-11,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "fdr": {
+         "max_absolute": 8.831935183195583e-12,
+         "max_relative": 3.7657580838256174e-11,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "empirical_quantities": {
+        "empirical_pvalue": {
+         "max_absolute": 1.521965559136973e-07,
+         "max_relative": 6.514452003013185e-06,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "empirical_fdr": {
+         "max_absolute": 2.3012580637749025e-06,
+         "max_relative": 6.514452002885127e-06,
+         "outside_limit": 11,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "regular_calls": {
+        "saturna": 82,
+        "satuRn": 82,
+        "both": 82
+       },
+       "empirical_calls": {
+        "saturna": 1,
+        "satuRn": 1,
+        "both": 1
+       },
+       "null_difference": {
+        "location": 3.151992560707084e-08,
+        "scale": 3.8778215927237625e-07
+       }
+      },
+      "Contrast2": {
+       "tested": {
+        "saturna": 9149,
+        "satuRn": 9149
+       },
+       "quantities": {
+        "estimate": {
+         "max_absolute": 1.687538997430238e-14,
+         "max_relative": 5.654391709076118e-12,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "standard_error": {
+         "max_absolute": 5.086597809622617e-12,
+         "max_relative": 8.082315374895017e-12,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "statistic": {
+         "max_absolute": 1.2589929099249275e-11,
+         "max_relative": 8.072827703914154e-12,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "pvalue": {
+         "max_absolute": 3.662459224784698e-12,
+         "max_relative": 3.5412234280679844e-11,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "fdr": {
+         "max_absolute": 9.552358903874847e-12,
+         "max_relative": 3.2124745411070824e-11,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "empirical_quantities": {
+        "empirical_pvalue": {
+         "max_absolute": 1.6637994987300786e-07,
+         "max_relative": 4.610662597354891e-06,
+         "outside_limit": 0,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        },
+        "empirical_fdr": {
+         "max_absolute": 3.5906389858064713e-06,
+         "max_relative": 4.610662597325602e-06,
+         "outside_limit": 5,
+         "missing_only_in_saturna": 0,
+         "missing_only_in_satuRn": 0
+        }
+       },
+       "regular_calls": {
+        "saturna": 41,
+        "satuRn": 41,
+        "both": 41
+       },
+       "empirical_calls": {
+        "saturna": 0,
+        "satuRn": 0,
+        "both": 0
+       },
+       "null_difference": {
+        "location": 6.461922309047852e-08,
+        "scale": 3.9915353866604164e-07
+       }
+      }
+     },
+     "criteria": {
+      "regular quantities and missing values": true,
+      "regular calls": true,
+      "empirical calls": true,
+      "empirical null within 1e-5": true
+     },
+     "empirical values within the older budget (reported only)": false
+    }
+   ]
+  }
+ ],
+ "change_from_0.1.0rc2": {
+  "balanced": {
+   "regular_calls": [
+    2,
+    2
+   ],
+   "empirical_calls": [
+    0,
+    0
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 8.881784197001252e-16,
+     "max_fraction_of_limit": 4.043059414996011e-07
+    },
+    "covariance_unscaled": {
+     "max_absolute": 6.938893903907228e-18,
+     "max_fraction_of_limit": 2.4581821321910002e-08
+    },
+    "dispersion": {
+     "max_absolute": 2.842170943040401e-14,
+     "max_fraction_of_limit": 6.661361006374646e-08
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 2.1316282072803006e-14,
+     "max_fraction_of_limit": 5.497745061992882e-08
+    },
+    "df_posterior": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "estimate": {
+     "max_absolute": 6.661338147750939e-16,
+     "max_fraction_of_limit": 4.043059414996011e-07
+    },
+    "standard_error": {
+     "max_absolute": 2.220446049250313e-16,
+     "max_fraction_of_limit": 2.2425367771033477e-08
+    },
+    "df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "statistic": {
+     "max_absolute": 3.1086244689504383e-15,
+     "max_fraction_of_limit": 5.374959060380639e-07
+    },
+    "pvalue": {
+     "max_absolute": 1.3322676295501878e-15,
+     "max_fraction_of_limit": 2.0618719988847414e-07
+    },
+    "fdr": {
+     "max_absolute": 1.7763568394002505e-15,
+     "max_fraction_of_limit": 1.363962713335554e-07
+    }
+   }
+  },
+  "unequal_df": {
+   "regular_calls": [
+    1,
+    1
+   ],
+   "empirical_calls": [
+    0,
+    0
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 9.992007221626409e-16,
+     "max_fraction_of_limit": 7.779445198139796e-07
+    },
+    "covariance_unscaled": {
+     "max_absolute": 2.42861286636753e-17,
+     "max_fraction_of_limit": 5.002946932916862e-08
+    },
+    "dispersion": {
+     "max_absolute": 1.4210854715202004e-14,
+     "max_fraction_of_limit": 8.869039976571069e-08
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 1.687538997430238e-13,
+     "max_fraction_of_limit": 2.1766235764395695e-06
+    },
+    "df_posterior": {
+     "max_absolute": 1.687538997430238e-13,
+     "max_fraction_of_limit": 9.139034910922022e-07
+    },
+    "estimate": {
+     "max_absolute": 9.992007221626409e-16,
+     "max_fraction_of_limit": 2.2753955216283825e-07
+    },
+    "standard_error": {
+     "max_absolute": 2.9698465908722937e-15,
+     "max_fraction_of_limit": 1.0152262017700117e-06
+    },
+    "df": {
+     "max_absolute": 1.687538997430238e-13,
+     "max_fraction_of_limit": 9.139034910922022e-07
+    },
+    "statistic": {
+     "max_absolute": 5.284661597215745e-14,
+     "max_fraction_of_limit": 1.2677285089302362e-06
+    },
+    "pvalue": {
+     "max_absolute": 1.1157741397482823e-14,
+     "max_fraction_of_limit": 2.905229325236477e-06
+    },
+    "fdr": {
+     "max_absolute": 7.438494264988549e-15,
+     "max_fraction_of_limit": 5.440491612739841e-07
+    }
+   }
+  },
+  "empirical": {
+   "regular_calls": [
+    42,
+    42
+   ],
+   "empirical_calls": [
+    37,
+    37
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 1.7763568394002505e-15,
+     "max_fraction_of_limit": 2.2265650335996533e-06
+    },
+    "covariance_unscaled": {
+     "max_absolute": 1.249000902703301e-16,
+     "max_fraction_of_limit": 8.906559789771411e-08
+    },
+    "dispersion": {
+     "max_absolute": 3.907985046680551e-14,
+     "max_fraction_of_limit": 1.800985749599068e-07
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 2.842170943040401e-14,
+     "max_fraction_of_limit": 1.366022088768229e-07
+    },
+    "df_posterior": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "estimate": {
+     "max_absolute": 1.3322676295501878e-15,
+     "max_fraction_of_limit": 2.2265650335996533e-06
+    },
+    "standard_error": {
+     "max_absolute": 5.551115123125783e-16,
+     "max_fraction_of_limit": 5.361747256456422e-08
+    },
+    "df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "statistic": {
+     "max_absolute": 8.992806499463768e-15,
+     "max_fraction_of_limit": 6.584025907177322e-06
+    },
+    "pvalue": {
+     "max_absolute": 5.551115123125783e-15,
+     "max_fraction_of_limit": 5.318074158980527e-07
+    },
+    "fdr": {
+     "max_absolute": 7.105427357601002e-15,
+     "max_fraction_of_limit": 5.07865044335044e-07
+    },
+    "empirical_pvalue": {
+     "max_absolute": 5.329070518200751e-15,
+     "max_fraction_of_limit": 3.137167491163055e-09
+    },
+    "empirical_fdr": {
+     "max_absolute": 8.992806499463768e-15,
+     "max_fraction_of_limit": 3.140360793248594e-09
+    }
+   }
+  },
+  "covariate": {
+   "regular_calls": [
+    2,
+    2
+   ],
+   "empirical_calls": [
+    0,
+    0
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 1.3322676295501878e-15,
+     "max_fraction_of_limit": 1.1096163777672642e-06
+    },
+    "covariance_unscaled": {
+     "max_absolute": 3.122502256758253e-17,
+     "max_fraction_of_limit": 5.5610699610525395e-08
+    },
+    "dispersion": {
+     "max_absolute": 3.019806626980426e-14,
+     "max_fraction_of_limit": 1.7345743133749746e-07
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 1.7763568394002505e-14,
+     "max_fraction_of_limit": 1.3192810821626237e-07
+    },
+    "df_posterior": {
+     "max_absolute": 5.329070518200751e-15,
+     "max_fraction_of_limit": 1.665103942725685e-08
+    },
+    "estimate": {
+     "max_absolute": 8.881784197001252e-16,
+     "max_fraction_of_limit": 1.4284541818577798e-06
+    },
+    "standard_error": {
+     "max_absolute": 3.885780586188048e-16,
+     "max_fraction_of_limit": 5.219408263075786e-08
+    },
+    "df": {
+     "max_absolute": 5.329070518200751e-15,
+     "max_fraction_of_limit": 1.665103942725685e-08
+    },
+    "statistic": {
+     "max_absolute": 2.4771851236948805e-15,
+     "max_fraction_of_limit": 3.759189469176445e-06
+    },
+    "pvalue": {
+     "max_absolute": 1.887379141862766e-15,
+     "max_fraction_of_limit": 1.5749947432826666e-07
+    },
+    "fdr": {
+     "max_absolute": 1.5543122344752192e-15,
+     "max_fraction_of_limit": 9.300767196256437e-08
+    }
+   }
+  },
+  "pasilla": {
+   "regular_calls": [
+    293,
+    293
+   ],
+   "empirical_calls": [
+    0,
+    0
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 8.677503160470224e-13,
+     "max_fraction_of_limit": 6.130693946299369e-05
+    },
+    "covariance_unscaled": {
+     "max_absolute": 1.1984857550828565e-13,
+     "max_fraction_of_limit": 2.3421984408217368e-05
+    },
+    "dispersion": {
+     "max_absolute": 1.8479795471648686e-10,
+     "max_fraction_of_limit": 5.991960248356174e-05
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 6.601112545467913e-09,
+     "max_fraction_of_limit": 0.00010589562198098285
+    },
+    "df_posterior": {
+     "max_absolute": 3.725020292222325e-12,
+     "max_fraction_of_limit": 3.599561822527891e-05
+    },
+    "estimate": {
+     "max_absolute": 8.677503160470224e-13,
+     "max_fraction_of_limit": 3.7455133774483874e-05
+    },
+    "standard_error": {
+     "max_absolute": 2.1866952693017083e-12,
+     "max_fraction_of_limit": 5.209635023086751e-05
+    },
+    "df": {
+     "max_absolute": 3.725020292222325e-12,
+     "max_fraction_of_limit": 3.599561822527891e-05
+    },
+    "statistic": {
+     "max_absolute": 2.227551476607914e-11,
+     "max_fraction_of_limit": 7.85066297856027e-05
+    },
+    "pvalue": {
+     "max_absolute": 4.407030296249559e-13,
+     "max_fraction_of_limit": 0.00017881501901653328
+    },
+    "fdr": {
+     "max_absolute": 9.192646643896296e-13,
+     "max_fraction_of_limit": 0.00016194247102603644
+    },
+    "empirical_pvalue": {
+     "max_absolute": 4.4030731283228874e-09,
+     "max_fraction_of_limit": 0.010796315867955873
+    },
+    "empirical_fdr": {
+     "max_absolute": 4.054186986124364e-09,
+     "max_fraction_of_limit": 0.0013494171158684619
+    }
+   }
+  },
+  "gse172421 without the two failed genes": {
+   "regular_calls": [
+    3458,
+    3458
+   ],
+   "empirical_calls": [
+    0,
+    0
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 4.884981308350689e-13,
+     "max_fraction_of_limit": 0.00015237110019267772
+    },
+    "covariance_unscaled": {
+     "max_absolute": 4.463651670505442e-13,
+     "max_fraction_of_limit": 6.439529445078214e-05
+    },
+    "dispersion": {
+     "max_absolute": 1.8098944565281272e-10,
+     "max_fraction_of_limit": 3.3675000548188955e-05
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 1.120952219935134e-10,
+     "max_fraction_of_limit": 1.3556970780793982e-05
+    },
+    "df_posterior": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "estimate": {
+     "max_absolute": 4.858335955759685e-13,
+     "max_fraction_of_limit": 0.00015237110019267772
+    },
+    "standard_error": {
+     "max_absolute": 1.7124079931818414e-12,
+     "max_fraction_of_limit": 3.210113668624911e-05
+    },
+    "df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "statistic": {
+     "max_absolute": 1.6302514893595799e-12,
+     "max_fraction_of_limit": 0.0001689786324715785
+    },
+    "pvalue": {
+     "max_absolute": 3.963496197911809e-13,
+     "max_fraction_of_limit": 0.00010010261431522419
+    },
+    "fdr": {
+     "max_absolute": 2.3803181647963356e-13,
+     "max_fraction_of_limit": 2.5894365249751044e-05
+    },
+    "empirical_pvalue": {
+     "max_absolute": 6.928571827380381e-09,
+     "max_fraction_of_limit": 0.019368854357915914
+    },
+    "empirical_fdr": {
+     "max_absolute": 4.309392842571924e-10,
+     "max_fraction_of_limit": 0.00014222445676462727
+    }
+   }
+  },
+  "gtex heart": {
+   "regular_calls": [
+    3113,
+    3113
+   ],
+   "empirical_calls": [
+    270,
+    270
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 5.484501741648273e-14,
+     "max_fraction_of_limit": 9.490824300286438e-05
+    },
+    "covariance_unscaled": {
+     "max_absolute": 2.1076890233118206e-16,
+     "max_fraction_of_limit": 8.170531989482345e-07
+    },
+    "dispersion": {
+     "max_absolute": 1.0186340659856796e-10,
+     "max_fraction_of_limit": 9.391883895256997e-06
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 9.458744898438454e-11,
+     "max_fraction_of_limit": 8.74211977014629e-06
+    },
+    "df_posterior": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "estimate": {
+     "max_absolute": 5.484501741648273e-14,
+     "max_fraction_of_limit": 9.490824300286438e-05
+    },
+    "standard_error": {
+     "max_absolute": 3.2307490016592055e-14,
+     "max_fraction_of_limit": 2.5798068703115413e-06
+    },
+    "df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "statistic": {
+     "max_absolute": 3.9643288651802777e-13,
+     "max_fraction_of_limit": 0.0005741949704327371
+    },
+    "pvalue": {
+     "max_absolute": 3.079758670310184e-13,
+     "max_fraction_of_limit": 2.2032370244140534e-05
+    },
+    "fdr": {
+     "max_absolute": 1.0291767438275201e-13,
+     "max_fraction_of_limit": 3.124448411249079e-05
+    },
+    "empirical_pvalue": {
+     "max_absolute": 2.2537527399890678e-13,
+     "max_fraction_of_limit": 1.5545137646622125e-07
+    },
+    "empirical_fdr": {
+     "max_absolute": 3.235189893757706e-13,
+     "max_fraction_of_limit": 2.810819855307442e-07
+    }
+   }
+  },
+  "gtex artery": {
+   "regular_calls": [
+    1618,
+    1618
+   ],
+   "empirical_calls": [
+    0,
+    0
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 4.0187297933869104e-13,
+     "max_fraction_of_limit": 0.00012777710806375915
+    },
+    "covariance_unscaled": {
+     "max_absolute": 4.067926551165613e-15,
+     "max_fraction_of_limit": 1.2992828222225931e-05
+    },
+    "dispersion": {
+     "max_absolute": 4.6270542952697724e-11,
+     "max_fraction_of_limit": 3.200435290985291e-05
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 4.297362465877086e-11,
+     "max_fraction_of_limit": 2.52089170865053e-05
+    },
+    "df_posterior": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "estimate": {
+     "max_absolute": 4.0187297933869104e-13,
+     "max_fraction_of_limit": 0.00012777710806375915
+    },
+    "standard_error": {
+     "max_absolute": 6.206146707654625e-14,
+     "max_fraction_of_limit": 6.840748291784511e-06
+    },
+    "df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "statistic": {
+     "max_absolute": 9.523493105234593e-13,
+     "max_fraction_of_limit": 0.00022550322191683652
+    },
+    "pvalue": {
+     "max_absolute": 7.123190925995004e-13,
+     "max_fraction_of_limit": 4.735663721045977e-05
+    },
+    "fdr": {
+     "max_absolute": 2.708944180085382e-13,
+     "max_fraction_of_limit": 2.3474970553859306e-05
+    },
+    "empirical_pvalue": {
+     "max_absolute": 9.61037471824966e-10,
+     "max_fraction_of_limit": 0.002393507439813251
+    },
+    "empirical_fdr": {
+     "max_absolute": 1.328359000574153e-08,
+     "max_fraction_of_limit": 0.009510503680373384
+    }
+   }
+  },
+  "gtex skin": {
+   "regular_calls": [
+    334,
+    334
+   ],
+   "empirical_calls": [
+    1,
+    1
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 8.08242361927114e-14,
+     "max_fraction_of_limit": 8.56138846568355e-05
+    },
+    "covariance_unscaled": {
+     "max_absolute": 5.143455106271233e-16,
+     "max_fraction_of_limit": 1.905690251292527e-06
+    },
+    "dispersion": {
+     "max_absolute": 1.8189894035458565e-11,
+     "max_fraction_of_limit": 1.0591750969636607e-05
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 1.8189894035458565e-11,
+     "max_fraction_of_limit": 1.0174805694087152e-05
+    },
+    "df_posterior": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "estimate": {
+     "max_absolute": 8.058831379997855e-14,
+     "max_fraction_of_limit": 8.56138846568355e-05
+    },
+    "standard_error": {
+     "max_absolute": 2.1538326677728037e-14,
+     "max_fraction_of_limit": 3.717509357364344e-06
+    },
+    "df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "statistic": {
+     "max_absolute": 5.166977956605479e-13,
+     "max_fraction_of_limit": 0.0002774341654670911
+    },
+    "pvalue": {
+     "max_absolute": 3.6282088444750116e-13,
+     "max_fraction_of_limit": 4.692043720738658e-05
+    },
+    "fdr": {
+     "max_absolute": 3.044231533522179e-13,
+     "max_fraction_of_limit": 4.29587426625984e-05
+    },
+    "empirical_pvalue": {
+     "max_absolute": 2.696731726814505e-13,
+     "max_fraction_of_limit": 2.7940090189323056e-07
+    },
+    "empirical_fdr": {
+     "max_absolute": 3.355093980417223e-13,
+     "max_fraction_of_limit": 2.8409711364426175e-07
+    }
+   }
+  }
+ }
+}

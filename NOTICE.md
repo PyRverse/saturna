@@ -29,8 +29,8 @@ limma 3.68.5, revision 825d1c8330d024adb6c54af66d79b0f4ec258530:
 https://github.com/bioc/limma/tree/825d1c8330d024adb6c54af66d79b0f4ec258530/R .
 The actual reference runtime was limma 3.68.4, revision
 7c11dae9f0568f17d879280450e557f8851743d5. These routines were checked against
-that runtime. Changes include NumPy arrays, SciPy special functions and bounded
-optimization, explicit supported-input validation, and omission of robust and
+that runtime. Changes include NumPy arrays, SciPy special functions, Brent's bounded
+minimizer (fmin, Netlib, public domain) with the constants of R's optimize, explicit supported-input validation, and omission of robust and
 covariate-trend estimators. Further upstream authors are listed in limma's
 DESCRIPTION at the cited revision.
 

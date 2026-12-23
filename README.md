@@ -4,13 +4,36 @@
 models to transcript count matrices, moderates dispersion across transcripts,
 and tests numeric contrasts. The name is a short, pronounceable nod to satuRn.
 
-Version **0.1.0rc2** is a release candidate for **independent bulk samples**:
-quasi-binomial fits, moderated tests, BH and empirical calibration. It
-reproduces a documented subset of satuRn 1.20.0 and runs without R. Genuine
-R-generated fixtures cover model fitting, equal and unequal residual degrees of
-freedom, covariates, moderation, and empirical-null correction. This is a port
-with a bounded support contract, not a drop-in replacement for the entire R
-package. It has had no independent statistical review.
+Version **0.1.0rc2** is a release candidate for **independent bulk samples**. It runs
+without R.
+
+## What works and what is missing
+
+Saturna is an independent port. The authors of satuRn did not make it and have not
+endorsed it. It follows **satuRn 1.20.0** (Bioconductor 3.23).
+
+- **Works:** quasi-binomial fits, moderated tests, BH and empirical correction for
+  numeric designs and contrasts. Every transcript gets a status, and one that cannot be
+  fitted no longer stops the run. (The status is newer than 0.1.0rc2; see the
+  [changelog](https://github.com/PyRverse/saturna/blob/main/CHANGELOG.md).)
+- **Missing:** formulas, several contrasts per call, sparse matrices, plots, stage-wise
+  testing and R containers.
+- **Not supported:** single cells, repeated measures and any other samples that are not
+  independent.
+- **Small studies:** results from a few samples per group need care. In a pilot of 50
+  random 3-against-3 splits of heart samples from 24 donors, where no difference is
+  expected, the share of regular p-values below 0.05 ranged from 0.02 to 0.21 between
+  splits. At FDR 0.05 there was at least one false call in 1 of 50 splits with regular
+  and 2 of 50 with empirical values. satuRn made the same calls. This was a pilot, not
+  proof of error control. Others report that satuRn finds very little below 10 samples
+  per group.
+- **Agreement with R** is numerical and covers the tested data only. Empirical p-values
+  fail their strict limit on real data. There has been no independent statistical
+  review.
+
+See [Coming from satuRn](https://github.com/PyRverse/saturna/blob/main/docs/coming-from-r.md)
+for a function table and [how results are judged against
+R](https://github.com/PyRverse/saturna/blob/main/docs/acceptance.md).
 
 ## Install
 
@@ -54,16 +77,20 @@ include an intercept column yourself. DataFrame labels must match in order.
 
 The result contains the contrast estimate (natural-log odds), standard error,
 posterior degrees of freedom, moderated t statistic, regular p-value and BH FDR,
-and empirical p-value and FDR. Empirical correction runs automatically with at
-least 500 valid tests. Below that threshold it warns and leaves empirical columns
-missing; use `empirical=False` to explicitly request regular tests only.
+empirical p-value and FDR, and a status. Empirical correction runs automatically with
+at least 500 valid tests. Below that threshold, or if it fails, it warns and leaves the
+empirical columns missing; use `empirical=False` for regular tests only.
 
-Supported: dense numeric counts, at least two transcripts per gene, full-rank
-numeric designs, continuous covariates, one numeric contrast per call, nonrobust
-moderation without a trend, and the two-stage central empirical-null likelihood.
-Single-cell inference, repeated-measure correlation, robust/trend moderation,
-stageR, sparse or delayed arrays, formulas, quantification, and plotting are outside
-this release. See the [support matrix](https://github.com/PyRverse/saturna/blob/main/docs/support.md) and [methods](https://github.com/PyRverse/saturna/blob/main/docs/methods.md).
+A transcript that cannot be tested has missing values and a status such as `no_reads`
+or `single_transcript`. `fit_dtu(..., on_failure="raise")` stops at the first problem
+instead.
+
+Supported: dense numeric counts, numeric designs, continuous covariates, one numeric
+contrast per call, nonrobust moderation without a trend, and the two-stage central
+empirical-null likelihood. Robust and trended moderation, quantification and the
+features listed as missing above are outside this release. See the
+[support matrix](https://github.com/PyRverse/saturna/blob/main/docs/support.md) and
+[methods](https://github.com/PyRverse/saturna/blob/main/docs/methods.md).
 
 ## Development
 
@@ -87,11 +114,11 @@ samples), fit and regular-test outputs agree to within 7.9e-11 relative error,
 and calls at FDR 0.05 are identical (293 transcripts). Empirical p-values differ
 by up to 1.1e-5 relative, because the independent empirical-null optimizer stops
 at a slightly different point. This fails the original empirical tolerance; a
-documented post hoc gate passes. Genes whose transcripts quantified identically
-must be filtered before using Saturna. Run it with
+documented post hoc gate passes. Run it with
 `python benchmarks/pasilla/compare.py`. The second benchmark (GSE172421,
-46,688 transcripts, six cultures) fails its frozen protocol: Saturna rejects two
-divergent fits that satuRn returns. Neither dataset produced empirical calls.
+46,688 transcripts, six cultures) fails its frozen protocol, because Saturna rejected
+two divergent fits that satuRn returns. Saturna now refits them by default. Neither
+dataset produced empirical calls.
 On a later [GTEx heart contrast](https://github.com/PyRverse/saturna/blob/main/benchmarks/gtex-sequence/results.md) both tools
 made the same 270 empirical calls, with 49 values within 10% of the 0.05
 threshold, but 4,379 empirical BH values exceeded the numerical tolerance. See

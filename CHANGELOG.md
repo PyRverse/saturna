@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Every transcript now gets a status, and one that cannot be fitted no longer stops the
+  run. It has missing values and takes no part in moderation. `fit_dtu` gives one warning
+  with the number of transcripts per status. `on_failure="raise"` keeps the old behaviour.
+- Fits that run away are refitted with step-halving. `divergent="satuRn"` keeps satuRn's
+  numbers instead.
+- Transcripts with zero dispersion are kept and moderated as in limma. They were rejected
+  before.
+- Redundant design columns are dropped with a warning, the later ones first. They were
+  rejected before.
+- If empirical correction fails in the `"auto"` mode, regular results are kept.
+  `empirical=True` still raises.
+- Fitting works on blocks of transcripts and is much faster. On the archived comparisons,
+  regular results moved by less than 0.1% of their tolerance and empirical values by
+  less than 2%. No call changed.
+
+### Added
+- `status` in `DTUFit` and as the last column of the result table, `status_counts` in its
+  attributes, and `dropped_coefficients` in `DTUFit`.
+- A contrast that a gene's samples do not identify is left missing, with the status
+  `contrast_not_estimable`.
+- satuRn references for difficult transcripts (reference/status) and comparisons on
+  unfiltered data (benchmarks/unfiltered).
+- [How results are judged against R](docs/acceptance.md), [Coming from
+  satuRn](docs/coming-from-r.md) and a named list of differences in docs/support.md.
+
 ## 0.1.0rc2
 
 Packaging metadata, platform tests and a self-contained README example.

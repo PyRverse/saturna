@@ -18,6 +18,7 @@ python benchmarks/unfiltered/compare.py pasilla
 python benchmarks/unfiltered/compare.py gse172421 --input "$gse"
 Rscript --vanilla benchmarks/unfiltered/vignette.R tx2gene.csv "$vignette"
 python benchmarks/unfiltered/compare.py vignette --input "$vignette"
+Rscript --vanilla benchmarks/unfiltered/reorder.R reordering.csv
 ```
 
 `$gse` is the folder written by benchmarks/gse172421/check.R. tx2gene.csv has the
@@ -25,6 +26,9 @@ columns isoform_id and gene_id for every transcript of Ensembl 98 mouse genes
 (GRCm38.98), without version suffixes. The vignette counts ship with satuRn; the terms
 of the underlying data were not checked, so neither they nor derived tables are
 stored here.
+
+reorder.R measures how far satuRn itself moves when the pasilla samples are reordered.
+Results are in docs/realdata.md.
 
 ## Limits
 

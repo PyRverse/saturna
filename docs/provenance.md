@@ -128,6 +128,8 @@ holds made-up p-values and the output of stageR 1.33.0 and DEXSeq 1.60.0 for the
 benchmarks/vignette follows the published vignette of satuRn 1.20.0 (Artistic-2.0). Its cells
 come from Tasic et al. (2018) through satuRn's package; their terms were not checked, so the
 counts and full results are not stored. benchmarks/null uses only simulated counts.
+benchmarks/null-gtex uses 250 samples of the GTEx v8 inputs named in benchmarks/gtex-v8. Only summary
+numbers per split are stored, without sample IDs or transcripts.
 
 ## Fitting and moderation code
 

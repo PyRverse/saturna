@@ -23,7 +23,7 @@ written first:
 
 [realdata.md](realdata.md#bioconductor-324-2026-12-23) has the numbers. This covers R 4.6.1 on
 Linux x86-64. The mixture and skin comparisons, the simulated null study and the reordering
-test were not repeated. The two-stage test is compared with stageR 1.33.0 and DEXSeq 1.60.0 of 3.24.
+test were not repeated. The null study on GTEx heart used 3.24. The two-stage test is compared with stageR 1.33.0 and DEXSeq 1.60.0 of 3.24.
 
 ## Three separate judgements
 

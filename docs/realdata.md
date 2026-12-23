@@ -419,3 +419,10 @@ From counts to the end, with Saturna's own p-values, all genes and transcripts f
 Empirical p-values gave no gene in the other cases. The vignette's own code treats missing results
 differently (S12). On its data this changes one gene and one transcript, for contrast 1 with
 regular p-values at 0.2.
+
+## False calls between random halves, 2026-12-23
+
+250 GTEx heart samples (left ventricle) were split at random into groups of 5 and of 10, 200 times
+each ([protocol](../benchmarks/null-gtex/README.md), [results](../benchmarks/null-gtex/results.md)).
+Regular results had a false call at 0.05 in 5.0% and 9.0% of the splits, empirical ones in 5.5% and
+8.0%. satuRn 1.22.0 made the same calls in all 12 splits that were repeated in R.

@@ -21,6 +21,7 @@ simulated = runpy.run_path(str(HERE.parent / "null/run.py"))
 skin = runpy.run_path(str(HERE.parent / "gtex-skin/prepare_skin.py"))
 TISSUE, LEAST_RIN, SAMPLES = "Heart - Left Ventricle", 7, 250
 SIZES, SPLITS, IN_R = (5, 10), 200, 5
+PLANNED = [f"{size}-{index}" for size in SIZES for index in range(IN_R)]
 DIGESTS = {"counts.gz": "79542dae769a228ec48665a001c9f22681a934e5f778e69f4b8945bf16cc0324",
            "samples.txt": "74f6ab4c34ed2648d708a0ae6e6dff324f6c86ea723ae7d1c37d76f5221148f0"}
 NOT_COMPARED = ["partially_estimable", "contrast_not_estimable", "too_few_samples"]
@@ -112,16 +113,15 @@ def report(output):
         "summary": summarise(table)})
 
 
-def export(work, target):
+def export(work, target, names):
     counts, genes = load(work)
-    for size in SIZES:
-        for index in range(IN_R):
-            data, _ = draw(counts, size, index)
-            folder = target / f"{size}-{index}"
-            folder.mkdir(parents=True, exist_ok=True)
-            present = data.sum(axis=1) > 0
-            data[present].assign(gene_id=genes).loc[:, ["gene_id", *data]].to_csv(
-                folder / "counts.csv", index_label="isoform_id", lineterminator="\n")
+    for name in names:
+        data, _ = draw(counts, *map(int, name.split("-")))
+        folder = target / name
+        folder.mkdir(parents=True, exist_ok=True)
+        present = data.sum(axis=1) > 0
+        data[present].assign(gene_id=genes).loc[:, ["gene_id", *data]].to_csv(
+            folder / "counts.csv", index_label="isoform_id", lineterminator="\n")
 
 
 def compare_split(ours, theirs, null):
@@ -145,27 +145,25 @@ def compare_split(ours, theirs, null):
             "largest_difference": gaps, "not_compared": int(len(theirs) - len(rows))}
 
 
-def compare(work, reference, output):
+def compare(work, reference, output, names):
     counts, genes = load(work)
     runtime = json.loads((reference / "runtime.json").read_text())
     splits = {}
-    for size in SIZES:
-        for index in range(IN_R):
-            name = f"{size}-{index}"
-            data, group = draw(counts, size, index)
-            data = data[data.sum(axis=1) > 0]
-            kept = pd.read_csv(reference / name / "keep.csv", index_col=0)["keep"]
-            theirs = pd.read_csv(reference / name / "result.csv", index_col=0)
-            same = bool((saturna.filter_transcripts(data, group=group) == kept).all())
-            null = runtime["null"][name]
-            ours = simulated["analyse"](data, genes[data.index], group, divergent="satuRn")
-            row = compare_split(ours, theirs, null)
-            row["same_filter"] = same
-            row["passed"] = row["passed"] and same
-            default = simulated["analyse"](data, genes[data.index], group)
-            row["refitted"] = int((default["status"] == "refitted").sum())
-            row["calls_of_default_mode"] = simulated["compare_one"](default, theirs, null)[1]
-            splits[name] = row
+    for name in names:
+        data, group = draw(counts, *map(int, name.split("-")))
+        data = data[data.sum(axis=1) > 0]
+        kept = pd.read_csv(reference / name / "keep.csv", index_col=0)["keep"]
+        theirs = pd.read_csv(reference / name / "result.csv", index_col=0)
+        same = bool((saturna.filter_transcripts(data, group=group) == kept).all())
+        null = runtime["null"][name]
+        ours = simulated["analyse"](data, genes[data.index], group, divergent="satuRn")
+        row = compare_split(ours, theirs, null)
+        row["same_filter"] = same
+        row["passed"] = row["passed"] and same
+        default = simulated["analyse"](data, genes[data.index], group)
+        row["refitted"] = int((default["status"] == "refitted").sum())
+        row["calls_of_default_mode"] = simulated["compare_one"](default, theirs, null)[1]
+        splits[name] = row
     result = {"passed": all(row["passed"] for row in splits.values()),
               "reference": {key: runtime[key] for key in ("R", "packages")}, "splits": splits}
     output.mkdir(parents=True, exist_ok=True)
@@ -187,9 +185,11 @@ def main():
     command = commands.add_parser("export")
     command.add_argument("work", type=Path)
     command.add_argument("target", type=Path)
+    command.add_argument("--only", nargs="+", default=PLANNED, metavar="SIZE-INDEX")
     command = commands.add_parser("compare")
     for name in ("work", "reference", "output"):
         command.add_argument(name, type=Path)
+    command.add_argument("--only", nargs="+", default=PLANNED, metavar="SIZE-INDEX")
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.work)
@@ -200,9 +200,9 @@ def main():
     elif args.command == "report":
         report(args.output)
     elif args.command == "export":
-        export(args.work, args.target)
+        export(args.work, args.target, args.only)
     else:
-        compare(args.work, args.reference, args.output)
+        compare(args.work, args.reference, args.output, args.only)
 
 
 if __name__ == "__main__":

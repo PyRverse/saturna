@@ -59,4 +59,6 @@ Rscript --vanilla benchmarks/null/satuRn.R "$work/r"
 python benchmarks/null-gtex/run.py compare "$work" "$work/r" reports/latest/null-gtex
 ```
 
-`split --size 5` runs one size only, so that both can run at the same time. `report` then joins them.
+`split --size 5` runs one size only, so that both can run at the same time.
+`report` then joins them. `export` and `compare` take `--only 10-34` for other splits than those planned.
+The [results](results.md) are in a separate file.

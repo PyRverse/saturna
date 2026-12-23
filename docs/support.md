@@ -317,7 +317,7 @@ of the splits, empirical ones in 5.5% and 8.0%. The intervals of the empirical r
 called with regular values and none with empirical ones. So `empirical_fdr` protects
 against large hidden differences, but not against every false call. 25 of the 27 splits with an
 empirical call had a fitted null narrower than 1, which makes p-values smaller. This was noticed
-afterwards. If `result.attrs["empirical_null"]["scale"]` is below 1, doubt the empirical calls.
+afterwards. satuRn made the same calls in the 12 splits repeated in R, including that with 1,411. If `result.attrs["empirical_null"]["scale"]` is below 1, doubt the empirical calls.
 
 **Small studies.** A pilot counted false calls where no difference is expected, 50 data
 sets per case. With 3 against 3 samples the share of regular p-values below 0.05 was

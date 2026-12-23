@@ -371,8 +371,10 @@ edgeR keeps in all 20.
 ## Bioconductor 3.24, 2026-12-23
 
 All references above come from Bioconductor 3.23. The main comparisons were run again with
-satuRn 1.22.0, limma 4.0.1 and edgeR 5.0.1. The
-[limits and scripts](../benchmarks/bioc-3.24/README.md) were written first; the report is
+satuRn 1.22.0, limma 4.0.1 and edgeR 5.0.1. The [limits](../benchmarks/bioc-3.24/README.md) were
+written first. The script that compares the outputs came later, and its first run reported a
+failure that was a fault of the script. It was
+[corrected](../benchmarks/bioc-3.24/README.md#a-correction); the limits did not change. The report is
 [reports/validated/bioc-3.24-2026-12-23.json](../reports/validated/bioc-3.24-2026-12-23.json).
 **All limits were met.**
 
@@ -393,9 +395,9 @@ The synthetic references passed too, with one exception that was already known: 
 values of one contrast in reference/design (see [support.md](support.md#known-limitations)).
 
 **Calls that differ.** There are none in this table. In the default mode on GSE172421, 33
-regular calls are only in Saturna and 17 only in satuRn, the same as with 3.23. All have one cause: satuRn
-keeps two runaway fits, whose dispersions near 1e17 change the variance prior of every other
-transcript (S2). With `divergent="satuRn"` all 50 disappear. The report lists them.
+regular calls are only in Saturna and 17 only in satuRn, the same as with 3.23. All have one
+cause: satuRn keeps two runaway fits, whose dispersions near 1e17 change the variance prior of
+every other transcript (S2). With `divergent="satuRn"` all 50 disappear. The report lists them.
 
 ## Two-stage testing, 2026-12-23
 

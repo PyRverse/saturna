@@ -22,7 +22,7 @@ differences between the languages.
 ```bash
 bash benchmarks/bioc-3.24/run.sh "$work" "$gse" "$gtex" tx2gene.csv
 bash benchmarks/bioc-3.24/check.sh "$work" "$gse" "$gtex"
-python benchmarks/bioc-3.24/compare.py "$work" --output reports/latest/bioc-3.24.json
+python benchmarks/bioc-3.24/compare.py "$work" "$gse" --output reports/latest/bioc-3.24.json
 ```
 
 `$work` is a new folder. `$gse`, `$gtex` and tx2gene.csv are the inputs described in
@@ -53,3 +53,13 @@ docs/support.md).
 The older budget for empirical values, 3e-8 + 3e-6 x |R|, is reported. It has failed on
 filtered and full pasilla, GSE172421, heart and the vignette with 3.23, and is expected to fail
 again.
+
+## A correction
+
+The limits and the first form of run.sh were committed before the first run. While R was running,
+check.sh was split off from run.sh. It was committed before any Python comparison started.
+compare.py was committed only with the report. **Its first run ended with "failed" for limit A.**
+The cause was the script: it counted eight empty entries (`test_error`, where no error occurred)
+in runtime.json of reference/status as different, although they are empty in both files. Nothing
+else was beyond a limit. The script was corrected and run again on the same R output. The limits
+did not change.

@@ -339,7 +339,8 @@ make single-cell use supported.
 The comparison above took R's filtered data. This one starts from the vignette's count table
 and does every step in both languages: filter, fit, two contrasts, regular and empirical
 values, top transcripts and the numbers in the usage plots. stageR was left out. The
-[limits and scripts](../benchmarks/vignette/README.md) were written first, and the report is
+[limits and scripts](../benchmarks/vignette/README.md) were written first. How the R script reads
+satuRn's plotted values was corrected afterwards; the limits did not change. The report is
 [reports/validated/vignette-2026-12-23.json](../reports/validated/vignette-2026-12-23.json).
 **All seven limits were met.**
 

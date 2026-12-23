@@ -98,11 +98,16 @@ instead.
 ### Filter and plots
 
 These are newer than 0.1.0rc2 too. Plots need matplotlib (`python -m pip install -e
-".[plot]"`). With `group`, a Series with a label for each sample:
+".[plot]"`). This continues the example above:
 
 ```python
+from saturna import filter_transcripts, plot_dtu, plot_empirical_null
+
+gene_ids = pd.Series(genes * 2, index=transcripts)
+group = np.where(condition == 1, "treated", "control")
+
 keep = filter_transcripts(counts, group=group)
-fit = fit_dtu(counts[keep], genes[keep], design)
+fit = fit_dtu(counts[keep], gene_ids[keep], design)
 result = test_dtu(fit, [0, 1])
 plot_empirical_null(result)
 figure = plot_dtu(counts[keep], fit, result, group, top=6)
@@ -112,10 +117,11 @@ figure = plot_dtu(counts[keep], fit, result, group, top=6)
 
 This part is newer than 0.1.0rc2 and works from a source checkout. Formulas need the extra
 package formulaic (`python -m pip install -e ".[formula]"`). `samples` is a DataFrame with
-one row per sample, here with the columns `group` (A, B, C) and `batch`:
+one row per sample. It continues the example above, with made-up groups A, B and C:
 
 ```python
-fit = fit_dtu(counts, genes, "~ group + batch", samples=samples)
+samples = pd.DataFrame({"group": list("AAABBBCC"), "batch": list("xyxyxyxy")})
+fit = fit_dtu(counts, gene_ids, "~ group + batch", samples=samples)
 print(fit.coefficient_names, fit.reference_levels)
 tables = test_dtu(fit, {"B vs A": "groupB", "C vs B": "groupC - groupB"})
 print(tables["C vs B"].head())

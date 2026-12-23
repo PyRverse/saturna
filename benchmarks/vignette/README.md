@@ -51,5 +51,9 @@ known to agree from benchmarks/unfiltered.
 7. For the three transcripts of the vignette's figure and the six top ones, the plotted
    usage, gene totals and fitted usage agree within 1e-9 with the data in R's plots.
 
+reference.R was corrected once after these limits were written, in the commit that has the
+report. It read the plotted values from the data of the whole plot, but satuRn adds the fitted
+usage only to the data of the last layer. It now reads that layer. The limits did not change.
+
 The older budget for empirical values, 3e-8 + 3e-6 x |R|, is reported and is no criterion.
 It failed on these data before.

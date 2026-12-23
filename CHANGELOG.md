@@ -25,6 +25,8 @@
   warning.
 - Counts are checked with array operations. Lists, tables with whole and fractional columns
   and nullable pandas columns are read many times faster. Error messages are the same.
+- A NumPy masked array with masked counts is an error. The mask used to be ignored. `np.matrix`
+  works for whole numbers too.
 - The empirical null was sometimes reported as failed although the optimizer had reached the
   minimum, in 6 of 3,000 simulated data sets. It is now accepted if the gradient vanishes.
 
@@ -35,7 +37,8 @@
 - `plot_dtu` and `plot_empirical_null`. They need matplotlib, in the new optional extra
   `saturna[plot]`.
 - SciPy sparse matrices as counts, with identical results.
-- `DTUFit.design`, the design matrix that was used.
+- `DTUFit.design`, the design matrix that was used, and `DTUFit.sample_ids`, the column names
+  of the counts.
 - A [tutorial](docs/tutorial.md) whose code is run by the tests.
 - The satuRn vignette from start to end in both languages (benchmarks/vignette) and a study of
   false calls in 3,000 simulated data sets without differences (benchmarks/null).

@@ -36,7 +36,8 @@ remain unique.
 If `counts` is a DataFrame, the rows of a DataFrame `design` or `samples` are matched to
 its columns, and a `gene_ids` Series to its rows. A Series or DataFrame of contrasts is
 matched to the coefficient names. Both sides must have the same names, each once. Another
-order is corrected. Anything else raises `ValueError` with the first few names.
+order is corrected. Anything else raises `ValueError` with the first few names. `plot_dtu`
+matches the columns of `counts` to the samples of the fit in the same way.
 
 pandas numbers rows 0, 1, 2, ... if it is given no names. Such labels next to real names
 raise an error, and so do the same integers in another order, because they may be row
@@ -64,7 +65,9 @@ checks are the same, for the stored values.
 A design matrix or a formula can take the place of `group`. One over the largest leverage of
 the design then replaces the group size. As in R, an intercept is added to the design for
 this. `filterByExpr` ignores the design if a group is given; Saturna raises an error if both
-are given. In every comparison, Saturna kept exactly the transcripts that edgeR 4.10.7 keeps:
+are given. The leverage has rounding errors, so Saturna allows 1e-9 in the required number of
+samples, where edgeR allows 1e-14. No design has been found where this changes the result.
+In every comparison, Saturna kept exactly the transcripts that edgeR 4.10.7 keeps:
 22 calls in reference/filter, 20 in benchmarks/filter and the satuRn vignette.
 
 The filter looks at transcripts and not at genes, so a gene can be left with one transcript.

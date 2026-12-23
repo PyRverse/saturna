@@ -14,7 +14,7 @@ import pytest
 from numpy.testing import assert_array_equal
 from scipy import sparse
 
-from saturna import filter_transcripts, fit_dtu
+from saturna import _filter, filter_transcripts, fit_dtu
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "reference/filter"
@@ -82,6 +82,34 @@ def test_a_group_of_labels_a_formula_and_a_matrix_agree(counts):
     assert_array_equal(filter_transcripts(counts, design="~ group", samples=shuffled), expected)
     design = pd.get_dummies(samples["group"]).astype(float)
     assert_array_equal(filter_transcripts(counts, design=design.iloc[::-1]), expected)
+
+
+def test_library_sizes_are_matched_by_name(counts):
+    sizes = pd.Series(np.geomspace(1e4, 1e6, 12), index=counts.columns)
+    options = {"group": ["a", "b"] * 6}
+    expected = filter_transcripts(counts, library_sizes=sizes.to_numpy(), **options)
+    assert_array_equal(filter_transcripts(counts, library_sizes=sizes[::-1], **options), expected)
+    swapped = filter_transcripts(counts, library_sizes=sizes.to_numpy()[::-1], **options)
+    assert (swapped != expected).any()
+
+
+def test_rounding_in_the_leverage_does_not_ask_for_another_sample(monkeypatch):
+    counts = np.array([[20] * 3 + [0] * 3, [20] * 2 + [0] * 4, [20] * 6])
+    design = np.repeat(np.eye(2), 3, axis=0)
+    for largest in (1 / 3, 1 / (3 + 1e-12)):
+        monkeypatch.setattr(_filter, "_largest_leverage", lambda design, value=largest: value)
+        keep = filter_transcripts(counts, design=design, library_sizes=[1000] * 6)
+        assert list(keep) == [True, False, True]
+
+
+def test_repeated_sparse_entries_count_together():
+    # 6 + 6 reads reach the limit of 10 only as a sum.
+    data, columns = [6, 6] * 4, np.repeat(np.arange(4), 2)
+    counts = sparse.coo_matrix((data, ([0] * 8, columns)), shape=(1, 4))
+    options = {"group": ["a", "a", "b", "b"], "library_sizes": [1000] * 4}
+    for table in (counts, counts.toarray(),
+                  sparse.csr_matrix((data, columns, [0, 8]), shape=(1, 4))):
+        assert list(filter_transcripts(table, **options)) == [True]
 
 
 def test_no_limits_keep_everything(counts):

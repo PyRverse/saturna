@@ -8,7 +8,7 @@ import pytest
 from numpy.testing import assert_array_equal
 from scipy import sparse
 
-from saturna import fit_dtu, test_dtu
+from saturna import filter_transcripts, fit_dtu, test_dtu
 from saturna._counts import EXACT, read_counts
 
 REAL = "real numbers, without booleans or strings"
@@ -82,6 +82,27 @@ def test_bad_sparse_values(bad, message):
         read_counts(sparse.csr_matrix(GOOD > 0))
 
 
+@pytest.mark.parametrize("dtype", [int, float])
+def test_array_subclasses(dtype):
+    counts, genes, design = simulated(60)
+    counts = counts.astype(dtype)
+    masked = np.ma.masked_array(counts, mask=counts < 3)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        warnings.simplefilter("ignore", PendingDeprecationWarning)  # np.matrix
+        expected = fit_dtu(counts, genes, design).coefficients
+        kept = filter_transcripts(counts, group=design[:, 1])
+        assert 0 < kept.sum() < len(kept)
+        for same in (np.asmatrix(counts), sparse.csr_matrix(counts).todense(),
+                     np.ma.masked_array(counts)):
+            assert_array_equal(fit_dtu(same, genes, design).coefficients, expected)
+            assert_array_equal(filter_transcripts(same, group=design[:, 1]), kept)
+    with pytest.raises(ValueError, match=FINITE):
+        fit_dtu(masked, genes, design)
+    with pytest.raises(ValueError, match=FINITE):
+        filter_transcripts(masked, group=design[:, 1])
+
+
 def simulated(transcripts=600, samples=8):
     rng = np.random.default_rng(3)
     counts = rng.poisson(rng.gamma(1, 4, (transcripts, 1)), (transcripts, samples))
@@ -109,4 +130,5 @@ def test_sparse_input_is_not_changed_and_repeated_entries_are_added():
     rows = sparse.csr_matrix((np.array([1, 2, 4]), np.array([0, 0, 1]), np.array([0, 2, 3])))
     assert_array_equal(read_counts(counts).toarray(), [[3, 0], [0, 4]])
     assert_array_equal(read_counts(rows).toarray(), [[3, 0], [0, 4]])
+    assert read_counts(rows).nnz == 2
     assert rows.nnz == 3 and rows.dtype.kind == "i"

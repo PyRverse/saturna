@@ -11,6 +11,7 @@ from scipy import sparse
 EXACT = 2**53  # every whole number up to this size is exact in float64
 Counts = ArrayLike | pd.DataFrame | sparse.spmatrix | sparse.sparray
 Matrix = NDArray[np.float64] | Any  # Any: a sparse matrix in CSR format
+NOT_FINITE = "counts must be finite and nonnegative; missing values are unsupported"
 
 
 def _is_real(kind: type) -> bool:
@@ -68,7 +69,9 @@ def _dense(counts) -> NDArray[np.float64]:
             return counts.to_numpy(dtype=float)
         return _from_objects(counts.to_numpy(dtype=object))
     if isinstance(counts, np.ndarray):
-        return _convert(counts)
+        if np.ma.is_masked(counts):
+            raise ValueError(NOT_FINITE)
+        return _convert(np.asarray(counts))  # np.matrix and masked arrays index differently
     return _from_objects(np.asarray(counts, dtype=object))
 
 
@@ -91,7 +94,7 @@ def read_counts(counts: Counts) -> Matrix:
         raise ValueError("counts must be a nonempty transcript-by-sample matrix")
     # A missing value makes both comparisons false.
     if stored.size and not (stored.min() >= 0 and stored.max() < np.inf):
-        raise ValueError("counts must be finite and nonnegative; missing values are unsupported")
+        raise ValueError(NOT_FINITE)
     return values
 
 

@@ -6,7 +6,7 @@ All references in this repository were made with Bioconductor 3.23: satuRn 1.20.
 4.6.1. The pinned reference stays 3.23, and no committed reference file is replaced.
 
 run.sh copies the repository, changes the version numbers in the copy, and runs the
-unchanged R scripts there. The Python comparisons of the copy then read the new R output.
+unchanged R scripts there. check.sh runs the Python comparisons of the copy on the new R output.
 compare.py also compares the new R output with the committed one, to separate changes in R from
 differences between the languages.
 
@@ -21,6 +21,7 @@ differences between the languages.
 
 ```bash
 bash benchmarks/bioc-3.24/run.sh "$work" "$gse" "$gtex" tx2gene.csv
+bash benchmarks/bioc-3.24/check.sh "$work" "$gse" "$gtex"
 python benchmarks/bioc-3.24/compare.py "$work" --output reports/latest/bioc-3.24.json
 ```
 

@@ -1,0 +1,139 @@
+{
+ "edgeR": "4.10.7",
+ "saturna": "0.1.0rc2",
+ "data": [
+  {
+   "name": "gse172421",
+   "transcripts": 46688,
+   "samples": 6,
+   "counts_sha256": "7bf9c0a3debfd781d327a33a1d345737124ab7da912b499bd6dc84841275c2be",
+   "kept": {
+    "group": {
+     "saturna": 44352,
+     "edgeR": 44352,
+     "different": 0
+    },
+    "design": {
+     "saturna": 44352,
+     "edgeR": 44352,
+     "different": 0
+    },
+    "vignette": {
+     "saturna": 44352,
+     "edgeR": 44352,
+     "different": 0
+    },
+    "high": {
+     "saturna": 20756,
+     "edgeR": 20756,
+     "different": 0
+    },
+    "none": {
+     "saturna": 27399,
+     "edgeR": 27399,
+     "different": 0
+    }
+   }
+  },
+  {
+   "name": "heart",
+   "transcripts": 37870,
+   "samples": 48,
+   "counts_sha256": "415ee2b4af827ca31c3e4a8ed855f2cdadc4b2aefa4ea8391d8fabeb194ceb76",
+   "kept": {
+    "group": {
+     "saturna": 37868,
+     "edgeR": 37868,
+     "different": 0
+    },
+    "design": {
+     "saturna": 37868,
+     "edgeR": 37868,
+     "different": 0
+    },
+    "vignette": {
+     "saturna": 37814,
+     "edgeR": 37814,
+     "different": 0
+    },
+    "high": {
+     "saturna": 18812,
+     "edgeR": 18812,
+     "different": 0
+    },
+    "none": {
+     "saturna": 32047,
+     "edgeR": 32047,
+     "different": 0
+    }
+   }
+  },
+  {
+   "name": "esophagus",
+   "transcripts": 40544,
+   "samples": 48,
+   "counts_sha256": "f27210a69e6b3d84a9b3ea00ecba725f39689c54e099f361a0ef2a77885175b7",
+   "kept": {
+    "group": {
+     "saturna": 40536,
+     "edgeR": 40536,
+     "different": 0
+    },
+    "design": {
+     "saturna": 40536,
+     "edgeR": 40536,
+     "different": 0
+    },
+    "vignette": {
+     "saturna": 40451,
+     "edgeR": 40451,
+     "different": 0
+    },
+    "high": {
+     "saturna": 21187,
+     "edgeR": 21187,
+     "different": 0
+    },
+    "none": {
+     "saturna": 34809,
+     "edgeR": 34809,
+     "different": 0
+    }
+   }
+  },
+  {
+   "name": "muscle-heart",
+   "transcripts": 33210,
+   "samples": 48,
+   "counts_sha256": "75eab9c3bf1ca6fadd65915e1004f02edad9d817326454c55eb33d6ce1ee0501",
+   "kept": {
+    "group": {
+     "saturna": 33209,
+     "edgeR": 33209,
+     "different": 0
+    },
+    "design": {
+     "saturna": 33209,
+     "edgeR": 33209,
+     "different": 0
+    },
+    "vignette": {
+     "saturna": 33185,
+     "edgeR": 33185,
+     "different": 0
+    },
+    "high": {
+     "saturna": 17478,
+     "edgeR": 17478,
+     "different": 0
+    },
+    "none": {
+     "saturna": 28382,
+     "edgeR": 28382,
+     "different": 0
+    }
+   }
+  }
+ ],
+ "passed": true
+}

@@ -66,9 +66,9 @@ plots <- c(draw(transcripts = c("ENSMUST00000081554", "ENSMUST00000195963",
                                 "ENSMUST00000132062")), draw(top.n = 6))
 invisible(dev.off())
 plotted <- do.call(rbind, lapply(plots, function(p) {
-    data.frame(isoform_id = p$data$variable, cell = rownames(p$data), group = p$data$group,
-               usage = fmt(p$data$usage), total = fmt(p$data$totalCount),
-               fitted = fmt(p$data$modelled_value))
+    d <- p$layers[[length(p$layers)]]$data  # the last layer has the fitted usage
+    data.frame(isoform_id = d$variable, cell = rownames(d), group = d$group,
+               usage = fmt(d$usage), total = fmt(d$totalCount), fitted = fmt(d$modelled_value))
 }))
 save(unique(plotted), "plotted.csv")
 

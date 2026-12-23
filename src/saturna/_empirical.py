@@ -24,6 +24,22 @@ class EmpiricalNull:
     method: str = "two-stage truncated-normal maximum likelihood (SciPy)"
 
 
+def z_values(pvalues: NDArray, statistics: NDArray) -> NDArray[np.float64]:
+    """satuRn's z-scores. Their sign is the opposite of the sign of the estimate."""
+    return norm.ppf(pvalues / 2) * np.sign(statistics)
+
+
+def usable_z_values(pvalues: NDArray, statistics: NDArray) -> NDArray[np.float64]:
+    """The z-scores that take part in the fit; extreme ones are left out."""
+    z = z_values(pvalues, statistics)
+    return z[np.isfinite(z) & (np.abs(z) < 10)]
+
+
+def window_width(size: int) -> float:
+    """Half width of the central window, in units of the scale of the null."""
+    return float(4.3 * np.exp(-0.26 * np.log10(size)))
+
+
 def _truncated_normal_mle(
     z: NDArray, lower: float, upper: float, start: tuple[float, float]
 ) -> tuple[float, float]:
@@ -76,11 +92,10 @@ def estimate_empirical_null(pvalues: ArrayLike, statistics: ArrayLike) -> Empiri
         raise ValueError("pvalues must lie between zero and one")
     if valid.sum() < 500:
         raise EmpiricalNullError("satuRn's empirical correction requires at least 500 valid tests")
-    z = norm.ppf(p[valid] / 2) * np.sign(t[valid])
-    z = z[np.isfinite(z) & (np.abs(z) < 10)]
+    z = usable_z_values(p[valid], t[valid])
     if z.size < 20:
         raise EmpiricalNullError("Too few finite central statistics after extreme-tail filtering")
-    width_factor = 4.3 * np.exp(-0.26 * np.log10(z.size))
+    width_factor = window_width(z.size)
     median = float(np.median(z))
     scale_start = float(np.diff(np.quantile(z, [0.25, 0.75]))[0] / (2 * norm.ppf(0.75)))
     if not np.isfinite(scale_start) or scale_start <= 1e-8:
@@ -100,5 +115,4 @@ def empirical_pvalues(
 ) -> NDArray[np.float64]:
     p, t = np.asarray(pvalues, dtype=float), np.asarray(statistics, dtype=float)
     with np.errstate(invalid="ignore"):
-        z = norm.ppf(p / 2) * np.sign(t)
-        return 2 * norm.sf(np.abs((z - fitted_null.location) / fitted_null.scale))
+        return 2 * norm.sf(np.abs((z_values(p, t) - fitted_null.location) / fitted_null.scale))

@@ -46,7 +46,8 @@ class DTUFit:
 
     If the design was a formula, it is kept in formula, and reference_levels gives the
     reference level of each category in it. The level is None for a category that has a
-    column for every level, as in "~ 0 + group".
+    column for every level, as in "~ 0 + group". design is the matrix that was used, with
+    one row per sample.
     """
 
     coefficients: NDArray[np.float64]
@@ -65,6 +66,7 @@ class DTUFit:
     dropped_coefficients: tuple[str, ...] = ()
     formula: str | None = None
     reference_levels: dict[str, str | None] | None = None
+    design: NDArray[np.float64] | None = None
     _kept: NDArray[np.bool_] | None = None
     _relations: NDArray[np.float64] | None = None
     _partial: dict[int, PartialFit] | None = None
@@ -245,7 +247,7 @@ def fit_dtu(
         coefficients, unscaled, fit.dispersion, fit.residual_df, moderation.posterior,
         np.where(fitted, fit.residual_df + moderation.prior_df, np.nan), fit.iterations,
         ids, genes, names, moderation,
-        factors, fit.status, dropped, formula, references,
+        factors, fit.status, dropped, formula, references, matrix.copy(),
         kept, relations, fit.partial, fit.coefficients if dropped else None,
     )
 

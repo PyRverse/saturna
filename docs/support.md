@@ -83,8 +83,8 @@ the limits in [acceptance.md](acceptance.md) is a defect or a known limitation.
 - **S5. Zero dispersion.** A dispersion of at most 1e-12 is rounding noise and is set to
   exactly zero. limma's own floor for zeros applies when the prior is estimated.
 - **S6. Rows without a fit in moderation.** Saturna leaves them out. In satuRn their
-  missing degrees of freedom can make limma use its estimator for equal degrees of
-  freedom when the others are unequal, or the reverse.
+  missing degrees of freedom make limma use its estimator for equal degrees of freedom
+  even when the others are unequal.
 - **S7. Iterations.** Saturna allows 100 iterations and satuRn 25. `divergent="satuRn"`
   uses 25.
 - **S8. Empirical null.** It is fitted by an independent optimizer, so empirical values

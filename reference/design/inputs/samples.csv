@@ -1,0 +1,25 @@
+sample_id,group,sex,batch,age,rin,id,tissue site,plate.id,treated,stage,state
+s1,ctl,M,b1,55.8,7.28,1,skin,10,TRUE,late,Tumor
+s2,trtB,M,b2,60.8,8.5,2,heart,9,FALSE,early,normal
+s3,trtA,M,b3,61.5,8.14,3,liver,2,FALSE,early,normal
+s4,ctl,M,b2,51.8,7.47,4,skin,2,TRUE,late,Tumor
+s5,trtB,M,b3,64.2,7.66,1,liver,10,TRUE,early,Border
+s6,trtA,M,b1,62.1,8.44,2,skin,10,TRUE,late,Tumor
+s7,ctl,M,b2,67.7,7.45,3,heart,9,FALSE,late,normal
+s8,trtB,M,b3,39.9,7.85,4,liver,2,FALSE,late,normal
+s9,trtA,M,b3,61.8,7.66,1,skin,2,TRUE,early,Tumor
+s10,ctl,M,b2,63.2,7.22,2,liver,10,TRUE,early,Border
+s11,trtB,M,b2,57.2,7.79,3,skin,10,TRUE,late,Tumor
+s12,trtA,M,b1,54.4,8.15,4,heart,9,FALSE,early,normal
+s13,ctl,F,b2,53.4,8.81,1,liver,2,FALSE,late,normal
+s14,trtB,F,b2,46.7,8.91,2,skin,2,TRUE,late,Tumor
+s15,trtA,F,b2,61.6,8.51,3,liver,10,TRUE,late,Border
+s16,ctl,F,b3,46.7,8.52,4,skin,10,TRUE,early,Tumor
+s17,trtB,F,b2,65.5,8.19,1,heart,9,FALSE,early,normal
+s18,trtA,F,b2,68.6,7.34,2,liver,2,FALSE,late,normal
+s19,ctl,F,b2,55.8,7.97,3,skin,2,TRUE,early,Tumor
+s20,trtB,F,b3,80.1,8.43,4,liver,10,TRUE,late,Border
+s21,trtA,F,b2,59.7,7.99,1,skin,10,TRUE,late,Tumor
+s22,ctl,F,b3,58.9,7.9,2,heart,9,FALSE,late,normal
+s23,trtB,F,b1,67.0,7.05,3,liver,2,FALSE,early,normal
+s24,trtA,F,b2,63.5,7.41,4,skin,2,TRUE,early,Tumor

@@ -1,0 +1,78 @@
+"formula","contrast","coefficient","weight"
+"~ 0 + group + batch","grouptrtB - groupctl","groupctl",-1
+"~ 0 + group + batch","grouptrtB - groupctl","grouptrtB",1
+"~ 0 + group + batch","grouptrtB - groupctl","grouptrtA",0
+"~ 0 + group + batch","grouptrtB - groupctl","batchb2",0
+"~ 0 + group + batch","grouptrtB - groupctl","batchb3",0
+"~ 0 + group + batch","grouptrtA - grouptrtB","groupctl",0
+"~ 0 + group + batch","grouptrtA - grouptrtB","grouptrtB",-1
+"~ 0 + group + batch","grouptrtA - grouptrtB","grouptrtA",1
+"~ 0 + group + batch","grouptrtA - grouptrtB","batchb2",0
+"~ 0 + group + batch","grouptrtA - grouptrtB","batchb3",0
+"~ 0 + group + batch","(grouptrtB + grouptrtA)/2 - groupctl","groupctl",-1
+"~ 0 + group + batch","(grouptrtB + grouptrtA)/2 - groupctl","grouptrtB",0.5
+"~ 0 + group + batch","(grouptrtB + grouptrtA)/2 - groupctl","grouptrtA",0.5
+"~ 0 + group + batch","(grouptrtB + grouptrtA)/2 - groupctl","batchb2",0
+"~ 0 + group + batch","(grouptrtB + grouptrtA)/2 - groupctl","batchb3",0
+"~ 0 + group + batch","batchb2","groupctl",0
+"~ 0 + group + batch","batchb2","grouptrtB",0
+"~ 0 + group + batch","batchb2","grouptrtA",0
+"~ 0 + group + batch","batchb2","batchb2",1
+"~ 0 + group + batch","batchb2","batchb3",0
+"~ 0 + group + batch","2*(grouptrtB - groupctl) - 0.5*(batchb2 + batchb3)","groupctl",-2
+"~ 0 + group + batch","2*(grouptrtB - groupctl) - 0.5*(batchb2 + batchb3)","grouptrtB",2
+"~ 0 + group + batch","2*(grouptrtB - groupctl) - 0.5*(batchb2 + batchb3)","grouptrtA",0
+"~ 0 + group + batch","2*(grouptrtB - groupctl) - 0.5*(batchb2 + batchb3)","batchb2",-0.5
+"~ 0 + group + batch","2*(grouptrtB - groupctl) - 0.5*(batchb2 + batchb3)","batchb3",-0.5
+"~ 0 + group + batch","(groupctl + grouptrtB + grouptrtA)/3","groupctl",0.33333333333333331
+"~ 0 + group + batch","(groupctl + grouptrtB + grouptrtA)/3","grouptrtB",0.33333333333333331
+"~ 0 + group + batch","(groupctl + grouptrtB + grouptrtA)/3","grouptrtA",0.33333333333333331
+"~ 0 + group + batch","(groupctl + grouptrtB + grouptrtA)/3","batchb2",0
+"~ 0 + group + batch","(groupctl + grouptrtB + grouptrtA)/3","batchb3",0
+"~ 0 + group + batch","-groupctl + grouptrtA","groupctl",-1
+"~ 0 + group + batch","-groupctl + grouptrtA","grouptrtB",0
+"~ 0 + group + batch","-groupctl + grouptrtA","grouptrtA",1
+"~ 0 + group + batch","-groupctl + grouptrtA","batchb2",0
+"~ 0 + group + batch","-groupctl + grouptrtA","batchb3",0
+"~ group * sex","grouptrtB","(Intercept)",0
+"~ group * sex","grouptrtB","grouptrtB",1
+"~ group * sex","grouptrtB","grouptrtA",0
+"~ group * sex","grouptrtB","sexM",0
+"~ group * sex","grouptrtB","grouptrtB:sexM",0
+"~ group * sex","grouptrtB","grouptrtA:sexM",0
+"~ group * sex","grouptrtA - grouptrtB","(Intercept)",0
+"~ group * sex","grouptrtA - grouptrtB","grouptrtB",-1
+"~ group * sex","grouptrtA - grouptrtB","grouptrtA",1
+"~ group * sex","grouptrtA - grouptrtB","sexM",0
+"~ group * sex","grouptrtA - grouptrtB","grouptrtB:sexM",0
+"~ group * sex","grouptrtA - grouptrtB","grouptrtA:sexM",0
+"~ group * sex","`grouptrtB:sexM`","(Intercept)",0
+"~ group * sex","`grouptrtB:sexM`","grouptrtB",0
+"~ group * sex","`grouptrtB:sexM`","grouptrtA",0
+"~ group * sex","`grouptrtB:sexM`","sexM",0
+"~ group * sex","`grouptrtB:sexM`","grouptrtB:sexM",1
+"~ group * sex","`grouptrtB:sexM`","grouptrtA:sexM",0
+"~ group * sex","`grouptrtB:sexM` - `grouptrtA:sexM`","(Intercept)",0
+"~ group * sex","`grouptrtB:sexM` - `grouptrtA:sexM`","grouptrtB",0
+"~ group * sex","`grouptrtB:sexM` - `grouptrtA:sexM`","grouptrtA",0
+"~ group * sex","`grouptrtB:sexM` - `grouptrtA:sexM`","sexM",0
+"~ group * sex","`grouptrtB:sexM` - `grouptrtA:sexM`","grouptrtB:sexM",1
+"~ group * sex","`grouptrtB:sexM` - `grouptrtA:sexM`","grouptrtA:sexM",-1
+"~ group * sex","grouptrtB + `grouptrtB:sexM`/2","(Intercept)",0
+"~ group * sex","grouptrtB + `grouptrtB:sexM`/2","grouptrtB",1
+"~ group * sex","grouptrtB + `grouptrtB:sexM`/2","grouptrtA",0
+"~ group * sex","grouptrtB + `grouptrtB:sexM`/2","sexM",0
+"~ group * sex","grouptrtB + `grouptrtB:sexM`/2","grouptrtB:sexM",0.5
+"~ group * sex","grouptrtB + `grouptrtB:sexM`/2","grouptrtA:sexM",0
+"~ group * sex","`(Intercept)` + sexM/2","(Intercept)",1
+"~ group * sex","`(Intercept)` + sexM/2","grouptrtB",0
+"~ group * sex","`(Intercept)` + sexM/2","grouptrtA",0
+"~ group * sex","`(Intercept)` + sexM/2","sexM",0.5
+"~ group * sex","`(Intercept)` + sexM/2","grouptrtB:sexM",0
+"~ group * sex","`(Intercept)` + sexM/2","grouptrtA:sexM",0
+"~ 0 + group:sex","(`grouptrtB:sexM` - `groupctl:sexM`) - (`grouptrtB:sexF` - `groupctl:sexF`)","groupctl:sexF",1
+"~ 0 + group:sex","(`grouptrtB:sexM` - `groupctl:sexM`) - (`grouptrtB:sexF` - `groupctl:sexF`)","grouptrtB:sexF",-1
+"~ 0 + group:sex","(`grouptrtB:sexM` - `groupctl:sexM`) - (`grouptrtB:sexF` - `groupctl:sexF`)","grouptrtA:sexF",0
+"~ 0 + group:sex","(`grouptrtB:sexM` - `groupctl:sexM`) - (`grouptrtB:sexF` - `groupctl:sexF`)","groupctl:sexM",-1
+"~ 0 + group:sex","(`grouptrtB:sexM` - `groupctl:sexM`) - (`grouptrtB:sexF` - `groupctl:sexF`)","grouptrtB:sexM",1
+"~ 0 + group:sex","(`grouptrtB:sexM` - `groupctl:sexM`) - (`grouptrtB:sexF` - `groupctl:sexF`)","grouptrtA:sexM",0

@@ -1,0 +1,15 @@
+formula,contrast
+~ 0 + group + batch,grouptrtB - groupctl
+~ 0 + group + batch,grouptrtA - grouptrtB
+~ 0 + group + batch,(grouptrtB + grouptrtA)/2 - groupctl
+~ 0 + group + batch,batchb2
+~ 0 + group + batch,2*(grouptrtB - groupctl) - 0.5*(batchb2 + batchb3)
+~ 0 + group + batch,(groupctl + grouptrtB + grouptrtA)/3
+~ 0 + group + batch,-groupctl + grouptrtA
+~ group * sex,grouptrtB
+~ group * sex,grouptrtA - grouptrtB
+~ group * sex,`grouptrtB:sexM`
+~ group * sex,`grouptrtB:sexM` - `grouptrtA:sexM`
+~ group * sex,grouptrtB + `grouptrtB:sexM`/2
+~ group * sex,`(Intercept)` + sexM/2
+~ 0 + group:sex,(`grouptrtB:sexM` - `groupctl:sexM`) - (`grouptrtB:sexF` - `groupctl:sexF`)

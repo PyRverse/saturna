@@ -1,0 +1,41 @@
+~ 0 + group
+~ group
+~ 0 + group + batch
+~ 0 + group + sex + age
+~ 0 + age + group
+~ group * sex + age
+~ 0 + group:sex
+~ 0 + group * sex
+~ 0 + group + sex:age
+~ age * group
+~ 0 + group + group:age
+~ 0 + group + sex + batch + age + rin
+~ -1 + group + batch
+~ sex + batch + group
+~ sex + age:batch + group
+~ 0 + group + factor(id)
+~ 0 + group + log(age)
+~ 0 + group + I(age^2)
+~ 0 + group + poly(age, 2)
+~ 0 + group + scale(age)
+~ 1
+~ group:sex
+~ group + group:sex
+~ 0 + age + age:group
+~ group:batch + group:sex
+~ sex + batch:sex
+~ (group + sex + batch)^2
+~ group * sex * batch
+~ group/sex
+~ group * sex - sex
+~ group * sex + batch:age
+~ `tissue site` + plate.id
+~ 0 + `tissue site`:group
+~ factor(plate.id) + treated
+~ treated * age
+~ group + stage
+~ state + exp(rin/10) + log10(age)
+~ log( age+1 ) + sqrt(rin)
+~ I((age - 50)^2/10) + log2(rin)
+~ poly(scale(age),3):sex
+~ I(-age*1e5 + 0.50) + batch

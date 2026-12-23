@@ -109,7 +109,9 @@ ax.figure.savefig("null.png", dpi=100)
 
 The fitted curve should follow the middle of the histogram. Its centre should be near 0. A
 width well above 1 means that the regular p-values are too small. A missing covariate is one
-possible reason. `plot_empirical_null(result, adjusted=True)` shows the z-scores after correction,
+possible reason. A width below 1 makes p-values smaller, and most
+[false empirical calls on real samples](../benchmarks/null-gtex/results.md) came from such fits.
+`plot_empirical_null(result, adjusted=True)` shows the z-scores after correction,
 which should follow the standard normal.
 
 ### Save the table and a figure

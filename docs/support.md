@@ -274,16 +274,13 @@ the limits in [acceptance.md](acceptance.md) is a defect or a known limitation.
   where one gene has none, `gene_fdr` changed by up to 2.5e-4, and one more gene passed at a
   regular `alpha` of 0.2.
 
-This release candidate has synthetic numerical parity evidence, controlled
-mixture simulations (benchmarks/mixtures/), a null study (benchmarks/null/) and two independent-bulk
-real-data benchmarks (docs/realdata.md). On pasilla, regular outputs and
-calls match satuRn; empirical p-values differ by up to 1.1e-5 relative.
-GSE172421 failed its protocol and is described under Known limitations
-below. Later GTEx comparisons, including one with 270 empirical calls, are
-in docs/realdata.md. This is not comprehensive biological validation, a calibration
-study, or a performance claim. Larger and more diverse real datasets
-(especially ones with empirical calls), single-cell validation, broader
-diagnostic coverage, and upstream-complete parity remain future work.
+The evidence for this release candidate is synthetic references, controlled mixtures
+(benchmarks/mixtures/), two null studies (benchmarks/null/, benchmarks/null-gtex/), and real
+data (docs/realdata.md): pasilla, GSE172421, GTEx contrasts and satuRn's vignette. On these,
+regular values and calls match satuRn, apart from the differences named above. The protocol for
+GSE172421 failed and is described below. This is not comprehensive biological validation or a
+performance claim. More data sets with empirical calls, single-cell validation and an
+independent review remain future work.
 
 ## Outside this release
 
@@ -309,8 +306,18 @@ to 8.1% of the regular p-values were below 0.05. At FDR 0.05, regular results ha
 false call in 4.4% of the data sets with 3 against 3 samples, 6.4% with 5 against 5, and 11% to
 13% with 10 against 10, where at most 5% is right. Empirical results had no excess: 0.6% to
 2.4%. satuRn made the same calls in the 120 data sets that were repeated in R, so this comes
-from the method. Use `empirical_fdr` where it is available. The simulation settings were
-chosen by hand, and the study says nothing about data with real differences.
+from the method. The simulation settings were chosen by hand, and the study says nothing about
+data with real differences.
+
+**On real samples the empirical values also had false calls.** In a second
+[study](../benchmarks/null-gtex/results.md), 250 GTEx heart samples were split at random 200
+times each into 5 against 5 and 10 against 10. Regular results had a false call in 5.0% and 9.0%
+of the splits, empirical ones in 5.5% and 8.0%. The intervals of the empirical rates include 5%, up to
+9.6% and 12.7%. Splits differ much more than simulated data sets: in one, 1,411 transcripts were
+called with regular values and none with empirical ones. So `empirical_fdr` protects
+against large hidden differences, but not against every false call. 25 of the 27 splits with an
+empirical call had a fitted null narrower than 1, which makes p-values smaller. This was noticed
+afterwards. If `result.attrs["empirical_null"]["scale"]` is below 1, doubt the empirical calls.
 
 **Small studies.** A pilot counted false calls where no difference is expected, 50 data
 sets per case. With 3 against 3 samples the share of regular p-values below 0.05 was

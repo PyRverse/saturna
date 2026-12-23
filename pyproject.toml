@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "saturna"
-version = "0.1.0rc2"
+version = "0.2.0rc1"
 description = "Native Python differential transcript usage for independent bulk samples"
 readme = "README.md"
 requires-python = ">=3.11"

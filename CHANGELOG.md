@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0rc1 (not yet released)
+
+See [docs/release-0.2.0rc1.md](docs/release-0.2.0rc1.md).
 
 ### Changed
 - Every transcript now gets a status, and one that cannot be fitted no longer stops the
@@ -31,6 +33,12 @@
   minimum, in 6 of 3,000 simulated data sets. It is now accepted if the gradient vanishes.
 
 ### Added
+- `stage_wise_test`: genes first, then the transcripts of the genes that passed, as in the last
+  section of satuRn's vignette. It matches stageR 1.33.0 on five synthetic and four real data
+  sets (reference/stagewise, benchmarks/stagewise).
+- The main comparisons repeated with Bioconductor 3.24: satuRn 1.22.0, limma 4.0.1 and edgeR
+  5.0.1 (benchmarks/bioc-3.24). 3.23 stays the pinned reference.
+- A study of false calls between random groups of 250 GTEx heart samples (benchmarks/null-gtex).
 - `filter_transcripts` with the rule of edgeR's `filterByExpr`, for groups, design matrices
   and formulas. It keeps the same transcripts as edgeR in every comparison (reference/filter,
   benchmarks/filter).

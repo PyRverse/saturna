@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 from numpy.testing import assert_allclose
 
-from saturna import EmpiricalNullError, ModelFitError, dtu, fit_dtu, test_dtu
+from saturna import EmpiricalNullError, ModelFitError, _empirical, dtu, fit_dtu, test_dtu
 from saturna._api import _bh
 from saturna._empirical import estimate_empirical_null
 from saturna._moderation import moderate_variances
@@ -138,6 +138,26 @@ def test_invalid_moderation(values, degrees):
 def test_degenerate_empirical_null_rejected():
     with pytest.raises(EmpiricalNullError, match="spread"):
         estimate_empirical_null(np.ones(600), np.zeros(600))
+
+
+@pytest.mark.parametrize("gradient,accepted", [(1e-9, True), (1e-3, False)])
+def test_line_search_that_stops_at_the_minimum_is_accepted(monkeypatch, gradient, accepted):
+    p = np.random.default_rng(1).uniform(size=1000)
+    sign = np.tile([-1, 1], 500)
+    expected = estimate_empirical_null(p, sign)
+    optimize = _empirical.minimize
+
+    def abnormal(*args, **options):
+        fit = optimize(*args, **options)
+        fit.success, fit.jac = False, np.array([gradient, 0.0])
+        return fit
+
+    monkeypatch.setattr(_empirical, "minimize", abnormal)
+    if accepted:
+        assert estimate_empirical_null(p, sign) == expected
+    else:
+        with pytest.raises(EmpiricalNullError, match="did not converge"):
+            estimate_empirical_null(p, sign)
 
 
 def test_invalid_empirical_setting(small):

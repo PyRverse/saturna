@@ -71,7 +71,10 @@ def _truncated_normal_mle(
         options={"maxiter": 1000, "ftol": 1e-14, "gtol": 1e-10, "maxls": 50},
     )
     location, log_scale = fit.x
-    if (not fit.success or not np.isfinite(fit.fun) or fit.fun > 1e50
+    # The line search can give up at the minimum, where rounding hides any further descent.
+    # A vanishing gradient shows that the minimum was reached.
+    found = fit.success or np.max(np.abs(fit.jac)) < 1e-7
+    if (not found or not np.isfinite(fit.fun) or fit.fun > 1e50
             or abs(location) > 19.9 or not np.log(0.021) < log_scale < np.log(19.9)):
         raise EmpiricalNullError("Empirical-null likelihood is ill-conditioned or did not converge")
     return float(location), float(np.exp(log_scale))

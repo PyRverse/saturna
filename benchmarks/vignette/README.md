@@ -32,7 +32,7 @@ transcripts.
 
 These are single cells. The comparison shows that both tools compute the same numbers. It
 does not make single-cell use supported (docs/support.md). stageR, the last and optional
-part of the vignette, has no counterpart in Saturna.
+part of the vignette, is compared in benchmarks/stagewise.
 
 ## Limits
 

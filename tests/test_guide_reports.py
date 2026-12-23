@@ -66,3 +66,40 @@ def test_archived_comparisons_passed(name):
     else:
         assert not any(call["different"] for data in report["data"]
                        for call in data["kept"].values())
+
+
+def test_bioconductor_3_24_report():
+    report = json.loads((REPORTS / "bioc-3.24-2026-12-23.json").read_text())
+    assert report["passed"] and all(report["criteria"]["B Saturna against 3.24"].values())
+    assert report["reference"]["packages"]["satuRn"] == "1.22.0"
+    assert not any(row["outside_limit"] or row["calls_changed"]
+                   for row in report["r_against_r"].values())
+    default = report["gse172421_default_mode"]
+    assert len(default["refitted"]) == 2
+    assert len(default["only_in_saturna"]) == default["saturna"] - default["both"]
+    assert len(default["only_in_satuRn"]) == default["satuRn"] - default["both"]
+
+
+def test_stagewise_report():
+    report = json.loads((REPORTS / "stagewise-2026-12-23.json").read_text())
+    assert report["passed"] and len(report["same_pvalues"]) == 20
+    found = report["whole_analysis"]["heart, empirical, 0.05"]
+    assert found["genes"]["saturna"] == found["genes"]["stageR"] == 144
+
+
+def test_null_study_on_real_samples():
+    report = json.loads((REPORTS / "null-gtex-2026-12-23.json").read_text())
+    table = pd.read_csv(REPORTS / "null-gtex-2026-12-23.csv")
+    assert table.groupby("per_group").size().to_dict() == {5: 200, 10: 200}
+    for row in report["summary"]:
+        part = table[table["per_group"] == row["per_group"]]
+        for kind in ("regular", "empirical"):
+            assert row[kind]["data_sets_with_a_call"] == (part[f"{kind}_calls"] > 0).sum()
+            assert row[kind]["share_of_pvalues_below"]["0.05"]["mean"] == pytest.approx(
+                part[f"{kind}_below_0.05"].mean())
+    # Samples are drawn without replacement, and no sample ID is kept.
+    study = runpy.run_path(str(ROOT / "benchmarks/null-gtex/run.py"))
+    counts = pd.DataFrame(np.arange(250.0)[None], columns=[f"id{i}" for i in range(250)])
+    data, group = study["draw"](counts, 5, 0)
+    assert data.iloc[0].nunique() == 10 and list(data) == [f"s{i}" for i in range(1, 11)]
+    assert group.tolist() == ["a"] * 5 + ["b"] * 5

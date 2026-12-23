@@ -1,0 +1,100 @@
+{
+  "R": "4.6.1",
+  "packages": {
+    "stageR": "1.33.0",
+    "DEXSeq": "1.60.0",
+    "jsonlite": "2.0.0"
+  },
+  "runs": {
+    "missing_0.01": {
+      "error": null,
+      "level": 0.00230769230769231,
+      "vignette_error": null,
+      "vignette_level": 0.00216666666666667
+    },
+    "missing_0.05": {
+      "error": null,
+      "level": 0.0122222222222222,
+      "vignette_error": null,
+      "vignette_level": 0.0114166666666667
+    },
+    "missing_0.2": {
+      "error": null,
+      "level": 0.0543589743589744,
+      "vignette_error": null,
+      "vignette_level": 0.0503333333333333
+    },
+    "mixed_0.01": {
+      "error": null,
+      "level": 0.00231666666666667,
+      "vignette_error": null,
+      "vignette_level": 0.00231666666666667
+    },
+    "mixed_0.05": {
+      "error": null,
+      "level": 0.01225,
+      "vignette_error": null,
+      "vignette_level": 0.01225
+    },
+    "mixed_0.2": {
+      "error": null,
+      "level": 0.0546666666666667,
+      "vignette_error": null,
+      "vignette_level": 0.0546666666666667
+    },
+    "nothing_0.01": {
+      "error": null,
+      "level": 0,
+      "vignette_error": null,
+      "vignette_level": 0
+    },
+    "nothing_0.05": {
+      "error": null,
+      "level": 0,
+      "vignette_error": null,
+      "vignette_level": 0
+    },
+    "nothing_0.2": {
+      "error": null,
+      "level": 0,
+      "vignette_error": null,
+      "vignette_level": 0
+    },
+    "pairs_0.01": {
+      "error": null,
+      "level": 0.000925,
+      "vignette_error": null,
+      "vignette_level": 0.000925
+    },
+    "pairs_0.05": {
+      "error": null,
+      "level": 0.0055,
+      "vignette_error": null,
+      "vignette_level": 0.0055
+    },
+    "pairs_0.2": {
+      "error": null,
+      "level": 0.03,
+      "vignette_error": null,
+      "vignette_level": 0.03
+    },
+    "ties_0.01": {
+      "error": null,
+      "level": 0.00195,
+      "vignette_error": null,
+      "vignette_level": 0.00195
+    },
+    "ties_0.05": {
+      "error": null,
+      "level": 0.00975,
+      "vignette_error": null,
+      "vignette_level": 0.00975
+    },
+    "ties_0.2": {
+      "error": null,
+      "level": 0.039,
+      "vignette_error": null,
+      "vignette_level": 0.039
+    }
+  }
+}

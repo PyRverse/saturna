@@ -1,0 +1,995 @@
+{
+ "passed": true,
+ "criteria": {
+  "A same p-values": true,
+  "B whole analysis": true
+ },
+ "reference": {
+  "R": "4.6.1",
+  "packages": {
+   "stageR": "1.33.0",
+   "DEXSeq": "1.60.0"
+  }
+ },
+ "python": {
+  "python": "3.14.5",
+  "saturna": "0.2.0rc1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+ },
+ "same_pvalues": {
+  "pasilla, regular, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 1.933770526520162e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 1.1102230246251565e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 131,
+     "stageR": 131,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 197,
+     "stageR": 197,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "pasilla, regular, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 1.933770526520162e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 1.1102230246251565e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 359,
+     "stageR": 359,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 603,
+     "stageR": 603,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "pasilla, empirical, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 2.220446049250313e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 0.0,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "pasilla, empirical, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 2.220446049250313e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 0.0,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "gse172421, regular, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 1.2239394610660814e-12,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 2.220446049250313e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 1413,
+     "stageR": 1413,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 2197,
+     "stageR": 2197,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "gse172421, regular, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 1.2239394610660814e-12,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 1.1102230246251565e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 3631,
+     "stageR": 3631,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 6916,
+     "stageR": 6916,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "gse172421, empirical, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 2.220446049250313e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 0.0,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "gse172421, empirical, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 2.220446049250313e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 0.0,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "heart, regular, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 4.827153699901846e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 2.220446049250313e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 1444,
+     "stageR": 1444,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 2357,
+     "stageR": 2357,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "heart, regular, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 4.827153699901846e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 2.220446049250313e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 2792,
+     "stageR": 2792,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 5095,
+     "stageR": 5095,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "heart, empirical, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 7.190236086752541e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 1.1102230246251565e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 144,
+     "stageR": 144,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 214,
+     "stageR": 214,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "heart, empirical, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 7.190236086752541e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 2.220446049250313e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 373,
+     "stageR": 373,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 567,
+     "stageR": 567,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast1, regular, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 1.2086527084894088e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 1.1102230246251565e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 33,
+     "stageR": 33,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 48,
+     "stageR": 48,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast1, regular, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 1.2086527084894088e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 1.1102230246251565e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 195,
+     "stageR": 195,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 306,
+     "stageR": 306,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast1, empirical, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 6.095748905643461e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 0.0,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 1,
+     "stageR": 1,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast1, empirical, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 6.095748905643461e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 0.0,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 1,
+     "stageR": 1,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 1,
+     "stageR": 1,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast2, regular, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 3.193033944887125e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 3.469446951953614e-18,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 10,
+     "stageR": 10,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 14,
+     "stageR": 14,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast2, regular, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 3.193033944887125e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 1.1102230246251565e-16,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 127,
+     "stageR": 127,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 200,
+     "stageR": 200,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast2, empirical, 0.05": {
+   "gene_fdr": {
+    "max_absolute": 1.8829382497642655e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 0.0,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast2, empirical, 0.2": {
+   "gene_fdr": {
+    "max_absolute": 1.8829382497642655e-13,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "transcripts": {
+    "max_absolute": 0.0,
+    "outside_limit": 0,
+    "missing_in_one_only": 0
+   },
+   "calls": {
+    "genes": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  }
+ },
+ "whole_analysis": {
+  "pasilla, regular, 0.05": {
+   "genes": {
+    "saturna": 131,
+    "stageR": 131,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 197,
+    "stageR": 197,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 4.29365928305489e-05
+  },
+  "pasilla, regular, 0.2": {
+   "genes": {
+    "saturna": 359,
+    "stageR": 359,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 603,
+    "stageR": 603,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.0005289103703063902
+  },
+  "pasilla, empirical, 0.05": {
+   "genes": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.9499279929419805
+  },
+  "pasilla, empirical, 0.2": {
+   "genes": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.7999279929419805
+  },
+  "gse172421, regular, 0.05": {
+   "genes": {
+    "saturna": 1413,
+    "stageR": 1413,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 2197,
+    "stageR": 2197,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 1.920144895510567e-05
+  },
+  "gse172421, regular, 0.2": {
+   "genes": {
+    "saturna": 3631,
+    "stageR": 3631,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 6916,
+    "stageR": 6916,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.0002321762704613206
+  },
+  "gse172421, empirical, 0.05": {
+   "genes": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.9492366937485891
+  },
+  "gse172421, empirical, 0.2": {
+   "genes": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.7992366937485891
+  },
+  "heart, regular, 0.05": {
+   "genes": {
+    "saturna": 1444,
+    "stageR": 1444,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 2357,
+    "stageR": 2357,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 3.7939428571012734e-05
+  },
+  "heart, regular, 0.2": {
+   "genes": {
+    "saturna": 2792,
+    "stageR": 2792,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 5095,
+    "stageR": 5095,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.0002547737970692854
+  },
+  "heart, empirical, 0.05": {
+   "genes": {
+    "saturna": 144,
+    "stageR": 144,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 214,
+    "stageR": 214,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.00045011920352833884
+  },
+  "heart, empirical, 0.2": {
+   "genes": {
+    "saturna": 373,
+    "stageR": 373,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 567,
+    "stageR": 567,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.0004148860798662557
+  },
+  "vignette-Contrast1, regular, 0.05": {
+   "genes": {
+    "saturna": 33,
+    "stageR": 33,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 48,
+    "stageR": 48,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.002203881055687605
+  },
+  "vignette-Contrast1, regular, 0.2": {
+   "genes": {
+    "saturna": 195,
+    "stageR": 195,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 306,
+    "stageR": 306,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 3.508635295929041e-05
+  },
+  "vignette-Contrast1, empirical, 0.05": {
+   "genes": {
+    "saturna": 1,
+    "stageR": 1,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.010525120369231991
+  },
+  "vignette-Contrast1, empirical, 0.2": {
+   "genes": {
+    "saturna": 1,
+    "stageR": 1,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 1,
+    "stageR": 1,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.160525120369232
+  },
+  "vignette-Contrast2, regular, 0.05": {
+   "genes": {
+    "saturna": 10,
+    "stageR": 10,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 14,
+    "stageR": 14,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.0011812394591274658
+  },
+  "vignette-Contrast2, regular, 0.2": {
+   "genes": {
+    "saturna": 127,
+    "stageR": 127,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 200,
+    "stageR": 200,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.00036699277810581243
+  },
+  "vignette-Contrast2, empirical, 0.05": {
+   "genes": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.7287011837785204
+  },
+  "vignette-Contrast2, empirical, 0.2": {
+   "genes": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "transcripts": {
+    "saturna": 0,
+    "stageR": 0,
+    "only_in_saturna": [],
+    "only_in_stageR": []
+   },
+   "closest_gene_to_alpha": 0.5787011837785205
+  }
+ },
+ "vignette_code": {
+  "vignette-Contrast1, regular, 0.05": {
+   "genes_without_result": 1,
+   "largest_change_of_gene_fdr": 0.000245552975164709,
+   "calls": {
+    "genes": {
+     "saturna": 33,
+     "stageR": 33,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 48,
+     "stageR": 48,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast1, regular, 0.2": {
+   "genes_without_result": 1,
+   "largest_change_of_gene_fdr": 0.000245552975164709,
+   "calls": {
+    "genes": {
+     "saturna": 195,
+     "stageR": 194,
+     "only_in_saturna": [
+      "ENSMUSG00000020111"
+     ],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 306,
+     "stageR": 305,
+     "only_in_saturna": [
+      "ENSMUST00000165405"
+     ],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast1, empirical, 0.05": {
+   "genes_without_result": 1,
+   "largest_change_of_gene_fdr": 0.0001914720655837865,
+   "calls": {
+    "genes": {
+     "saturna": 1,
+     "stageR": 1,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast1, empirical, 0.2": {
+   "genes_without_result": 1,
+   "largest_change_of_gene_fdr": 0.0001914720655837865,
+   "calls": {
+    "genes": {
+     "saturna": 1,
+     "stageR": 1,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 1,
+     "stageR": 1,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast2, regular, 0.05": {
+   "genes_without_result": 1,
+   "largest_change_of_gene_fdr": 0.0002451787260533411,
+   "calls": {
+    "genes": {
+     "saturna": 10,
+     "stageR": 10,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 14,
+     "stageR": 14,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast2, regular, 0.2": {
+   "genes_without_result": 1,
+   "largest_change_of_gene_fdr": 0.0002451787260533411,
+   "calls": {
+    "genes": {
+     "saturna": 127,
+     "stageR": 127,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 200,
+     "stageR": 200,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast2, empirical, 0.05": {
+   "genes_without_result": 1,
+   "largest_change_of_gene_fdr": 0.00019861793113085113,
+   "calls": {
+    "genes": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  },
+  "vignette-Contrast2, empirical, 0.2": {
+   "genes_without_result": 1,
+   "largest_change_of_gene_fdr": 0.00019861793113085113,
+   "calls": {
+    "genes": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    },
+    "transcripts": {
+     "saturna": 0,
+     "stageR": 0,
+     "only_in_saturna": [],
+     "only_in_stageR": []
+    }
+   }
+  }
+ }
+}

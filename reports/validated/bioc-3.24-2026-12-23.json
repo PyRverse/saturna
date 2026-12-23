@@ -1,0 +1,1328 @@
+{
+ "passed": true,
+ "criteria": {
+  "A 3.24 against 3.23": true,
+  "B Saturna against 3.24": {
+   "fixtures": true,
+   "pasilla, all transcripts": true,
+   "GSE172421": true,
+   "vignette": true,
+   "filter": true,
+   "heart": true
+  }
+ },
+ "reference": {
+  "R": "4.6.1",
+  "packages": {
+   "SummarizedExperiment": "1.44.0",
+   "edgeR": "5.0.1",
+   "jsonlite": "2.0.0",
+   "limma": "4.0.1",
+   "locfdr": "1.1.8",
+   "satuRn": "1.22.0"
+  }
+ },
+ "python": {
+  "python": "3.14.5",
+  "saturna": "0.2.0rc1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+ },
+ "details": {
+  "exit_codes": {
+   "filter": 0,
+   "gse172421": 0,
+   "heart": 1,
+   "parity": 0,
+   "pasilla-filtered": 0,
+   "pasilla": 0,
+   "tests": 0,
+   "vignette": 0
+  },
+  "tests": "140 passed, 1 xfailed in 6.64s",
+  "pasilla": [
+   {
+    "divergent": "refit",
+    "criteria": {
+     "regular quantities and missing values": true,
+     "regular calls": true,
+     "empirical calls": true,
+     "empirical null within 1e-5": true
+    },
+    "status": {
+     "ok": 10003,
+     "zero_dispersion": 104
+    },
+    "contrasts": {
+     "knockdown": {
+      "tested": {
+       "saturna": 10107,
+       "satuRn": 10107
+      },
+      "quantities": {
+       "estimate": {
+        "max_absolute": 7.016609515630989e-14,
+        "max_relative": 3.723455494392065e-12,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "standard_error": {
+        "max_absolute": 1.645350522494482e-13,
+        "max_relative": 9.53781563852226e-14,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "statistic": {
+        "max_absolute": 3.623767952376511e-13,
+        "max_relative": 3.724433556651656e-12,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "pvalue": {
+        "max_absolute": 1.2223555501122974e-13,
+        "max_relative": 2.4724607788142645e-13,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "fdr": {
+        "max_absolute": 1.6497914145929826e-13,
+        "max_relative": 2.127913358023623e-13,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       }
+      },
+      "empirical_quantities": {
+       "empirical_pvalue": {
+        "max_absolute": 4.547440824453908e-07,
+        "max_relative": 1.0798660711464351e-05,
+        "outside_limit": 345,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "empirical_fdr": {
+        "max_absolute": 3.1677710077282484e-07,
+        "max_relative": 3.175853661445396e-07,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       }
+      },
+      "regular_calls": {
+       "saturna": 373,
+       "satuRn": 373,
+       "both": 373
+      },
+      "empirical_calls": {
+       "saturna": 0,
+       "satuRn": 0,
+       "both": 0
+      },
+      "null_difference": {
+       "location": 1.348129304371004e-07,
+       "scale": 1.4638541563360974e-06
+      }
+     }
+    }
+   }
+  ],
+  "gse172421": [
+   {
+    "divergent": "satuRn",
+    "criteria": {
+     "regular quantities and missing values": true,
+     "regular calls": true,
+     "empirical calls": true,
+     "empirical null within 1e-5": true
+    },
+    "status": {
+     "diverged": 2,
+     "ok": 46686
+    },
+    "contrasts": {
+     "HCC827": {
+      "tested": {
+       "saturna": 46688,
+       "satuRn": 46688
+      },
+      "quantities": {
+       "estimate": {
+        "max_absolute": 3.0,
+        "max_relative": 8.817592343328328e-11,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "standard_error": {
+        "max_absolute": 6.515676886920119e-12,
+        "max_relative": 2.2829563892065085e-13,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "statistic": {
+        "max_absolute": 5.556666238248908e-13,
+        "max_relative": 8.817996331421242e-11,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "pvalue": {
+        "max_absolute": 2.5157653738006047e-13,
+        "max_relative": 7.026224032874512e-13,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "fdr": {
+        "max_absolute": 4.120037644383956e-13,
+        "max_relative": 7.025610238672503e-13,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       }
+      },
+      "empirical_quantities": {
+       "empirical_pvalue": {
+        "max_absolute": 1.0342163742071975e-06,
+        "max_relative": 2.0815348284178183e-05,
+        "outside_limit": 12498,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "empirical_fdr": {
+        "max_absolute": 7.889044939535239e-08,
+        "max_relative": 7.889140592745957e-08,
+        "outside_limit": 0,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       }
+      },
+      "regular_calls": {
+       "saturna": 3442,
+       "satuRn": 3442,
+       "both": 3442
+      },
+      "empirical_calls": {
+       "saturna": 0,
+       "satuRn": 0,
+       "both": 0
+      },
+      "null_difference": {
+       "location": 1.8684544558777993e-07,
+       "scale": 3.848114119797685e-06
+      }
+     }
+    }
+   },
+   {
+    "divergent": "refit",
+    "criteria": {
+     "coefficients and dispersions of transcripts not refitted": true
+    },
+    "status": {
+     "ok": 46686,
+     "refitted": 2
+    },
+    "contrasts": {
+     "HCC827": {
+      "tested": {
+       "saturna": 46688,
+       "satuRn": 46688
+      },
+      "quantities": {
+       "estimate": {
+        "max_absolute": 3071363745269637.0,
+        "max_relative": 1.0000000000000013,
+        "outside_limit": 2,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "standard_error": {
+        "max_absolute": 1081502556201322.9,
+        "max_relative": 0.9999999999999983,
+        "outside_limit": 46687,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "statistic": {
+        "max_absolute": 3.948993508177875,
+        "max_relative": 1.8587823992379935,
+        "outside_limit": 46687,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "pvalue": {
+        "max_absolute": 0.6375081919465315,
+        "max_relative": 168.0451300976939,
+        "outside_limit": 46687,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "fdr": {
+        "max_absolute": 0.7518681322712868,
+        "max_relative": 14.819581545245345,
+        "outside_limit": 46687,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       }
+      },
+      "empirical_quantities": {
+       "empirical_pvalue": {
+        "max_absolute": 0.7170858296931953,
+        "max_relative": 4.971072416349519,
+        "outside_limit": 46622,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       },
+       "empirical_fdr": {
+        "max_absolute": 3.628257530974288e-06,
+        "max_relative": 3.6283015229257616e-06,
+        "outside_limit": 46688,
+        "missing_only_in_saturna": 0,
+        "missing_only_in_satuRn": 0
+       }
+      },
+      "regular_calls": {
+       "saturna": 3458,
+       "satuRn": 3442,
+       "both": 3425
+      },
+      "empirical_calls": {
+       "saturna": 0,
+       "satuRn": 0,
+       "both": 0
+      },
+      "null_difference": {
+       "location": 0.0001986421005877037,
+       "scale": 0.0018696398366964129
+      }
+     }
+    }
+   }
+  ],
+  "vignette": {
+   "criteria": {
+    "1 same filter": true,
+    "2 same transcripts tested": true,
+    "3 regular values": true,
+    "4 same calls": true,
+    "5 empirical null": true,
+    "6 same top ten": true,
+    "7 plotted values": true
+   },
+   "contrasts": {
+    "Contrast1": {
+     "tested": {
+      "saturna": 9149,
+      "satuRn": 9149
+     },
+     "regular": {
+      "estimate": {
+       "max_absolute": 1.1546319456101628e-14,
+       "max_relative": 2.9062000405892158e-12,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "standard_error": {
+       "max_absolute": 5.087485988042317e-12,
+       "max_relative": 8.081975411895813e-12,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "df": {
+       "max_absolute": 9.21680509691214e-11,
+       "max_relative": 2.891099623651081e-12,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "statistic": {
+       "max_absolute": 1.2606804489223578e-11,
+       "max_relative": 8.070622230582072e-12,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "pvalue": {
+       "max_absolute": 3.162581307947221e-12,
+       "max_relative": 3.765761479417254e-11,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "fdr": {
+       "max_absolute": 8.831935183195583e-12,
+       "max_relative": 3.7657580838256174e-11,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      }
+     },
+     "empirical": {
+      "empirical_pvalue": {
+       "max_absolute": 1.521965559136973e-07,
+       "max_relative": 6.514452003013185e-06,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "empirical_fdr": {
+       "max_absolute": 2.3012580637749025e-06,
+       "max_relative": 6.514452002885127e-06,
+       "outside_limit": 11,
+       "missing_in_one_only": 0
+      }
+     },
+     "regular_calls": {
+      "saturna": 82,
+      "satuRn": 82,
+      "only_in_saturna": [],
+      "only_in_satuRn": []
+     },
+     "empirical_calls": {
+      "saturna": 1,
+      "satuRn": 1,
+      "only_in_saturna": [],
+      "only_in_satuRn": []
+     },
+     "null": {
+      "location": {
+       "saturna": -0.023063632863850103,
+       "satuRn": -0.0230636013439245
+      },
+      "scale": {
+       "saturna": 1.3352784141437808,
+       "satuRn": 1.33527880192594
+      }
+     },
+     "top_ten": {
+      "saturna": [
+       "ENSMUST00000201421",
+       "ENSMUST00000164930",
+       "ENSMUST00000028279",
+       "ENSMUST00000078873",
+       "ENSMUST00000027265",
+       "ENSMUST00000151296",
+       "ENSMUST00000072186",
+       "ENSMUST00000112656",
+       "ENSMUST00000080411",
+       "ENSMUST00000070323"
+      ],
+      "satuRn": [
+       "ENSMUST00000201421",
+       "ENSMUST00000164930",
+       "ENSMUST00000028279",
+       "ENSMUST00000078873",
+       "ENSMUST00000027265",
+       "ENSMUST00000151296",
+       "ENSMUST00000072186",
+       "ENSMUST00000112656",
+       "ENSMUST00000080411",
+       "ENSMUST00000070323"
+      ]
+     }
+    },
+    "Contrast2": {
+     "tested": {
+      "saturna": 9149,
+      "satuRn": 9149
+     },
+     "regular": {
+      "estimate": {
+       "max_absolute": 1.687538997430238e-14,
+       "max_relative": 5.654391709076118e-12,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "standard_error": {
+       "max_absolute": 5.086597809622617e-12,
+       "max_relative": 8.082315374895017e-12,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "df": {
+       "max_absolute": 9.21680509691214e-11,
+       "max_relative": 2.891099623651081e-12,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "statistic": {
+       "max_absolute": 1.2589929099249275e-11,
+       "max_relative": 8.072827703914154e-12,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "pvalue": {
+       "max_absolute": 3.662459224784698e-12,
+       "max_relative": 3.5412234280679844e-11,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "fdr": {
+       "max_absolute": 9.552358903874847e-12,
+       "max_relative": 3.2124745411070824e-11,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      }
+     },
+     "empirical": {
+      "empirical_pvalue": {
+       "max_absolute": 1.6637994987300786e-07,
+       "max_relative": 4.610662597354891e-06,
+       "outside_limit": 0,
+       "missing_in_one_only": 0
+      },
+      "empirical_fdr": {
+       "max_absolute": 3.5906389858064713e-06,
+       "max_relative": 4.610662597325602e-06,
+       "outside_limit": 5,
+       "missing_in_one_only": 0
+      }
+     },
+     "regular_calls": {
+      "saturna": 41,
+      "satuRn": 41,
+      "only_in_saturna": [],
+      "only_in_satuRn": []
+     },
+     "empirical_calls": {
+      "saturna": 0,
+      "satuRn": 0,
+      "only_in_saturna": [],
+      "only_in_satuRn": []
+     },
+     "null": {
+      "location": {
+       "saturna": -0.02343853182397091,
+       "satuRn": -0.023438596443194
+      },
+      "scale": {
+       "saturna": 1.3563550117988714,
+       "satuRn": 1.35635541095241
+      }
+     },
+     "top_ten": {
+      "saturna": [
+       "ENSMUST00000201421",
+       "ENSMUST00000164930",
+       "ENSMUST00000041240",
+       "ENSMUST00000191436",
+       "ENSMUST00000080411",
+       "ENSMUST00000108372",
+       "ENSMUST00000169851",
+       "ENSMUST00000152882",
+       "ENSMUST00000193117",
+       "ENSMUST00000169418"
+      ],
+      "satuRn": [
+       "ENSMUST00000201421",
+       "ENSMUST00000164930",
+       "ENSMUST00000041240",
+       "ENSMUST00000191436",
+       "ENSMUST00000080411",
+       "ENSMUST00000108372",
+       "ENSMUST00000169851",
+       "ENSMUST00000152882",
+       "ENSMUST00000193117",
+       "ENSMUST00000169418"
+      ]
+     }
+    }
+   }
+  },
+  "heart": {
+   "criteria": {
+    "Identical ordered transcript and gene IDs": true,
+    "Finite fits and no dropped tests": true,
+    "coef_intercept within tolerance": true,
+    "dispersion within tolerance": true,
+    "residual_df within tolerance": true,
+    "variance_posterior within tolerance": true,
+    "estimate within tolerance": true,
+    "standard_error within tolerance": true,
+    "df within tolerance": true,
+    "statistic within tolerance": true,
+    "pvalue within tolerance": true,
+    "fdr within tolerance": true,
+    "empirical_pvalue within tolerance": false,
+    "empirical_fdr within tolerance": false,
+    "coef_site within tolerance": true,
+    "Prior df and variance within tolerance": true,
+    "Null location and scale differ by less than 1e-5": true,
+    "BH over all retained transcripts in both tools and families": true,
+    "Identical regular rejection sets at BH < 0.05": true,
+    "Identical empirical rejection sets at BH < 0.05": true
+   },
+   "calls": {
+    "regular": {
+     "saturna": 3113,
+     "satuRn": 3113,
+     "both": 3113,
+     "saturna_only": [],
+     "satuRn_only": [],
+     "identical": true
+    },
+    "empirical": {
+     "saturna": 270,
+     "satuRn": 270,
+     "both": 270,
+     "saturna_only": [],
+     "satuRn_only": [],
+     "identical": true
+    }
+   },
+   "empirical_null": {
+    "location": {
+     "saturna": 0.027699472895951337,
+     "satuRn": 0.0276997728278984,
+     "absolute_difference": 2.999319470634032e-07
+    },
+    "scale": {
+     "saturna": 1.394474397752538,
+     "satuRn": 1.39447539384044,
+     "absolute_difference": 9.960879019388358e-07
+    },
+    "observations": {
+     "saturna": 37870,
+     "satuRn": 37870
+    }
+   },
+   "quantities": {
+    "coef_intercept": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 4.1744385725905886e-14,
+     "max_relative_error": 5.8049710263080244e-12,
+     "max_error_to_allowed": 2.3472320372899654e-06
+    },
+    "dispersion": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 5.934452929068357e-11,
+     "max_relative_error": 1.4520154492889084e-13,
+     "max_error_to_allowed": 7.257078245909884e-06
+    },
+    "residual_df": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 0.0,
+     "max_relative_error": 0.0,
+     "max_error_to_allowed": 0.0
+    },
+    "variance_posterior": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 5.6843418860808015e-11,
+     "max_relative_error": 1.4122513099331755e-13,
+     "max_error_to_allowed": 7.058274871796908e-06
+    },
+    "estimate": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 8.237854842718662e-14,
+     "max_relative_error": 2.3366018218417017e-10,
+     "max_error_to_allowed": 0.00010097615590682179
+    },
+    "standard_error": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 3.3639757646142243e-14,
+     "max_relative_error": 6.293350091967733e-14,
+     "max_error_to_allowed": 3.0380240762905167e-06
+    },
+    "df": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 0.0,
+     "max_relative_error": 0.0,
+     "max_error_to_allowed": 0.0
+    },
+    "statistic": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 5.938582958719962e-13,
+     "max_relative_error": 2.3365791935933573e-10,
+     "max_error_to_allowed": 0.00031096563818149925
+    },
+    "pvalue": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 4.612976667317525e-13,
+     "max_relative_error": 7.618316307373459e-13,
+     "max_error_to_allowed": 2.7213128450334948e-05
+    },
+    "fdr": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 1.5365486660812167e-13,
+     "max_relative_error": 6.187851466128316e-13,
+     "max_error_to_allowed": 2.8675470631696177e-05
+    },
+    "empirical_pvalue": {
+     "elements": 37870,
+     "rtol": 3e-06,
+     "atol": 3e-08,
+     "passed": false,
+     "outside_tolerance": 1692,
+     "max_absolute_error": 4.5719182450998375e-07,
+     "max_relative_error": 3.0146459878714563e-05,
+     "max_error_to_allowed": 1.119379123401182
+    },
+    "empirical_fdr": {
+     "elements": 37870,
+     "rtol": 3e-06,
+     "atol": 3e-08,
+     "passed": false,
+     "outside_tolerance": 4379,
+     "max_absolute_error": 1.9943850469994473e-06,
+     "max_relative_error": 3.014645987881618e-05,
+     "max_error_to_allowed": 2.9592214695243126
+    },
+    "coef_site": {
+     "elements": 37870,
+     "rtol": 2e-08,
+     "atol": 2e-10,
+     "passed": true,
+     "outside_tolerance": 0,
+     "max_absolute_error": 8.237854842718662e-14,
+     "max_relative_error": 2.3366018218417017e-10,
+     "max_error_to_allowed": 0.00010097615590682179
+    }
+   }
+  }
+ },
+ "gse172421_default_mode": {
+  "refitted": [
+   "CHM13_T0016629",
+   "CHM13_T0062381"
+  ],
+  "saturna": 3458,
+  "satuRn": 3442,
+  "both": 3425,
+  "cause": "S2: satuRn keeps two runaway fits, whose dispersions near 1e17 change the variance prior of every other transcript",
+  "only_in_saturna": {
+   "CHM13_T0006302": {
+    "saturna_fdr": 0.04966895332498572,
+    "satuRn_fdr": 0.05056039535056665
+   },
+   "CHM13_T0010128": {
+    "saturna_fdr": 0.04975571559321097,
+    "satuRn_fdr": 0.050647015920235613
+   },
+   "CHM13_T0026748": {
+    "saturna_fdr": 0.04985670249233735,
+    "satuRn_fdr": 0.050604818874231385
+   },
+   "CHM13_T0036836": {
+    "saturna_fdr": 0.04894611688392454,
+    "satuRn_fdr": 0.0502339483234037
+   },
+   "CHM13_T0041629": {
+    "saturna_fdr": 0.04948848235134563,
+    "satuRn_fdr": 0.051336325158143896
+   },
+   "CHM13_T0042636": {
+    "saturna_fdr": 0.04966895332498572,
+    "satuRn_fdr": 0.050609930892906205
+   },
+   "CHM13_T0047052": {
+    "saturna_fdr": 0.048645721844891625,
+    "satuRn_fdr": 0.05046710046718302
+   },
+   "CHM13_T0054296": {
+    "saturna_fdr": 0.04883893494724697,
+    "satuRn_fdr": 0.05041751368925405
+   },
+   "CHM13_T0061031": {
+    "saturna_fdr": 0.049238127022058875,
+    "satuRn_fdr": 0.050420872994987126
+   },
+   "CHM13_T0066747": {
+    "saturna_fdr": 0.04999577742933872,
+    "satuRn_fdr": 0.051481107198499104
+   },
+   "CHM13_T0075847": {
+    "saturna_fdr": 0.04966895332498572,
+    "satuRn_fdr": 0.05099998485338847
+   },
+   "CHM13_T0079873": {
+    "saturna_fdr": 0.049084821926698434,
+    "satuRn_fdr": 0.050735263157640674
+   },
+   "CHM13_T0092953": {
+    "saturna_fdr": 0.04950170843886044,
+    "satuRn_fdr": 0.05041751368925405
+   },
+   "CHM13_T0097589": {
+    "saturna_fdr": 0.04950170843886044,
+    "satuRn_fdr": 0.05018820732356513
+   },
+   "CHM13_T0098872": {
+    "saturna_fdr": 0.049585397021407615,
+    "satuRn_fdr": 0.05053487794432827
+   },
+   "CHM13_T0100012": {
+    "saturna_fdr": 0.04888809736759431,
+    "satuRn_fdr": 0.050217654819186
+   },
+   "CHM13_T0100193": {
+    "saturna_fdr": 0.04893609865059484,
+    "satuRn_fdr": 0.05041751368925405
+   },
+   "CHM13_T0105189": {
+    "saturna_fdr": 0.04894611688392454,
+    "satuRn_fdr": 0.0503553146721918
+   },
+   "CHM13_T0108556": {
+    "saturna_fdr": 0.04927121661278765,
+    "satuRn_fdr": 0.05041751368925405
+   },
+   "CHM13_T0110812": {
+    "saturna_fdr": 0.0497581423198471,
+    "satuRn_fdr": 0.050735263157640674
+   },
+   "CHM13_T0117627": {
+    "saturna_fdr": 0.04936355254404546,
+    "satuRn_fdr": 0.0500982315287609
+   },
+   "CHM13_T0118473": {
+    "saturna_fdr": 0.049350405614822734,
+    "satuRn_fdr": 0.0500982315287609
+   },
+   "CHM13_T0132218": {
+    "saturna_fdr": 0.049947121103404345,
+    "satuRn_fdr": 0.0505657770385987
+   },
+   "CHM13_T0133978": {
+    "saturna_fdr": 0.04969884846470955,
+    "satuRn_fdr": 0.05131993485871795
+   },
+   "CHM13_T0135914": {
+    "saturna_fdr": 0.049981888703161594,
+    "satuRn_fdr": 0.050880355662208304
+   },
+   "CHM13_T0138237": {
+    "saturna_fdr": 0.04966895332498572,
+    "satuRn_fdr": 0.05103197748128099
+   },
+   "CHM13_T0139247": {
+    "saturna_fdr": 0.049491329063956035,
+    "satuRn_fdr": 0.05123261346890306
+   },
+   "CHM13_T0139408": {
+    "saturna_fdr": 0.04982166182025704,
+    "satuRn_fdr": 0.05160449329571794
+   },
+   "CHM13_T0180656": {
+    "saturna_fdr": 0.04893609865059484,
+    "satuRn_fdr": 0.0503553146721918
+   },
+   "CHM13_T0186242": {
+    "saturna_fdr": 0.04893609865059484,
+    "satuRn_fdr": 0.05073477479615564
+   },
+   "CHM13_T0208913": {
+    "saturna_fdr": 0.049350405614822734,
+    "satuRn_fdr": 0.050637995941403495
+   },
+   "CHM13_T0213985": {
+    "saturna_fdr": 0.04936355254404546,
+    "satuRn_fdr": 0.0503553146721918
+   },
+   "CHM13_T0217286": {
+    "saturna_fdr": 0.04993204072428421,
+    "satuRn_fdr": 0.05073477479615564
+   }
+  },
+  "only_in_satuRn": {
+   "CHM13_T0019893": {
+    "saturna_fdr": 0.050950435062519034,
+    "satuRn_fdr": 0.04975189386189986
+   },
+   "CHM13_T0035621": {
+    "saturna_fdr": 0.05045838408346584,
+    "satuRn_fdr": 0.04952811478546739
+   },
+   "CHM13_T0035623": {
+    "saturna_fdr": 0.05045838408346584,
+    "satuRn_fdr": 0.04952811478546739
+   },
+   "CHM13_T0043386": {
+    "saturna_fdr": 0.050742845521605635,
+    "satuRn_fdr": 0.04988586945484851
+   },
+   "CHM13_T0048966": {
+    "saturna_fdr": 0.050385561457878536,
+    "satuRn_fdr": 0.04988586945484851
+   },
+   "CHM13_T0061836": {
+    "saturna_fdr": 0.05006618166467116,
+    "satuRn_fdr": 0.04938057312964377
+   },
+   "CHM13_T0094711": {
+    "saturna_fdr": 0.050032601128354,
+    "satuRn_fdr": 0.04954766112821035
+   },
+   "CHM13_T0131745": {
+    "saturna_fdr": 0.050514307853074064,
+    "satuRn_fdr": 0.049720470183180744
+   },
+   "CHM13_T0139378": {
+    "saturna_fdr": 0.05043455221635658,
+    "satuRn_fdr": 0.04969905383376352
+   },
+   "CHM13_T0140423": {
+    "saturna_fdr": 0.05052435883905299,
+    "satuRn_fdr": 0.04973423113375915
+   },
+   "CHM13_T0147854": {
+    "saturna_fdr": 0.050571412549921944,
+    "satuRn_fdr": 0.04954766112821035
+   },
+   "CHM13_T0150710": {
+    "saturna_fdr": 0.05064226029128214,
+    "satuRn_fdr": 0.04988586945484851
+   },
+   "CHM13_T0152319": {
+    "saturna_fdr": 0.050032601128354,
+    "satuRn_fdr": 0.04883367132227838
+   },
+   "CHM13_T0152323": {
+    "saturna_fdr": 0.050032601128354,
+    "satuRn_fdr": 0.04883367132227838
+   },
+   "CHM13_T0157423": {
+    "saturna_fdr": 0.0501709237665945,
+    "satuRn_fdr": 0.049696135757226555
+   },
+   "CHM13_T0164085": {
+    "saturna_fdr": 0.050385561457878536,
+    "satuRn_fdr": 0.04953105222906524
+   },
+   "CHM13_T0184481": {
+    "saturna_fdr": 0.050385561457878536,
+    "satuRn_fdr": 0.04944100980122476
+   }
+  }
+ },
+ "r_against_r": {
+  "reference/outputs/balanced.json": {
+   "numbers": 386,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 9.947598300641403e-14,
+   "max_relative": 1.1269110646779838e-14,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/outputs/covariate.json": {
+   "numbers": 531,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 1.0658141036401503e-14,
+   "max_relative": 6.195901594374351e-13,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/outputs/empirical.json": {
+   "numbers": 12962,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 1.0302869668521453e-13,
+   "max_relative": 1.749090987835013e-13,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/outputs/empirical_null.json": {
+   "numbers": 3800,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 2.1094237467877974e-15,
+   "max_relative": 1.146227577813083e-14,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/outputs/moderation.json": {
+   "numbers": 94,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 9.71445146547012e-17,
+   "max_relative": 1.1199530660160326e-15,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/outputs/runtime.json": {
+   "numbers": 0,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/outputs/unequal_df.json": {
+   "numbers": 386,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 4.40003589119442e-12,
+   "max_relative": 0.8333333333333333,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/depth-design.csv": {
+   "numbers": 48,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/depth.csv": {
+   "numbers": 2160,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/divergent-design.csv": {
+   "numbers": 12,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/divergent.csv": {
+   "numbers": 1320,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 2,
+   "calls_changed": []
+  },
+  "reference/status/outputs/divergent_refitted.csv": {
+   "numbers": 1320,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/groups_intercept-design.csv": {
+   "numbers": 36,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/groups_intercept.csv": {
+   "numbers": 2502,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/groups_means-design.csv": {
+   "numbers": 36,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/groups_means.csv": {
+   "numbers": 2502,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/redundant-design.csv": {
+   "numbers": 60,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/redundant.csv": {
+   "numbers": 2160,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 2,
+   "calls_changed": []
+  },
+  "reference/status/outputs/runtime.json": {
+   "numbers": 209,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/structural.csv": {
+   "numbers": 0,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/structural_filtered-design.csv": {
+   "numbers": 36,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/structural_filtered.csv": {
+   "numbers": 2552,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/zero_equal_df-design.csv": {
+   "numbers": 36,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/zero_equal_df.csv": {
+   "numbers": 2640,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/zero_unequal_df-design.csv": {
+   "numbers": 36,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/status/outputs/zero_unequal_df.csv": {
+   "numbers": 2640,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/design/outputs/contrasts.csv": {
+   "numbers": 77,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/design/outputs/designs.csv": {
+   "numbers": 5928,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/design/outputs/dtu.csv": {
+   "numbers": 14400,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 78,
+   "calls_changed": []
+  },
+  "reference/design/outputs/runtime.json": {
+   "numbers": 2,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/filter/outputs/keep.json": {
+   "numbers": 29861,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "reference/filter/outputs/runtime.json": {
+   "numbers": 0,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "benchmarks/pasilla/reference/primary.csv": {
+   "numbers": 150045,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 4.9112713895738125e-11,
+   "max_relative": 5.055526891672582e-11,
+   "calls": 293,
+   "calls_changed": []
+  },
+  "benchmarks/pasilla/reference/runtime.json": {
+   "numbers": 22,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 2.42861286636753e-15,
+   "max_relative": 2.761022767904601e-13,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "benchmarks/pasilla/reference/unrestricted.csv": {
+   "numbers": 151605,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 4.9112713895738125e-11,
+   "max_relative": 5.055526891672582e-11,
+   "calls": 373,
+   "calls_changed": []
+  },
+  "benchmarks/gse172421/reference/results.csv.gz": {
+   "numbers": 653632,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 3442,
+   "calls_changed": []
+  },
+  "benchmarks/gse172421/reference/runtime.json": {
+   "numbers": 13,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "benchmarks/gtex-sequence/archive/heart/results.csv.gz": {
+   "numbers": 530180,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 3383,
+   "calls_changed": []
+  },
+  "benchmarks/gtex-sequence/archive/heart/runtime.json": {
+   "numbers": 17,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "vignette/keep.csv": {
+   "numbers": 0,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  },
+  "vignette/Contrast1.csv": {
+   "numbers": 73194,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 83,
+   "calls_changed": []
+  },
+  "vignette/Contrast2.csv": {
+   "numbers": 73194,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 41,
+   "calls_changed": []
+  },
+  "vignette/plotted.csv": {
+   "numbers": 1054,
+   "outside_limit": 0,
+   "text_differs": 0,
+   "max_absolute": 0.0,
+   "max_relative": 0.0,
+   "calls": 0,
+   "calls_changed": []
+  }
+ }
+}

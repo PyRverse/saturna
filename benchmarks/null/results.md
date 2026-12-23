@@ -41,6 +41,8 @@ more: the regular share ranged from 0.024 to 0.123 between data sets. About 1,59
 were tested in an `ordinary` and 890 in a `noisy` data set. The fitted null had an average
 width of 1.08 to 1.14.
 
+Later, a [study with real samples](../null-gtex/results.md) found false empirical calls more often.
+
 ## Comparison with satuRn
 
 satuRn 1.20.0 analysed the first 20 data sets of each design, 120 in all. All limits were met:

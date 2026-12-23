@@ -11,6 +11,8 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.special import expit
 
+from ._counts import Matrix, dense_rows
+
 EPS = np.finfo(float).eps
 RANK_TOLERANCE = 1e-11  # R's glm.fit: min(1e-7, epsilon / 1000)
 ETA_LIMIT = 30.0  # R's logit link is constant beyond this linear predictor
@@ -348,7 +350,7 @@ def _gene_blocks(sizes: NDArray, limit: int):
 
 
 def fit_transcripts(
-    counts: NDArray, genes: NDArray, design: NDArray, *, max_iter: int = 100,
+    counts: Matrix, genes: NDArray, design: NDArray, *, max_iter: int = 100,
     tolerance: float = 1e-8, divergent: str = "refit", strict: bool = False,
     block_elements: int = BLOCK_ELEMENTS,
 ) -> BatchFit:
@@ -368,7 +370,7 @@ def fit_transcripts(
     patterns: dict[bytes, tuple] = {}
     for first, last, start, stop in _gene_blocks(sizes, limit):
         rows = order[start:stop]
-        values = counts[rows]
+        values = dense_rows(counts, rows)
         size = sizes[first:last]
         gene = np.repeat(np.arange(last - first), size)
         totals = np.add.reduceat(values, np.cumsum(size) - size, axis=0)

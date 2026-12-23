@@ -23,6 +23,8 @@ def _is_missing(label: Hashable) -> bool:
 
 def check_names(labels: Sequence[Hashable], source: str, kind: str) -> None:
     """Raise unless every label is present and used once."""
+    if set(map(type, labels)) <= {str, int} and len(set(labels)) == len(labels):
+        return  # the usual case, without looking at each label
     missing = [row for row, label in enumerate(labels) if _is_missing(label)]
     if missing:
         raise ValueError(f"{source}: missing {kind} labels at positions {listed(missing)}")

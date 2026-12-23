@@ -24,7 +24,7 @@ def write_vignette_files(folder):
         "brain_region": ["ALM"] * 20 + ["VISp"] * 10,
         "cluster": np.repeat(["L5_IT_ALM_Tnc", "L5_IT_ALM_Tmem163_Dmrtb1",
                               "L5_IT_VISp_Hsd11b1_Endou"], 10)})
-    counts = rng.poisson(rng.gamma(2, 20, (900, 1)), (900, 30))
+    counts = rng.poisson(30 + rng.gamma(2, 20, (900, 1)), (900, 30))
     pd.DataFrame(counts, index=[f"{name}.1" for name in names],
                  columns=cells["sample_name"]).to_csv(folder / "tasic_counts.csv")
     cells.to_csv(folder / "tasic_cells.csv", index=False)

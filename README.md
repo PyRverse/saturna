@@ -14,12 +14,21 @@ endorsed it. It follows **satuRn 1.20.0** (Bioconductor 3.23).
 
 - **Works:** quasi-binomial fits, moderated tests, BH and empirical correction for
   design matrices or formulas and one or several contrasts. Every transcript gets a
-  status, and one that cannot be fitted no longer stops the run. (The status, formulas,
-  several contrasts and matching by name are newer than 0.1.0rc2; see the
+  status, and one that cannot be fitted no longer stops the run. There is a filter with
+  edgeR's `filterByExpr` rule, usage and diagnostic plots, and SciPy sparse input. (The
+  status, formulas, several contrasts, matching by name, filter, plots and sparse input are
+  newer than 0.1.0rc2; see the
   [changelog](https://github.com/PyRverse/saturna/blob/main/CHANGELOG.md).)
-- **Missing:** sparse matrices, plots, stage-wise testing and R containers.
-- **Not supported:** single cells, repeated measures and any other samples that are not
-  independent.
+- **Missing:** stage-wise testing and R containers.
+- **Not supported:** single cells, until tested with several donors, repeated measures and
+  any other samples that are not independent.
+- **False calls:** in [3,000 simulated
+  studies](https://github.com/PyRverse/saturna/blob/main/benchmarks/null/results.md) without any
+  difference, regular p-values were too small. With 10 against 10 samples, 11% to 13% of the
+  studies had a false call at a regular FDR of 0.05, where at most 5% is right. Empirical
+  results had no excess (at most 2.4%). satuRn made the same calls in the 120 studies
+  repeated in R. Prefer
+  `empirical_fdr`.
 - **Small studies:** results from a few samples per group need care. In a pilot of 50
   random 3-against-3 splits of heart samples from 24 donors, where no difference is
   expected, the share of regular p-values below 0.05 ranged from 0.02 to 0.21 between
@@ -31,7 +40,9 @@ endorsed it. It follows **satuRn 1.20.0** (Bioconductor 3.23).
   fail their strict limit on real data. There has been no independent statistical
   review.
 
-See [Coming from satuRn](https://github.com/PyRverse/saturna/blob/main/docs/coming-from-r.md)
+Start with the [tutorial](https://github.com/PyRverse/saturna/blob/main/docs/tutorial.md): a
+bulk study from the count table to a figure, and satuRn's vignette in both languages. See
+[Coming from satuRn](https://github.com/PyRverse/saturna/blob/main/docs/coming-from-r.md)
 for a function table and [how results are judged against
 R](https://github.com/PyRverse/saturna/blob/main/docs/acceptance.md).
 
@@ -85,6 +96,19 @@ A transcript that cannot be tested has missing values and a status such as `no_r
 or `single_transcript`. `fit_dtu(..., on_failure="raise")` stops at the first problem
 instead.
 
+### Filter and plots
+
+These are newer than 0.1.0rc2 too. Plots need matplotlib (`python -m pip install -e
+".[plot]"`). With `group`, a Series with a label for each sample:
+
+```python
+keep = filter_transcripts(counts, group=group)
+fit = fit_dtu(counts[keep], genes[keep], design)
+result = test_dtu(fit, [0, 1])
+plot_empirical_null(result)
+figure = plot_dtu(counts[keep], fit, result, group, top=6)
+```
+
 ### Formulas and several contrasts
 
 This part is newer than 0.1.0rc2 and works from a source checkout. Formulas need the extra
@@ -103,7 +127,7 @@ use `pandas.Categorical` to choose another. See
 [formulas](https://github.com/PyRverse/saturna/blob/main/docs/support.md#formulas) and
 [contrasts](https://github.com/PyRverse/saturna/blob/main/docs/support.md#contrasts).
 
-Supported: dense numeric counts, numeric designs or formulas, continuous covariates,
+Supported: dense or sparse numeric counts, numeric designs or formulas, continuous covariates,
 nonrobust moderation without a trend, and the two-stage central
 empirical-null likelihood. Robust and trended moderation, quantification and the
 features listed as missing above are outside this release. See the

@@ -107,8 +107,8 @@ ax.figure.savefig("null.png", dpi=100)
 ![Histogram of z-scores with the fitted null and the standard normal](images/null.png)
 
 The fitted curve should follow the middle of the histogram. Its centre should be near 0. A
-width well above 1 means that the regular p-values are too small, often because of a missing
-covariate. `plot_empirical_null(result, adjusted=True)` shows the z-scores after correction,
+width well above 1 means that the regular p-values are too small. A missing covariate is one
+possible reason. `plot_empirical_null(result, adjusted=True)` shows the z-scores after correction,
 which should follow the standard normal.
 
 ### Save the table and a figure
@@ -257,7 +257,7 @@ counterpart yet. `result` has the gene IDs and p-values that stageR needs.
 
 Yes, on the vignette's data, with one allowance: empirical values differ slightly, as
 described under [known limitations](support.md#known-limitations). The
-[comparison](realdata.md#the-satuRn-vignette-from-start-to-end-2026-12-23) lists every step.
+[comparison](realdata.md#the-saturn-vignette-from-start-to-end-2026-12-23) lists every step.
 
 ## Sparse counts
 

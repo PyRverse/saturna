@@ -23,8 +23,22 @@
   order used to be an error. Different, missing or repeated names still are.
 - A design that cannot represent a constant, usually a forgotten intercept, gives a
   warning.
+- Counts are checked with array operations. Lists, tables with whole and fractional columns
+  and nullable pandas columns are read many times faster. Error messages are the same.
+- The empirical null was sometimes reported as failed although the optimizer had reached the
+  minimum, in 6 of 3,000 simulated data sets. It is now accepted if the gradient vanishes.
 
 ### Added
+- `filter_transcripts` with the rule of edgeR's `filterByExpr`, for groups, design matrices
+  and formulas. It keeps the same transcripts as edgeR in every comparison (reference/filter,
+  benchmarks/filter).
+- `plot_dtu` and `plot_empirical_null`. They need matplotlib, in the new optional extra
+  `saturna[plot]`.
+- SciPy sparse matrices as counts, with identical results.
+- `DTUFit.design`, the design matrix that was used.
+- A [tutorial](docs/tutorial.md) whose code is run by the tests.
+- The satuRn vignette from start to end in both languages (benchmarks/vignette) and a study of
+  false calls in 3,000 simulated data sets without differences (benchmarks/null).
 - Formulas: `fit_dtu(counts, gene_ids, "~ group + batch", samples=table)` with the columns
   of R's `model.matrix`. They need the optional extra `saturna[formula]`. `DTUFit` has the
   new fields `formula` and `reference_levels`.

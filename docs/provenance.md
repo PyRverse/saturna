@@ -95,6 +95,25 @@ description in R's help page `terms.object`. The orthogonal polynomials are the 
 construction. [formulaic](https://github.com/matthewwardrop/formulaic) (MIT) is an optional
 dependency that expands formula operators; none of its code is included.
 
+## Filter and plots
+
+_filter.py is adapted from filterByExpr.default of edgeR 4.10.7 (GPL >= 2); see NOTICE.md. It
+was written after reading that function and edgeR's code for counts per million. R's `hat` was
+read for the leverage of a design. reference/filter holds synthetic inputs and the
+transcripts that edgeR keeps, made on 2026-12-23 with R 4.6.1 and hashed in its
+manifest.json.
+
+plot_dtu in _plot.py shows what satuRn's plotDTU (Artistic-2.0) shows and was written after
+reading it; no code was copied. plot_empirical_null is written from the published idea of an
+empirical null. locfdr's plotting code was not used. The colours are those published by Okabe
+and Ito.
+
+## Vignette and null study
+
+benchmarks/vignette follows the published vignette of satuRn 1.20.0 (Artistic-2.0). Its cells
+come from Tasic et al. (2018) through satuRn's package; their terms were not checked, so the
+counts and full results are not stored. benchmarks/null uses only simulated counts.
+
 ## Fitting and moderation code
 
 The handling of zero degrees of freedom and zero variances in _moderation.py was

@@ -19,7 +19,6 @@
 - Fitting works on blocks of transcripts and is much faster. On the archived comparisons,
   regular results moved by less than 0.1% of their tolerance and empirical values by
   less than 2%. No call changed.
-
 - Samples, transcripts and the coefficients of a contrast are matched by name. Another
   order used to be an error. Different, missing or repeated names still are.
 - A design that cannot represent a constant, usually a forgotten intercept, gives a

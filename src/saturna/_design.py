@@ -9,6 +9,7 @@ documentation of terms.object, contr.treatment and model.matrix.
 import ast
 import operator
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -25,6 +26,8 @@ FUNCTIONS = {"I": lambda x: x, "log": np.log, "log2": np.log2, "log10": np.log10
 SUPPORTED = "factor, I, log, log2, log10, exp, sqrt, scale and poly"
 OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
              ast.Div: operator.truediv, ast.Pow: operator.pow}
+# Punctuation in the order of R's sort() in an English UTF-8 session on Linux.
+PUNCTUATION = " _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$"
 
 
 @dataclass(frozen=True)
@@ -97,7 +100,7 @@ def _split(formula: str) -> tuple[str, dict[str, list[Token]]]:
     if not tokens:
         raise ValueError("The formula is empty")
     parts, placeholders, written = [], {}, {}
-    position = 0
+    position, brackets = 0, 0
     while position < len(tokens):
         token = tokens[position]
         end = position + 1
@@ -117,6 +120,15 @@ def _split(formula: str) -> tuple[str, dict[str, list[Token]]]:
         else:
             if token.text in (",", "//"):
                 raise ValueError(f"The formula {formula!r} has a misplaced {token.text!r}")
+            if token.kind == "number" and (position == 0 or tokens[position - 1].text != "**"):
+                # R applies 0 and 1 to the whole formula, wherever they are written.
+                around = tokens[max(0, position - 1):position] + tokens[end:end + 1]
+                if brackets or any(near.text not in ("+", "-") for near in around):
+                    raise ValueError(
+                        f"The formula {formula!r} has a number inside a term or brackets. Write "
+                        "'0 +' or '- 1' as a term of its own, outside brackets, and use I() for "
+                        "arithmetic")
+            brackets += {"(": 1, ")": -1}.get(token.text, 0)
             parts.append(token.text)
         position = end
     return " ".join(parts), placeholders
@@ -240,7 +252,8 @@ def _numeric(tokens: list[Token], samples: pd.DataFrame, name: str) -> Variable:
             raise ValueError(f"{what} needs a variable and a positive whole degree")
         if not np.all(np.isfinite(value)) or len(np.unique(value)) <= degree:
             raise ValueError(f"{what} needs finite values and more distinct ones than its degree")
-        suffixes = tuple(str(i + 1) for i in range(int(degree)))
+        if degree > 1:
+            suffixes = tuple(str(i + 1) for i in range(int(degree)))
         return _poly(value, int(degree))
 
     def visit(node):
@@ -275,7 +288,11 @@ def _variable(tokens: list[Token], samples: pd.DataFrame) -> Variable:
         if len(tokens) != 4 or tokens[2].kind != "name":
             raise ValueError(f"{name!r} is not supported; factor() takes one column. Set the "
                              "order of the categories with pandas.Categorical")
-        return _categories(_column(samples, tokens[2].text), name, tokens[2].text)
+        column = _column(samples, tokens[2].text)
+        if isinstance(column.dtype, pd.CategoricalDtype):
+            # Like R's factor(), which a bare variable does not go through.
+            column = column.cat.remove_unused_categories()
+        return _categories(column, name, tokens[2].text)
     return _numeric(tokens, samples, name)
 
 
@@ -310,6 +327,21 @@ def _columns(variable: Variable, full: bool) -> tuple[list[str], NDArray]:
     return names, (variable.values[:, None] == np.arange(first, len(variable.levels))).astype(float)
 
 
+def _language_order(level: str) -> tuple:
+    """Sort key close to an English R session: punctuation, digits, then letters.
+
+    Accents and case only decide between texts that are otherwise equal.
+    """
+    key = []
+    for char in unicodedata.normalize("NFKD", level.casefold()):
+        if char.isalnum():
+            key.append((1 if char.isdigit() else 2, char))
+        elif not unicodedata.combining(char):
+            place = PUNCTUATION.find(char)
+            key.append((0, chr(place if place >= 0 else ord(char))))
+    return key, level.swapcase()
+
+
 def _notes(variable: Variable, reference: str | None) -> list[str]:
     notes = []
     used = set(variable.values.tolist())
@@ -318,11 +350,12 @@ def _notes(variable: Variable, reference: str | None) -> list[str]:
         notes.append(f"{variable.source!r} has categories without samples: {listed(empty)}. "
                      "Remove them with .cat.remove_unused_categories()")
     if variable.sorted_text and reference is not None:
-        other = min(variable.levels, key=lambda level: (level.casefold(), level))
+        other = min(variable.levels, key=_language_order)
         if other != reference:
             notes.append(
-                f"The reference level of {variable.source!r} is {reference!r}, because capital "
-                f"letters sort first. R may use {other!r}. Set the order with pandas.Categorical")
+                f"The reference level of {variable.source!r} is {reference!r}, because text is "
+                f"sorted by character code. R may use {other!r}, which changes the sign of "
+                "effects. Set the order with pandas.Categorical")
     return notes
 
 

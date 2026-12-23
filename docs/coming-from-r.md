@@ -29,12 +29,13 @@ means that only some uses are covered.
   intercept column, works too. See [formulas](support.md#formulas) for what is supported.
 - **Reference level.** `relevel(group, ref = "B")` or `factor(group, levels = ...)` becomes
   `pd.Categorical(group, ["B", "A", "C"])`. Check `fit.reference_levels`: text is sorted
-  differently in R and Python.
+  differently in R and Python. For the genotypes `+/+` and `-/-`, R's reference is `-/-` and
+  Saturna's is `+/+`.
 - **Contrasts.** The matrix from `makeContrasts(BvA = groupB - groupA, levels = design)`
   becomes the dict `{"BvA": "groupB - groupA"}`. A DataFrame with one column per contrast
   works too. The results are a dict of tables, where satuRn adds rowData columns such as
-  `fitDTUResult_BvA`. limma wants `(Intercept)` and `groupB:batchx` renamed first; Saturna
-  takes them in [backticks](support.md#contrasts).
+  `fitDTUResult_BvA`. limma renames `(Intercept)` to `Intercept` and rejects
+  `groupB:batchx`; Saturna takes both unchanged in [backticks](support.md#contrasts).
 - **`parallel`, `BPPARAM`, `verbose`, `diagplot1`, `diagplot2`, `sort`** have no
   counterpart. Results are always in input order, as with satuRn's `sort = FALSE`.
 - **`on_failure`, `divergent`, `empirical`, `max_iter`, `tolerance`** are Saturna's own.

@@ -43,7 +43,8 @@ Other integers, such as samples 101 to 120, are matched as names. The number 101
 text "101" are different labels.
 
 Lists and arrays have no labels and are read by position. If `counts` is an array,
-everything is. Results are always in the order of `counts`.
+everything is, with one exception: if the index of a `gene_ids` Series has names from
+`transcript_ids`, the two are matched. Results are always in the order of `counts`.
 
 ## Formulas
 
@@ -53,10 +54,13 @@ DataFrame with one row per sample. Column names, order and values are those of R
 expands the operators; a design matrix does not need it.
 
 - Operators: `+`, `-`, `:`, `*`, `/`, `^`, parentheses, and `0 +` or `- 1` to leave out the
-  intercept. Names with other characters than letters, digits, `.` and `_` go in backticks.
+  intercept. R applies a 0 or 1 inside brackets or a product to the whole formula, so
+  `~ (0 + a)*b` has no intercept. Saturna raises an error there; write `~ 0 + a*b`.
+  Names with other characters than letters, digits, `.` and `_` go in backticks.
 - Functions: `factor(x)`, `I()`, `log()`, `log2()`, `log10()`, `exp()`, `sqrt()`, `scale()`
   and `poly(x, degree)`, with arithmetic on numeric columns inside. Anything else is an
-  error. Add other variables to the table yourself.
+  error. Add other variables to the table yourself. As in R, `factor(x)` removes
+  categories without samples; a bare `x` keeps them, with a warning.
 - Numeric columns are covariates, also if they hold batch numbers; use `factor(batch)`.
   Text, categorical and True/False columns are categories.
 - A missing value in a variable of the formula is an error. R drops the sample.
@@ -64,8 +68,11 @@ expands the operators; a design matrix does not need it.
 **Reference levels.** A category is compared with its first level. Text is sorted by
 character code, so capital letters come first and "Tumor" comes before "normal". R in an
 English session sorts the other way round. The reference then changes and with it the sign
-of the effect. Saturna warns if ignoring case would give another reference. To choose the
-order yourself:
+of the effect. Punctuation and accents matter too: of the genotypes `+/+` and `-/-`, Saturna
+takes `+/+` as the reference and R takes `-/-`, and of the ages `<40` and `40-60`, Saturna
+takes `40-60` and R `<40`. Saturna warns if the first level would differ in an English R
+session on Linux. Other systems and languages can sort differently again, so check the
+reference. To choose the order yourself:
 
 ```python
 samples["group"] = pd.Categorical(samples["group"], ["normal", "Tumor"])

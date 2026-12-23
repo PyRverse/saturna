@@ -94,6 +94,47 @@ class TestWithFormulaic:
         design = model_matrix("~ state", samples)
         assert design.reference_levels == {"state": "normal"} and not design.notes
 
+    @pytest.mark.parametrize("levels,other", [
+        (("+/+", "-/-"), "-/-"), (("<40", "40-60", ">60"), "<40"), (("KO1", "KO_1"), "KO_1"),
+        (("+dox", "-dox"), "-dox"), (("\u00e9lev\u00e9", "normal"), "\u00e9lev\u00e9"),
+        (("WT", "wt"), "wt"),
+        (("WT", "WT-KO"), None), (("10-20", "100+"), None), (("day 1", "day 10"), None),
+        (("elan", "\u00e9lan"), None), (("A_1", "A_2"), None),
+    ])
+    def test_reference_that_depends_on_the_language(self, samples, levels, other):
+        # The first level in R 4.6.1 with LC_ALL=en_US.UTF-8; None if it is the same.
+        samples["state"] = np.resize(levels, 12)
+        design = model_matrix("~ state", samples)
+        assert design.reference_levels == {"state": min(levels)}
+        assert len(design.notes) == (other is not None)
+        if other is not None:
+            assert f"R may use {other!r}" in design.notes[0]
+
+    def test_factor_removes_unused_categories(self, samples):
+        samples["group"] = pd.Categorical(samples["group"], ["Z", "A", "B", "C"])
+        design = model_matrix("~ factor(group)", samples)
+        assert design.reference_levels == {"factor(group)": "A"} and not design.notes
+        assert list(design.matrix) == ["(Intercept)", "factor(group)B", "factor(group)C"]
+
+    @pytest.mark.parametrize("formula", [
+        "~ (group - 1)", "~ (0 + group)", "~ group*(batch + 0)", "~ (0 + group)*batch",
+        "~ group:(batch + 1)", "~ group:batch - 1:batch", "~ 0*group + batch", "~ group/1",
+        "~ ((group + 1))", "~ (group - 1) + 1",
+    ])
+    def test_intercept_inside_a_term_is_rejected(self, samples, formula):
+        # R would apply it to the whole formula.
+        with pytest.raises(ValueError, match="outside brackets"):
+            model_matrix(formula, samples)
+
+    @pytest.mark.parametrize("formula,intercept", [
+        ("~ group - 1", False), ("~ + 0 + group", False), ("~ group + 1 - 1", False),
+        ("~ 1 - 1 + group", False), ("~ group - 0", True), ("~ group - 1 + 1", True),
+        ("~ 0 + 1 + group", True), ("~ (group + batch)^2 - 1", False),
+    ])
+    def test_intercept_as_its_own_term(self, samples, formula, intercept):
+        # Checked against model.matrix in R 4.6.1.
+        assert ("(Intercept)" in model_matrix(formula, samples).matrix) == intercept
+
     def test_unused_categories(self, counts, samples):
         samples["group"] = pd.Categorical(samples["group"], ["A", "Z", "B", "C"])
         with pytest.warns(UserWarning) as caught:
@@ -161,6 +202,9 @@ class TestWithFormulaic:
         samples["mixed"] = ["a", 1] * 6
         with pytest.raises(ValueError, match="convert the column"):
             model_matrix("~ mixed", samples)
+        samples["same"] = pd.Categorical([1, "1"] * 6)
+        with pytest.raises(ValueError, match="different categories with the same text"):
+            model_matrix("~ same", samples)
         samples["day"] = pd.date_range("2026-01-01", periods=12)
         with pytest.raises(ValueError, match="convert the column"):
             model_matrix("~ day", samples)

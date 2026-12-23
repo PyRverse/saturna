@@ -84,9 +84,10 @@ identical. No reference was made with 3.24.
 
 ## Formulas and contrasts
 
-reference/design holds R's `model.matrix` for 41 formulas, `limma::makeContrasts` for 14
+reference/design holds R's `model.matrix` for 43 formulas, `limma::makeContrasts` for 14
 texts and unmodified `testDTU` output for three contrasts, made on 2026-12-22 with the
-runtime listed above. Two runs gave identical files. The inputs are original synthetic data.
+runtime listed above. Two runs gave identical files. A third run on 2026-12-23 added two
+formulas and changed nothing else. The inputs are original synthetic data.
 
 _design.py and _contrasts.py are original code. The coding of categories follows the
 behaviour of R 4.6.1, checked against `model.matrix`: it is slightly wider than the

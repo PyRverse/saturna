@@ -96,6 +96,20 @@ def test_unlabelled_input_is_positional(data):
     np.testing.assert_array_equal(actual["pvalue"], expected["pvalue"])
 
 
+def test_gene_series_is_matched_to_transcript_ids(data):
+    counts, genes, design = data
+    array, ids = counts.to_numpy(), counts.index
+    expected = results(*data)
+    shuffled = fit_dtu(array, genes.iloc[::-1], design, transcript_ids=ids)
+    pd.testing.assert_frame_equal(test_dtu(shuffled, [0, 1, 0], empirical=False), expected)
+    # Two columns of one table: its row numbers are not names of transcripts.
+    for table in (genes.reset_index(), genes.reset_index().set_axis(range(3, 15))):
+        columns = fit_dtu(array, table[0], design, transcript_ids=table["index"])
+        assert columns.gene_ids == shuffled.gene_ids
+    with pytest.raises(ValueError, match="differ; only in transcript_ids: 't1'"):
+        fit_dtu(array, genes.rename({"t1": "x"}), design, transcript_ids=ids)
+
+
 def test_matching_order_of_numbers_and_tuples():
     assert matching_order([103, 101, 102], [101, 102, 103], "a", "b", "sample") == [1, 2, 0]
     pairs = [("x", 1), ("x", 2)]

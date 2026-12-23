@@ -11,7 +11,7 @@ python reference/design/manifest.py
 
 | Output | Content |
 | --- | --- |
-| designs.csv | One row per column of `model.matrix` for each line of inputs/formulas.txt. The first 20 formulas are the ones collected before the formula support was written. The others cover R's less obvious rules |
+| designs.csv | One row per column of `model.matrix` for each line of inputs/formulas.txt. The first 20 formulas are the ones collected before the formula support was written. The others cover R's less obvious rules. The last two were added on 2026-12-23 after a review, under the limits below |
 | contrasts.csv | `limma::makeContrasts` for each line of inputs/contrasts.csv |
 | dtu.csv | `testDTU` with three contrasts on 600 transcripts, `~ group * batch` |
 | runtime.json | Versions, the variance prior and the warnings |
@@ -35,7 +35,7 @@ Written on 2026-12-22 before any of these files was compared with Python.
 
 ## Result
 
-All 41 design matrices, 14 contrasts and all regular values are within the limits. The
+All 43 design matrices, 14 contrasts and all regular values are within the limits. The
 calls are the same. **One comparison fails:** six empirical BH values of the contrast BvA
 are up to 7.5e-7 away from satuRn, 1.25 times the limit. The empirical p-values are within
 their limit. The pattern is that of the controlled mixtures in docs/support.md, where the

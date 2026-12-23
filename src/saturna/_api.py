@@ -144,11 +144,12 @@ def fit_dtu(
     coefficients matrix, which must include any desired intercept explicitly, or a formula
     such as "~ group + batch" with its variables in the table samples. The formula gives the
     columns of R's model.matrix and needs the optional package formulaic. Text categories
-    are sorted, capital letters first; the first one is the reference. Use
+    are sorted by character code; the first one is the reference. Use
     pandas.Categorical to choose another order. The fit reports the reference levels.
 
     If counts is a DataFrame, the rows of a labelled design, samples or gene_ids are matched
-    to it by name. Everything without labels is taken in the given order.
+    to it by name. If counts is an array, a gene_ids Series whose index holds names from
+    transcript_ids is matched to those. Everything else is taken in the given order.
 
     A transcript that cannot be fitted gets missing values and a status, takes no part in
     moderation and does not stop the run; one warning gives the number of transcripts per
@@ -201,6 +202,11 @@ def fit_dtu(
     ids = tuple(str(x) for x in raw_ids)
     if len(ids) != m or len(set(ids)) != m:
         raise ValueError("transcript_ids must be unique and match count rows")
+    if (transcript_ids is not None and isinstance(gene_ids, pd.Series)
+            and list(gene_ids.index) != list(range(len(gene_ids)))
+            and not set(gene_ids.index).isdisjoint(raw_ids)):
+        gene_ids = match_rows(gene_ids, raw_ids, "the gene mapping index", "transcript_ids",
+                              "transcript")
     mapping = np.asarray(gene_ids, dtype=object)
     if mapping.shape != (m,) or pd.isna(mapping).any():
         raise ValueError("gene_ids must supply one nonmissing gene identifier per transcript")

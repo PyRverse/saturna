@@ -39,3 +39,5 @@
 ~ I((age - 50)^2/10) + log2(rin)
 ~ poly(scale(age),3):sex
 ~ I(-age*1e5 + 0.50) + batch
+~ poly(age, 1)
+~ factor(stage)

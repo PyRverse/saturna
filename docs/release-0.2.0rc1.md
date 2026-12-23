@@ -11,7 +11,8 @@ for independent bulk samples. The full list of changes is in the
   [several contrasts](support.md#contrasts) in one call, also as text.
 - Samples, transcripts and coefficients are matched by [name](support.md#labels).
 - `filter_transcripts`, the rule of edgeR's `filterByExpr`.
-- `stage_wise_test`, [genes first and then transcripts](support.md#two-stage-testing), as with stageR.
+- `stage_wise_test`, [genes first and then transcripts](support.md#two-stage-testing), as with
+  stageR.
 - `plot_dtu` and `plot_empirical_null`.
 - SciPy sparse counts, and faster fitting.
 - A [tutorial](tutorial.md) and a [guide for satuRn users](coming-from-r.md).
@@ -58,7 +59,9 @@ False calls when nothing differs:
 | [Simulated](../benchmarks/null/results.md), 3 to 10 samples per group, 3,000 data sets | 4.4% to 13.2% with a call | 0.6% to 2.4% |
 | [GTEx heart](../benchmarks/null-gtex/results.md), 5 and 10 per group, 400 random splits | 5.0% and 9.0% | 5.5% and 8.0% |
 
-At most 5% is right. The excess of regular calls with 10 per group is clear in both studies.
+At most 5% is right. With 10 per group, the excess of regular calls is clear in simulated data.
+The heart samples point the same way, but there the 95% interval (5.4% to 13.9%) starts just
+above 5% and is probably too narrow, because the splits share samples.
 
 ## Known failures
 
@@ -76,7 +79,7 @@ See [known limitations](support.md#known-limitations).
 
 - Independent bulk samples only. Single cells and repeated measures are not supported.
 - Regular p-values are somewhat too small when nothing differs. Small studies need care.
-- An empirical FDR within about 1e-6 of a threshold could give another call than satuRn.
+- An empirical FDR within about 4e-6 of a threshold could give another call than satuRn.
 - No R containers, quantifier import, robust or trended moderation, weights or random effects.
 - satuRn's own weaknesses carry over. Matching R does not show that calls are right.
 

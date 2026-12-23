@@ -53,10 +53,11 @@ perGeneQValueExact in DEXSeq 1.60.0, by Simon Anders, Alejandro Reyes and Wolfga
 function; the method is that of Anders et al. (2012, doi:10.1101/gr.133744.111).
 
 The second step follows the published procedure of Van den Berge, Soneson, Robinson and Clement
-(2017, doi:10.1186/s13059-017-1277-0). stageR, by Koen Van den Berge and Lieven Clement, declares
-GPL version 3 without a later-version grant. Its R source was not copied or translated.
-reference/stagewise/stagewise.R repeats the last section of satuRn's vignette (Artistic-2.0) and calls the installed
-packages. It is reference tooling and not part of the wheel.
+(2017, doi:10.1186/s13059-017-1277-0). stageR, by Koen Van den Berge and Lieven Clement,
+declares GPL version 3 without a later-version grant. Its R source was not copied or
+translated. reference/stagewise/stagewise.R repeats the last section of satuRn's vignette
+(Artistic-2.0) and calls the installed packages. It is reference tooling and not part of the
+wheel.
 
 ## Empirical-null implementation boundary
 

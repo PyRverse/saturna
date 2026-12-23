@@ -123,12 +123,12 @@ another.
 ## How well it agrees with R
 
 In every comparison so far, Saturna made the same calls at FDR 0.05 as satuRn, except where two
-runaway fits are repaired on purpose. That includes a GTEx heart contrast with 3,113 regular and
-270 empirical calls. The main comparisons were repeated with satuRn 1.22.0 (Bioconductor 3.24)
-and came out the same. **Empirical p-values fail their strict numerical limit on real data**, by
-up to about 1e-6, because the null is fitted by another optimizer. The protocol for GSE172421
-failed with 0.1.0rc2. Agreement covers the tested data on Linux only and does not show that calls
-are right.
+runaway fits are repaired on purpose. That includes a GTEx heart contrast with 3,113 regular
+and 270 empirical calls. The main comparisons were repeated with satuRn 1.22.0 (Bioconductor
+3.24) and came out the same. **Empirical values fail their strict numerical limit on real
+data**: p-values differ by up to about 1e-6 and FDR values by up to 4e-6, because the null is
+fitted by another optimizer. The protocol for GSE172421 failed with 0.1.0rc2. Agreement covers
+the tested data on Linux only and does not show that calls are right.
 
 ## Documentation
 

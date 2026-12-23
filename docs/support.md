@@ -122,7 +122,8 @@ empirical ones are the default. If they are missing, the function stops and does
   out, and neither does Saturna.
 - Pass the complete table. If rows were removed, the numbers of transcripts per gene are wrong.
   A gene with only one row is an error.
-- Each contrast is a separate analysis, as in stageR.
+- Each contrast is a separate analysis, as in stageR. A joined table of several contrasts, in
+  which transcripts are repeated, is an error.
 
 On the same p-values, Saturna and stageR 1.33.0 agree to 1e-11 on
 [five synthetic sets](../reference/stagewise/README.md) and
@@ -223,9 +224,9 @@ shows one rule.
 
 ## Named differences from satuRn
 
-These are the intended differences from satuRn 1.20.0, and from 1.22.0, whose R code is the same.
-Anything else that differs beyond
-the limits in [acceptance.md](acceptance.md) is a defect or a known limitation.
+These are the intended differences from satuRn 1.20.0, and from 1.22.0, whose R code is the
+same. Anything else that differs beyond the limits in [acceptance.md](acceptance.md) is a
+defect or a known limitation.
 
 - **S1. Untestable genes.** Single-transcript genes and genes without reads have a
   status and missing results. satuRn's `testDTU` stops with "argument is of length zero"
@@ -293,7 +294,7 @@ Saturna for them:
 - multi-df omnibus tests, stageR's methods other than `dtu`, correction across contrasts;
 - delayed arrays, SummarizedExperiment or other R containers,
   quantifier import;
-- empirical decisions within about 1e-6 of a threshold, where the known
+- empirical decisions with an FDR within about 4e-6 of a threshold, where the known
   null-fit difference could change a call (see Known limitations);
 - statistical calibration or FDR-control guarantees, and any performance claim. The mixture
   and null studies cover their own simulation settings only.
@@ -311,13 +312,15 @@ data with real differences.
 
 **On real samples the empirical values also had false calls.** In a second
 [study](../benchmarks/null-gtex/results.md), 250 GTEx heart samples were split at random 200
-times each into 5 against 5 and 10 against 10. Regular results had a false call in 5.0% and 9.0%
-of the splits, empirical ones in 5.5% and 8.0%. The intervals of the empirical rates include 5%, up to
-9.6% and 12.7%. Splits differ much more than simulated data sets: in one, 1,411 transcripts were
-called with regular values and none with empirical ones. So `empirical_fdr` protects
-against large hidden differences, but not against every false call. 25 of the 27 splits with an
-empirical call had a fitted null narrower than 1, which makes p-values smaller. This was noticed
-afterwards. satuRn made the same calls in the 12 splits repeated in R, including that with 1,411. If `result.attrs["empirical_null"]["scale"]` is below 1, doubt the empirical calls.
+times each into 5 against 5 and 10 against 10. Regular results had a false call in 5.0% and
+9.0% of the splits, empirical ones in 5.5% and 8.0%. The intervals of the empirical rates
+include 5%, up to 9.6% and 12.7%. Splits differ much more than simulated data sets: in one,
+1,411 transcripts were called with regular values and none with empirical ones. So
+`empirical_fdr` protects against large hidden differences, but not against every false call. 25
+of the 27 splits with an empirical call had a fitted null narrower than 1, which makes p-values
+smaller. This was noticed afterwards. satuRn made the same calls in the 12 splits repeated in
+R, including that with 1,411. If `result.attrs["empirical_null"]["scale"]` is below 1, doubt
+the empirical calls.
 
 **Small studies.** A pilot counted false calls where no difference is expected, 50 data
 sets per case. With 3 against 3 samples the share of regular p-values below 0.05 was

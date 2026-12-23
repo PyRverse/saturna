@@ -1,8 +1,9 @@
 # Coming from satuRn
 
 Saturna follows satuRn 1.20.0 (Bioconductor 3.23). The main comparisons were repeated with
-1.22.0 (Bioconductor 3.24) and [came out the same](acceptance.md#which-r-versions). Formulas, text contrasts, the filter, plots, `stage_wise_test` and the `status` column need
-version 0.2.0rc1, which is not yet released.
+1.22.0 (Bioconductor 3.24) and [came out the same](acceptance.md#which-r-versions). Formulas,
+text contrasts, the filter, plots, `stage_wise_test` and the `status` column need version
+0.2.0rc1, which is not yet released.
 
 The table covers everything in satuRn's NAMESPACE. "Different" means the same job with
 another interface, "partial" means that only some uses are covered.
@@ -108,7 +109,8 @@ implements satuRn's model.
   not compare it with R.
 - Allos, scLR and SPLISOSM offer other isoform tests for single-cell or spatial data. We
   read their source but did not run them.
-- We found no other Python port of stageR.
+- We found no Python port of stageR. `stage_wise_test` is an independent implementation of the
+  same procedure for transcript usage (`dtu`), not a translation.
 
 A published comparison on simulated bulk data by authors of limma and edgeR reports that
 satuRn makes very few or no discoveries with fewer than 10 samples per group (Baldoni

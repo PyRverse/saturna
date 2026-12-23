@@ -117,19 +117,20 @@ and Ito.
 
 ## Two-stage testing
 
-_stagewise.py was written from the paper on stage-wise testing (Van den Berge et al., 2017), Shaffer
-(1986), stageR's help pages, and DEXSeq's function perGeneQValueExact (GPL >= 3) with its paper. stageR's
-R source was not used, because it is GPL-3 without "or later"; see NOTICE.md. reference/stagewise
-holds made-up p-values and the output of stageR 1.33.0 and DEXSeq 1.60.0 for them, made on
-2026-12-23 with R 4.6.1. The Bioconductor 3.24 repository listed stageR as 1.33.0 on that day.
+_stagewise.py was written from the paper on stage-wise testing (Van den Berge et al., 2017),
+Shaffer (1986), stageR's help pages, and DEXSeq's function perGeneQValueExact (GPL >= 3) with
+its paper. stageR's R source was not used, because it is GPL-3 without "or later"; see
+NOTICE.md. reference/stagewise holds made-up p-values and the output of stageR 1.33.0 and
+DEXSeq 1.60.0 for them, made on 2026-12-23 with R 4.6.1. The Bioconductor 3.24 repository
+listed stageR as 1.33.0 on that day.
 
 ## Vignette and null study
 
 benchmarks/vignette follows the published vignette of satuRn 1.20.0 (Artistic-2.0). Its cells
 come from Tasic et al. (2018) through satuRn's package; their terms were not checked, so the
 counts and full results are not stored. benchmarks/null uses only simulated counts.
-benchmarks/null-gtex uses 250 samples of the GTEx v8 inputs named in benchmarks/gtex-v8. Only summary
-numbers per split are stored, without sample IDs or transcripts.
+benchmarks/null-gtex uses 250 samples of the GTEx v8 inputs named in benchmarks/gtex-v8. Only
+summary numbers per split are stored, without sample IDs or transcripts.
 
 ## Fitting and moderation code
 

@@ -30,6 +30,20 @@ stored here.
 reorder.R measures how far satuRn itself moves when the pasilla samples are reordered.
 Results are in docs/realdata.md.
 
+previous.py measures how far results moved from an older version of Saturna, on the
+archived inputs that the older version accepts: the synthetic sets, filtered pasilla,
+GSE172421 without the genes in benchmarks/gse172421/posthoc-genes.txt, and the three GTEx
+contrasts. Run it once with each version, then compare the two files. The folders are
+those made by the scripts in the benchmark folders of the same data; any may be left out.
+
+```bash
+git worktree add ../saturna-rc2 v0.1.0rc2
+set -- --gse172421 "$gse" --artery "$artery" --skin "$skin" --heart "$heart"
+PYTHONPATH=../saturna-rc2/src python benchmarks/unfiltered/previous.py fit old.npz "$@"
+PYTHONPATH=src python benchmarks/unfiltered/previous.py fit new.npz "$@"
+python benchmarks/unfiltered/previous.py compare old.npz new.npz
+```
+
 ## Limits
 
 Written on 2026-12-22 before compare.py was run. Trial code had already been compared

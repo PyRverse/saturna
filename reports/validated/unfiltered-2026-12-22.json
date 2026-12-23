@@ -1117,75 +1117,6 @@
     }
    }
   },
-  "gtex heart": {
-   "regular_calls": [
-    3113,
-    3113
-   ],
-   "empirical_calls": [
-    270,
-    270
-   ],
-   "calls_changed": 0,
-   "quantities": {
-    "coefficients": {
-     "max_absolute": 5.484501741648273e-14,
-     "max_fraction_of_limit": 9.490824300286438e-05
-    },
-    "covariance_unscaled": {
-     "max_absolute": 2.1076890233118206e-16,
-     "max_fraction_of_limit": 8.170531989482345e-07
-    },
-    "dispersion": {
-     "max_absolute": 1.0186340659856796e-10,
-     "max_fraction_of_limit": 9.391883895256997e-06
-    },
-    "residual_df": {
-     "max_absolute": 0.0,
-     "max_fraction_of_limit": 0.0
-    },
-    "variance_posterior": {
-     "max_absolute": 9.458744898438454e-11,
-     "max_fraction_of_limit": 8.74211977014629e-06
-    },
-    "df_posterior": {
-     "max_absolute": 0.0,
-     "max_fraction_of_limit": 0.0
-    },
-    "estimate": {
-     "max_absolute": 5.484501741648273e-14,
-     "max_fraction_of_limit": 9.490824300286438e-05
-    },
-    "standard_error": {
-     "max_absolute": 3.2307490016592055e-14,
-     "max_fraction_of_limit": 2.5798068703115413e-06
-    },
-    "df": {
-     "max_absolute": 0.0,
-     "max_fraction_of_limit": 0.0
-    },
-    "statistic": {
-     "max_absolute": 3.9643288651802777e-13,
-     "max_fraction_of_limit": 0.0005741949704327371
-    },
-    "pvalue": {
-     "max_absolute": 3.079758670310184e-13,
-     "max_fraction_of_limit": 2.2032370244140534e-05
-    },
-    "fdr": {
-     "max_absolute": 1.0291767438275201e-13,
-     "max_fraction_of_limit": 3.124448411249079e-05
-    },
-    "empirical_pvalue": {
-     "max_absolute": 2.2537527399890678e-13,
-     "max_fraction_of_limit": 1.5545137646622125e-07
-    },
-    "empirical_fdr": {
-     "max_absolute": 3.235189893757706e-13,
-     "max_fraction_of_limit": 2.810819855307442e-07
-    }
-   }
-  },
   "gtex artery": {
    "regular_calls": [
     1618,
@@ -1323,6 +1254,90 @@
      "max_fraction_of_limit": 2.8409711364426175e-07
     }
    }
+  },
+  "gtex heart": {
+   "regular_calls": [
+    3113,
+    3113
+   ],
+   "empirical_calls": [
+    270,
+    270
+   ],
+   "calls_changed": 0,
+   "quantities": {
+    "coefficients": {
+     "max_absolute": 5.484501741648273e-14,
+     "max_fraction_of_limit": 9.490824300286438e-05
+    },
+    "covariance_unscaled": {
+     "max_absolute": 2.1076890233118206e-16,
+     "max_fraction_of_limit": 8.170531989482345e-07
+    },
+    "dispersion": {
+     "max_absolute": 1.0186340659856796e-10,
+     "max_fraction_of_limit": 9.391883895256997e-06
+    },
+    "residual_df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "variance_posterior": {
+     "max_absolute": 9.458744898438454e-11,
+     "max_fraction_of_limit": 8.74211977014629e-06
+    },
+    "df_posterior": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "estimate": {
+     "max_absolute": 5.484501741648273e-14,
+     "max_fraction_of_limit": 9.490824300286438e-05
+    },
+    "standard_error": {
+     "max_absolute": 3.2307490016592055e-14,
+     "max_fraction_of_limit": 2.5798068703115413e-06
+    },
+    "df": {
+     "max_absolute": 0.0,
+     "max_fraction_of_limit": 0.0
+    },
+    "statistic": {
+     "max_absolute": 3.9643288651802777e-13,
+     "max_fraction_of_limit": 0.0005741949704327371
+    },
+    "pvalue": {
+     "max_absolute": 3.079758670310184e-13,
+     "max_fraction_of_limit": 2.2032370244140534e-05
+    },
+    "fdr": {
+     "max_absolute": 1.0291767438275201e-13,
+     "max_fraction_of_limit": 3.124448411249079e-05
+    },
+    "empirical_pvalue": {
+     "max_absolute": 2.2537527399890678e-13,
+     "max_fraction_of_limit": 1.5545137646622125e-07
+    },
+    "empirical_fdr": {
+     "max_absolute": 3.235189893757706e-13,
+     "max_fraction_of_limit": 2.810819855307442e-07
+    }
+   }
+  }
+ },
+ "gse172421_posthoc_empirical_pvalues_outside_older_budget": {
+  "note": "Without the two genes in benchmarks/gse172421/posthoc-genes.txt; post hoc, not a gate",
+  "0.1.0rc2": {
+   "outside": 11947,
+   "max_absolute": 1.006246948820344e-06
+  },
+  "default mode": {
+   "outside": 12063,
+   "max_absolute": 1.0131751161934766e-06
+  },
+  "on_failure=\"raise\"": {
+   "outside": 12302,
+   "max_absolute": 1.0273558924134285e-06
   }
  }
 }

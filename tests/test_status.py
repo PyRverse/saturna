@@ -155,10 +155,12 @@ def test_failed_refit_is_missing_and_takes_no_part_in_moderation(monkeypatch):
 
 
 def test_satuRn_mode_stops_after_25_iterations():
-    # IRLS needs more iterations for this gene, or never settles.
-    counts = np.array([[0, 0, 1, 57, 0, 1], [7, 1103, 0, 0, 4, 0]], dtype=float)
-    raw = fit_transcripts(counts, np.zeros(2, dtype=int), COVARIATE, divergent="satuRn")
-    assert set(raw.status) == {"diverged"} and set(raw.iterations) == {25}
+    # No change is smaller than a tolerance of zero, so only the limit ends the fit.
+    # Whether a runaway fit settles before that depends on rounding.
+    counts, genes = simulate(4, 6, seed=16)
+    codes = np.unique(genes, return_inverse=True)[1]
+    raw = fit_transcripts(counts, codes, TWO_GROUPS, tolerance=0, divergent="satuRn")
+    assert set(raw.iterations) == {25}
 
 
 def test_strict_mode_accepts_converged_fits_beyond_30():

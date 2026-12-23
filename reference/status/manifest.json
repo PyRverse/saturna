@@ -1,0 +1,48 @@
+{
+  "generator": "Actual Rscript execution of reference/status/generate.R",
+  "data_origin": "Original synthetic counts written by make_inputs.py",
+  "runtime": {
+    "R": "4.6.1",
+    "packages": {
+      "satuRn": "1.20.0",
+      "limma": "3.68.4",
+      "SummarizedExperiment": "1.42.0",
+      "jsonlite": "2.0.0"
+    }
+  },
+  "sha256": {
+    "generate.R": "dbdb13e2ee6a93ab7d6c69fd8a3bc37dfa85bf88f3f36ac40212b2a4178b60b3",
+    "inputs/base-counts.csv": "3fff25980f2d27de18e689a7a8f295b2f611cda50fd14aa01962e69b597ffb1f",
+    "inputs/base-samples.csv": "f5ad721aa5fd14c77ab7328763849633ced325f533ac6e496079cfe11d9648ef",
+    "inputs/divergent-counts.csv": "8df190c142b36335650afd7cf8e3f81b25d47090940e295a62f1737307e163c1",
+    "inputs/divergent-samples.csv": "79960f315411d7f52452e5e7808c4f35459e4232180fa094149a99ca6a05d4c0",
+    "inputs/groups-counts.csv": "e2a4d23a65d9a34634d804adf1b0a9e94a765215b7cdb909b18d1d4502b6f9eb",
+    "inputs/groups-samples.csv": "f5ad721aa5fd14c77ab7328763849633ced325f533ac6e496079cfe11d9648ef",
+    "inputs/structural-counts.csv": "ffd46aea638afc7d38980b9643ca44fb88d3bc000013eb6163b72b7f362459e3",
+    "inputs/structural-samples.csv": "f5ad721aa5fd14c77ab7328763849633ced325f533ac6e496079cfe11d9648ef",
+    "inputs/zero_equal_df-counts.csv": "24e07acfa42b235a06c73f55d843c78fe00817d4da613b313e642484aa1d42cb",
+    "inputs/zero_equal_df-samples.csv": "f5ad721aa5fd14c77ab7328763849633ced325f533ac6e496079cfe11d9648ef",
+    "inputs/zero_unequal_df-counts.csv": "8d875072bc26adaf855aa29156bb5d2d029fb61e3876ec651eb339ac293bebdc",
+    "inputs/zero_unequal_df-samples.csv": "f5ad721aa5fd14c77ab7328763849633ced325f533ac6e496079cfe11d9648ef",
+    "make_inputs.py": "115cfc1ffaf904e1a879bf192939899fdba19445299cde1bb0fdb6c717126e50",
+    "outputs/depth-design.csv": "66085989b8dc79f0b930ca84dcc4c75ada0e206f6e7035f540bf8a18ac1aad26",
+    "outputs/depth.csv": "a9583d2d9e86a3304b6135ea3742ebf1e1eeedfed103e0f5784e661c5ffecf70",
+    "outputs/divergent-design.csv": "c386d52df66cd4572fd0ea5c2ff4d022e49885bf116843b91a4ea36b0da45315",
+    "outputs/divergent.csv": "42fd950a0c72fc4690012b2e6e36607dad568d05f610c6c3f4bf630c6c8679e8",
+    "outputs/divergent_refitted.csv": "462ab297dd91425480465d88026740004ec90f9e80abe9810f4baa059db94e0d",
+    "outputs/groups_intercept-design.csv": "a1a2fca94258b7c803f82c2c6261cdacfb43fd03b80fa305e503b54aeb1d7fc3",
+    "outputs/groups_intercept.csv": "972d32f1073356f8f482474601d703672d4502ec13785d0f323b045ccc387df7",
+    "outputs/groups_means-design.csv": "3aed6de9a189436dd2da30a50bb792402bee332f889f48a073ad653f210c02f3",
+    "outputs/groups_means.csv": "6dc33d7bb3ea19d28c5aa0e126e1b8105ca970831ce53620ba4ebb7d373b13b3",
+    "outputs/redundant-design.csv": "20095ba59998ebebb7666f73260a4d8a4002c39ec81a9757b0edc1ec83c6a508",
+    "outputs/redundant.csv": "bc6d58cd0a0ceeafd098b7cbbabc36956a05cdd7fd1b7d3b77801a5fd3628d5f",
+    "outputs/runtime.json": "be638263378e02e6f3e59eebe4d5a3ea89577c7fb10f714e9cd4de2081c7aa72",
+    "outputs/structural.csv": "97adfda05bc428eaee42484abe3179fef9e21f7600a2cf170474382e353bc866",
+    "outputs/structural_filtered-design.csv": "3aed6de9a189436dd2da30a50bb792402bee332f889f48a073ad653f210c02f3",
+    "outputs/structural_filtered.csv": "9c64bc39c59e1fe3ac7cd2208756108c65e751bb1518776b49be198f22aadc7d",
+    "outputs/zero_equal_df-design.csv": "3aed6de9a189436dd2da30a50bb792402bee332f889f48a073ad653f210c02f3",
+    "outputs/zero_equal_df.csv": "e16a91ec96c2ff5fdc9c23d2cb1035b0106f0cc7b24be4d7c7c5e2fbb6b1716c",
+    "outputs/zero_unequal_df-design.csv": "3aed6de9a189436dd2da30a50bb792402bee332f889f48a073ad653f210c02f3",
+    "outputs/zero_unequal_df.csv": "e2fe7a6c3c373933769e7d034ca56a391d9d5cebf40803909028bf9e963793e7"
+  }
+}

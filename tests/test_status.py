@@ -9,11 +9,12 @@ from numpy.testing import assert_allclose, assert_array_equal
 from scalar_glm import fit_quasibinomial
 from scipy.special import expit, logit
 
-from saturna import EmpiricalNullError, ModelFitError, _api, dtu, fit_dtu, test_dtu
+from saturna import EmpiricalNullError, ModelFitError, _api, _glm, dtu, fit_dtu, test_dtu
 from saturna._glm import fit_transcripts, independent_columns, is_estimable
 
 RUNAWAY = np.array([[100, 100, 0, 0, 800, 0], [300, 300, 400, 1000, 50, 3000]], dtype=float)
 TWO_GROUPS = np.column_stack([np.ones(6), np.repeat([0, 1], 3)])
+COVARIATE = np.column_stack([np.ones(6), np.arange(6) % 2, [-8, -1.7, -0.1, 0.1, 1.7, 8]])
 
 
 def simulate(genes, samples, seed=0, isoforms=2):
@@ -126,6 +127,57 @@ def test_refit_with_covariates_has_a_zero_score():
                                          score[:, :, None]))) < 1e-4
 
 
+def test_refit_needs_step_halving():
+    # Undamped Newton steps from zero do not settle for this gene.
+    counts = np.array([[0, 0, 0, 0, 21, 0], [50, 1, 2491, 16, 0, 90]], dtype=float)
+    fit = fit_transcripts(counts, np.zeros(2, dtype=int), COVARIATE)
+    assert list(fit.status) == ["refitted"] * 2
+    size = counts.sum(axis=0) + 2
+    score = (counts + 1 - size * expit(fit.coefficients @ COVARIATE.T)) @ COVARIATE
+    assert np.abs(score).max() < 1e-4
+
+
+def test_failed_refit_is_missing_and_takes_no_part_in_moderation(monkeypatch):
+    counts, genes = simulate(30, 6, seed=16)
+    halving = _glm._halving
+    monkeypatch.setattr(_glm, "_halving", lambda *args: halving(*args[:-1], 2))
+    with pytest.warns(UserWarning, match="2 of them without results: 2 not_converged"):
+        fitted = fit_dtu(np.vstack([RUNAWAY, counts]), ["r", "r", *genes], TWO_GROUPS)
+    clean = fit_dtu(counts, genes, TWO_GROUPS)
+    assert list(fitted.status[:2]) == ["not_converged"] * 2
+    for name in ("coefficients", "covariance_unscaled", "dispersion", "variance_posterior",
+                 "df_posterior"):
+        assert np.isnan(getattr(fitted, name)[:2]).all()
+        assert_allclose(getattr(fitted, name)[2:], getattr(clean, name), rtol=1e-12)
+    result = test_dtu(fitted, [0, 1], empirical=False)
+    assert result["pvalue"].iloc[:2].isna().all()
+    assert (result["status"].iloc[:2] == "not_converged").all()
+
+
+def test_satuRn_mode_stops_after_25_iterations():
+    # IRLS needs more iterations for this gene, or never settles.
+    counts = np.array([[0, 0, 1, 57, 0, 1], [7, 1103, 0, 0, 4, 0]], dtype=float)
+    raw = fit_transcripts(counts, np.zeros(2, dtype=int), COVARIATE, divergent="satuRn")
+    assert set(raw.status) == {"diverged"} and set(raw.iterations) == {25}
+
+
+def test_strict_mode_accepts_converged_fits_beyond_30():
+    # The largest linear predictor is about 34, where the scalar fit still converges.
+    counts = np.array([[405, 0, 0, 1, 0, 891], [343, 657, 494, 655, 105, 0]], dtype=float)
+    design = np.column_stack([np.ones(6), np.arange(6) % 2,
+                              [-3.287, 18.115, -38.236, -233.98, -91.75, 118.01]])
+    strict = fit_dtu(counts, ["a", "a"], design, on_failure="raise")
+    assert set(strict.status) == {"ok"}
+    assert 30 < np.abs(strict.coefficients @ design.T).max() < 37
+    for row in range(2):
+        scalar = fit_quasibinomial(counts[row] + 1, counts[1 - row] + 1, design)
+        assert_allclose(strict.coefficients[row], scalar.coefficients, rtol=1e-8)
+        assert_allclose(strict.dispersion[row], scalar.dispersion, rtol=1e-8)
+    fitted = quiet(fit_dtu, counts, ["a", "a"], design)
+    assert set(fitted.status) == {"refitted"}
+    assert_allclose(fitted.coefficients, strict.coefficients, rtol=1e-6)
+
+
 def test_nonconvergence_is_reported_or_refitted():
     counts, genes = simulate(4, 6, seed=6)
     fitted = quiet(fit_dtu, counts, genes, TWO_GROUPS, max_iter=1)
@@ -157,31 +209,75 @@ def test_contrast_is_missing_only_where_a_gene_cannot_estimate_it():
         assert (x["status"].iloc[0] == "partially_estimable") == exists
         assert np.isfinite(x["pvalue"].iloc[2:]).all()
     with pytest.warns(UserWarning, match="not estimable for 2 of 40"):
-        test_dtu(a, [0, 1, 0], empirical=False)
+        result = test_dtu(a, [0, 1, 0], empirical=False)
+    assert result.attrs["status_counts"] == {"contrast_not_estimable": 2, "ok": 38}
+    # The reported part of the covariance is that of the two groups with reads.
+    part = quiet(fit_dtu, counts[:2, 3:], genes[:2], means[3:, 1:])
+    assert_allclose(b.covariance_unscaled[:2, 1:, 1:], part.covariance_unscaled, rtol=1e-9)
+
+
+def test_refitted_is_shown_before_partially_estimable():
+    counts, genes = simulate(20, 9, seed=17)
+    counts[:2] = np.column_stack([RUNAWAY, np.zeros((2, 3))])
+    means = (np.repeat([0, 1, 2], 3)[:, None] == [0, 1, 2]).astype(float)
+    fitted = quiet(fit_dtu, counts, genes, means)
+    assert list(fitted.status[:2]) == ["refitted"] * 2
+    assert np.isnan(fitted.coefficients[:2, 2]).all()
+    result = quiet(test_dtu, fitted, [-1, 0, 1])
+    assert (result["status"].iloc[:2] == "contrast_not_estimable").all()
 
 
 def test_redundant_columns_are_dropped_from_the_right():
     counts, genes = simulate(20, 8, seed=8)
     a = np.repeat([1.0, 0.0], 4)
     design = pd.DataFrame({"intercept": 1.0, "a": a, "b": 1 - a, "zero": 0.0})
-    with pytest.warns(UserWarning, match=r"redundant design columns \['b', 'zero'\]"):
+    with pytest.warns(UserWarning, match=(
+            r"redundant design columns \['b', 'zero'\].*those of \['intercept', 'a'\]")):
         fitted = fit_dtu(counts, genes, design)
     assert fitted.dropped_coefficients == ("b", "zero")
     small = fit_dtu(counts, genes, design[["intercept", "a"]])
-    assert_allclose(fitted.coefficients[:, :2], small.coefficients)
-    assert np.isnan(fitted.coefficients[:, 2:]).all()
+    # a + b equals the intercept, so none of the three is identified by itself.
+    assert np.isnan(fitted.coefficients).all() and np.isnan(fitted.covariance_unscaled).all()
     expected = quiet(test_dtu, small, [0, 1])
-    # a - b is identified by the whole design although b was dropped; b alone is not.
-    for contrast, sign in (([0, 1, 0, 0], 1), ([0, 1, -1, 0], 1), ([0, -1, 1, 0], -1)):
+    # a - b is identified by the whole design although b was dropped; a or b alone is not.
+    for contrast, sign in (([0, 1, -1, 0], 1), ([0, -1, 1, 0], -1)):
         result = quiet(test_dtu, fitted, contrast)
         assert_allclose(result["estimate"], sign * expected["estimate"], rtol=1e-12)
         assert_allclose(result["pvalue"], expected["pvalue"], rtol=1e-9)
-    for contrast in ([0, 0, 1, 0], [0, 0, 0, 1]):
+    for contrast in ([0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]):
         result = quiet(test_dtu, fitted, contrast)
         assert result["pvalue"].isna().all()
         assert (result["status"] == "contrast_not_estimable").all()
     with pytest.raises(ValueError, match="full column rank"):
         fit_dtu(counts, genes, design, on_failure="raise")
+    with pytest.warns(UserWarning, match="coefficients are missing$"):
+        fitted = fit_dtu(counts, genes, design[["intercept", "a", "zero"]])
+    assert_allclose(fitted.coefficients[:, :2], small.coefficients)
+    assert_allclose(fitted.covariance_unscaled[:, :2, :2], small.covariance_unscaled)
+
+
+def test_confounded_columns_give_the_same_answer_in_any_order():
+    counts, genes = simulate(20, 9, seed=18)
+    group = np.repeat([0, 1, 2], 3)
+    design = pd.DataFrame({"intercept": 1.0, "B": group == 1, "C": group == 2,
+                           "batch": group == 2}, dtype=float)
+    contrasts = pd.DataFrame({"B": [0, 1, 0, 0], "C": [0, 0, 1, 0], "batch": [0, 0, 0, 1],
+                              "C and batch": [0, 0, 1, 1]}, index=design.columns)
+    tables = []
+    for order in (list(design), ["intercept", "B", "batch", "C"], ["batch", "C", "B", "intercept"]):
+        fitted = quiet(fit_dtu, counts, genes, design[order])
+        shown = np.array(fitted.coefficient_names)[np.isfinite(fitted.coefficients).all(axis=0)]
+        assert set(shown) == {"intercept", "B"}
+        tables.append({name: quiet(test_dtu, fitted, contrasts.loc[order, name])
+                       for name in contrasts})
+    for table in tables:
+        for name in ("C", "batch"):
+            assert (table[name]["status"] == "contrast_not_estimable").all()
+            assert table[name]["pvalue"].isna().all()
+        for name in ("B", "C and batch"):
+            assert (table[name]["status"] == "ok").all()
+            for column in ("estimate", "standard_error", "pvalue"):
+                assert_allclose(table[name][column], tables[0][name][column], rtol=1e-7)
 
 
 @pytest.mark.parametrize("scale", [1e-9, 1.0, 1e9])
@@ -220,6 +316,18 @@ def test_zero_dispersion_is_kept_and_moderated():
     # Two transcripts are not moderated, so there is no variance to test with.
     pair = quiet(dtu, counts[:2], genes[:2], TWO_GROUPS, [0, 1])
     assert pair["pvalue"].isna().all() and (pair["status"] == "zero_dispersion").all()
+
+
+def test_a_prior_that_cannot_be_estimated_does_not_stop_the_run():
+    # Unequal df and no positive dispersion: limma stops with "Could not estimate prior df".
+    counts, genes = np.full((8, 6), 5.0), np.repeat(list("abcd"), 2)
+    counts[:2, 0] = 0
+    with pytest.warns(UserWarning) as caught:
+        fitted = fit_dtu(counts, genes, TWO_GROUPS)
+    assert any("Variances were not moderated" in str(w.message) for w in caught)
+    assert fitted.moderation.method == "unmoderated"
+    result = quiet(test_dtu, fitted, [0, 1])
+    assert result["pvalue"].isna().all() and (result["status"] == "zero_dispersion").all()
 
 
 def test_five_hundred_tests_counts_valid_tests_only():

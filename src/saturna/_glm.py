@@ -134,6 +134,14 @@ def _link(eta: NDArray) -> tuple[NDArray, NDArray]:
     return odds / (1 + odds), slope
 
 
+def _plain_link(eta: NDArray, total: NDArray) -> tuple[NDArray, NDArray]:
+    """Unclamped logit link, computed as in 0.1.0rc2 so that rounding near the boundary,
+    and with it what is rejected, stays the same. Samples left out get harmless values.
+    """
+    mean = np.where(total > 0, expit(eta), 0.5)
+    return mean, mean * (1 - mean)
+
+
 def _deviance(y: NDArray, total: NDArray, mean: NDArray) -> NDArray:
     return 2 * np.sum(
         total * (y * np.log(y / mean) + (1 - y) * np.log((1 - y) / (1 - mean))), axis=1
@@ -153,7 +161,8 @@ class _Rows:
 def _irls(successes, failures, observed, design, max_iter, tolerance, strict) -> _Rows:
     """R's IRLS for many responses. Unobserved samples get zero weight.
 
-    With strict, rows that 0.1.0rc2 rejected stop early and are listed in errors.
+    With strict, the link is not clamped, and rows that 0.1.0rc2 rejected stop early and
+    are listed in errors.
     """
     m, p = len(successes), design.shape[1]
     total = successes + failures
@@ -162,7 +171,7 @@ def _irls(successes, failures, observed, design, max_iter, tolerance, strict) ->
     eta = np.log(mean / (1 - mean))
     total = total * observed
     df = observed.sum(axis=1) - p
-    mean, slope = _link(eta)
+    mean, slope = _plain_link(eta, total) if strict else _link(eta)
     previous = _deviance(y, total, mean)
     out = _Rows(np.full((m, p), np.nan), np.full((m, p, p), np.nan), np.full(m, np.nan),
                 np.full(m, max_iter), np.zeros(m, dtype=bool), {})
@@ -173,14 +182,14 @@ def _irls(successes, failures, observed, design, max_iter, tolerance, strict) ->
             design, np.sqrt(weights), eta + (y - mean) / slope
         )
         eta = beta @ design.T
-        mean, slope = _link(eta)
+        mean, slope = _plain_link(eta, total) if strict else _link(eta)
         deviance = _deviance(y, total, mean)
         converged = np.abs(deviance - previous) / (0.1 + np.abs(deviance)) < tolerance
         broken = ~np.isfinite(deviance) | ~np.isfinite(beta).all(axis=1)
         if strict:
             singular = np.linalg.svd(np.where(np.isfinite(factor), factor, 0), compute_uv=False)
             condition = ~(singular[:, 0] <= CONDITION_LIMIT * singular[:, -1])
-            boundary = (((expit(eta) <= 0) | (expit(eta) >= 1)) & (total > 0)).any(axis=1)
+            boundary = ((mean <= 0) | (mean >= 1)).any(axis=1)
             for i in np.flatnonzero(condition | boundary | broken):
                 out.errors[int(active[i])] = (
                     "Weighted design is too ill-conditioned for this workflow" if condition[i]
@@ -275,7 +284,8 @@ def _fit_rows(successes, failures, observed, design, *, max_iter, tolerance, div
         limit = min(max_iter, R_MAX_ITER) if divergent == "satuRn" else max_iter
         fit = _irls(successes, failures, observed, design, limit, tolerance, strict)
         reach = np.max(np.abs(fit.beta @ design.T) * observed, axis=1)
-    runaway = ~(reach <= ETA_LIMIT) | ~np.isfinite(fit.dispersion)
+    # 0.1.0rc2 had no limit on the linear predictor, only on the fitted probability.
+    runaway = ~np.isfinite(fit.dispersion) | (~(reach <= ETA_LIMIT) & (not strict))
     status = np.full(len(successes), OK, dtype="U24")
     bad = np.flatnonzero(runaway | ~fit.converged)
     if strict:

@@ -45,6 +45,10 @@ Allowed differences, from the list in docs/support.md:
 - S3. In groups_intercept, a coefficient or contrast that a gene cannot estimate is
   missing even if satuRn reports a number. A contrast that it can estimate has a
   value even if satuRn reports none, and must then match groups_means.
+- S9. In redundant, copy cannot be separated from group B. satuRn's "B vs A" treats copy
+  as zero. Saturna leaves it missing, and its B + copy must match satuRn's number. This
+  entry was added after the first comparison, when a review found that the result
+  depended on the order of the columns.
 - S4. Genes without residual degrees of freedom (g4, g5) are missing. satuRn tests
   g4 with the prior variance alone.
 

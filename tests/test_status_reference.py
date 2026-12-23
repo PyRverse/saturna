@@ -45,9 +45,10 @@ def fit(name, **options):
         return fit_dtu(counts, genes, load_design(name), **options)
 
 
-def check_fit(fitted, reference, prior, rows=slice(None)):
-    names = [f"coef_{name}" for name in fitted.coefficient_names]
-    assert_allclose(fitted.coefficients[rows], reference[names].to_numpy()[rows], **LIMITS)
+def check_fit(fitted, reference, prior, rows=slice(None), confounded=()):
+    expected = reference[[f"coef_{name}" for name in fitted.coefficient_names]].copy()
+    expected[[f"coef_{name}" for name in confounded]] = np.nan
+    assert_allclose(fitted.coefficients[rows], expected.to_numpy()[rows], **LIMITS)
     for name in ("dispersion", "residual_df", "variance_posterior", "df_posterior"):
         assert_allclose(getattr(fitted, name)[rows], reference[name].to_numpy()[rows],
                         err_msg=name, **LIMITS)
@@ -100,8 +101,14 @@ def test_scenario(name):
         reference = reference.reindex(fitted.transcript_ids)
     else:
         assert rows.all()
-    check_fit(fitted, reference, scenario["prior"], rows)
+    # S9: copy repeats group B, so satuRn's "B vs A" is the sum of both effects.
+    confounded = ["groupB"] if name == "redundant" else []
+    check_fit(fitted, reference, scenario["prior"], rows, confounded)
     for label, contrast in scenario["contrasts"].items():
+        if confounded and label == "BvA":
+            with pytest.warns(UserWarning, match="not estimable for 120 of 120"):
+                assert test_dtu(fitted, contrast, empirical=False)["pvalue"].isna().all()
+            contrast = [0, 1, 0, 1, 0]
         check_test(fitted, reference, label, contrast)
     if name.startswith("zero"):
         assert list(fitted.status[:6]) == ["zero_dispersion"] * 6

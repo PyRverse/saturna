@@ -35,8 +35,9 @@ class DTUFit:
 
     status is "ok" for an ordinary fit. docs/support.md lists the other values and
     which of them have missing results. Coefficients that the data of a transcript do
-    not identify are missing, as are those of redundant design columns, which are
-    named in dropped_coefficients.
+    not identify are missing. If the design has redundant columns, the later ones are
+    dropped and named in dropped_coefficients. Their coefficients are missing, and so are
+    those of the kept columns they depend on, because the design cannot separate them.
     """
 
     coefficients: NDArray[np.float64]
@@ -56,6 +57,7 @@ class DTUFit:
     _kept: NDArray[np.bool_] | None = None
     _relations: NDArray[np.float64] | None = None
     _partial: dict[int, PartialFit] | None = None
+    _solution: NDArray[np.float64] | None = None
 
 
 def _elementwise_counts(counts: ArrayLike) -> NDArray[np.float64]:
@@ -122,7 +124,8 @@ def fit_dtu(
     coefficients and must include any desired intercept explicitly. A transcript that
     cannot be fitted gets missing values and a status, takes no part in moderation and
     does not stop the run; one warning gives the number of transcripts per status.
-    Redundant design columns are dropped with a warning, the later ones first.
+    Redundant design columns are dropped with a warning, the later ones first. A contrast
+    has a value only if it does not depend on which of them was dropped.
 
     on_failure="raise" stops at the first transcript that has a zero dispersion, an
     ill-conditioned or rank-deficient model, or no usable fit, and rejects redundant
@@ -188,10 +191,16 @@ def fit_dtu(
     if len(set(names)) != len(names):
         raise ValueError("Design coefficient names must be unique")
     dropped = tuple(name for name, keep in zip(names, kept, strict=True) if not keep)
+    # Kept columns that no dropped column depends on; the others are confounded.
+    clear = kept & ~np.any(relations != 0, axis=0)
     if dropped:
-        warnings.warn(
-            f"Dropped redundant design columns {list(dropped)}: they are combinations of "
-            "earlier columns, so their coefficients are missing", UserWarning, stacklevel=2)
+        message = (f"Dropped redundant design columns {list(dropped)}: they are combinations "
+                   "of earlier columns, so their coefficients are missing")
+        confounded = [names[j] for j in np.flatnonzero(kept & ~clear)]
+        if confounded:
+            message += (f". So are those of {confounded}, which cannot be separated from them; "
+                        "a contrast is tested only if the design identifies it")
+        warnings.warn(message, UserWarning, stacklevel=2)
     norms = np.linalg.norm(matrix[:, kept], axis=0)
     if not strict and np.linalg.cond(matrix[:, kept] / norms) > CONDITION_LIMIT:
         warnings.warn("Design columns are nearly collinear; results may be inaccurate",
@@ -202,7 +211,7 @@ def fit_dtu(
     if fit.errors:
         _raise_first(fit, codes, genes, ids)
     fitted = np.isfinite(fit.dispersion)
-    moderation = _moderate(fit.dispersion, fit.residual_df, fitted)
+    moderation = _moderate(fit.dispersion, fit.residual_df, fitted, strict)
     _warn_status(fit.status, stacklevel=3)
 
     coefficients = np.full((m, p), np.nan)
@@ -219,11 +228,15 @@ def fit_dtu(
         coefficients[row, full] = part.solution[alone]
         inverse = covariance(part.factor[None])[0]
         unscaled[np.ix_([row], full, full)] = inverse[np.ix_(alone, alone)]
+    coefficients[:, ~clear] = np.nan
+    unscaled[:, ~clear] = np.nan
+    unscaled[:, :, ~clear] = np.nan
     return DTUFit(
         coefficients, unscaled, fit.dispersion, fit.residual_df, moderation.posterior,
         np.where(fitted, fit.residual_df + moderation.prior_df, np.nan), fit.iterations,
         ids, genes, names, moderation,
         factors, fit.status, dropped, kept, relations, fit.partial,
+        fit.coefficients if dropped else None,
     )
 
 
@@ -242,12 +255,25 @@ def _raise_first(fit: BatchFit, codes: NDArray, genes: tuple, ids: tuple) -> Non
     raise ModelFitError(f"Transcript {ids[row]!r}: {message}")
 
 
-def _moderate(dispersion: NDArray, df: NDArray, fitted: NDArray) -> ModerationResult:
-    """Moderate the fitted transcripts only; the others stay missing."""
+def _moderate(
+    dispersion: NDArray, df: NDArray, fitted: NDArray, strict: bool
+) -> ModerationResult:
+    """Moderate the fitted transcripts only; the others stay missing.
+
+    limma stops if it cannot estimate the prior. Unless strict, the variances are then
+    used without moderation.
+    """
     posterior = np.full(dispersion.shape, np.nan)
     if not fitted.any():
         return ModerationResult(posterior, np.nan, np.nan, "none")
-    result = moderate_variances(dispersion[fitted], df[fitted])
+    try:
+        result = moderate_variances(dispersion[fitted], df[fitted])
+    except (ValueError, RuntimeError) as error:
+        if strict:
+            raise
+        warnings.warn(f"Variances were not moderated: {error}", UserWarning, stacklevel=3)
+        values = dispersion[fitted]
+        result = ModerationResult(values, values, 0.0, "unmoderated")
     posterior[fitted] = result.posterior
     prior = result.prior_variance
     if result.method == "unmoderated":
@@ -285,12 +311,13 @@ def _contrast_values(fitted: DTUFit, contrast: NDArray) -> tuple[NDArray, NDArra
     """Estimate, unscaled variance and estimability of one contrast for every transcript."""
     rows, p = fitted.coefficients.shape
     kept = fitted._kept if fitted._kept is not None else np.ones(p, dtype=bool)
-    coefficients = fitted.coefficients[:, kept]
+    solution = fitted._solution
+    coefficients = fitted.coefficients[:, kept] if solution is None else solution.copy()
     factors = fitted.information_factor[np.ix_(np.arange(rows), kept, kept)]
     weights = np.tile(contrast[kept], (rows, 1))
     estimable = np.ones(rows, dtype=bool)
-    # A contrast on a dropped column still has a value if the whole design identifies it.
-    if np.any(contrast[~kept] != 0) and not is_estimable(contrast, kept, fitted._relations):
+    # Dropping a redundant column must not turn a confounded contrast into a testable one.
+    if not kept.all() and not is_estimable(contrast, kept, fitted._relations):
         estimable[:] = False
     for row, part in (fitted._partial or {}).items():
         coefficients[row], factors[row] = part.solution, part.factor

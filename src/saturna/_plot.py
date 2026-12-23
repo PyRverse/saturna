@@ -17,7 +17,7 @@ from scipy.stats import norm
 from ._api import DTUFit, _contrast_values
 from ._counts import Counts, dense_rows, read_counts
 from ._empirical import usable_z_values, window_width
-from ._labels import listed, match_rows
+from ._labels import listed, match_rows, matching_order
 
 if TYPE_CHECKING:
     from matplotlib.axes import Axes
@@ -109,7 +109,20 @@ def _group_samples(group, levels, columns, samples: int) -> dict[str, NDArray[np
     absent = [level for level in levels if level not in known]
     if absent or not levels:
         raise ValueError(f"Unknown levels: {listed(absent)}; group has {listed(known)}")
+    if len(set(map(str, levels))) != len(levels):
+        raise ValueError("The groups to draw must have distinct names when converted to strings")
     return {str(level): np.flatnonzero(np.asarray(labels == level)) for level in levels}
+
+
+def _beside_the_centre(count: int, gap: float) -> NDArray[np.float64]:
+    """Horizontal shifts of the samples of a group.
+
+    The middle, up to gap on both sides, stays free for the summary marks. Beyond it the
+    shifts are evenly spaced and then shuffled, so that points rarely hide each other.
+    """
+    half = (count + 1) // 2
+    side = gap + np.linspace(0, min(0.22, 0.08 * (half - 1)), half)
+    return np.random.default_rng(0).permutation(np.concatenate([-side, side])[:count])
 
 
 def _title(row: pd.Series, transcript: str, gene: str) -> str:
@@ -127,23 +140,22 @@ def _draw(ax, usage, total, groups, means, summary) -> None:
     counted = total > 0
     used = np.concatenate(list(groups.values()))
     largest = float(total[used].max())
+    side_by_side = {"fitted", "mean"} <= set(summary)
+    gap = 0.23 if side_by_side else 0.14
     for x, (samples, mean) in enumerate(zip(groups.values(), means, strict=True)):
         seen = samples[counted[samples]]
         values = usage[seen]
         if len(seen) >= VIOLIN_FROM and np.ptp(values) > 0:
             for body in ax.violinplot(values, [x], widths=0.8, showextrema=False)["bodies"]:
                 body.set(facecolor=BLUE, alpha=0.15, zorder=1)
-        # Evenly spaced and then shuffled, so that points rarely hide each other.
-        shift = np.random.default_rng(0).permutation(np.linspace(-1, 1, len(seen)))
-        shift = shift * min(0.28, 0.06 * len(seen)) if len(seen) > 1 else np.zeros(len(seen))
-        ax.scatter(x + shift, values, s=12 + 90 * total[seen] / max(largest, 1), color=BLUE,
+        ax.scatter(x + _beside_the_centre(len(seen), gap), values,
+                   s=12 + 90 * total[seen] / max(largest, 1), color=BLUE,
                    alpha=0.7, edgecolor="white", linewidth=0.5, zorder=2, label="samples")
         if not len(seen):
             ax.text(x, 0.5, "no reads", ha="center", va="center", fontsize=8, color=GREY)
         numbers = {"fitted": mean,
                    "mean": values.mean() if len(seen) else np.nan,
                    "median": np.median(values) if len(seen) else np.nan}
-        side_by_side = {"fitted", "mean"} <= set(summary)
         for name in summary:
             label, style = SUMMARY[name]
             offset = {"fitted": -0.09, "mean": 0.09}.get(name, 0) if side_by_side else 0
@@ -166,10 +178,11 @@ def plot_dtu(
 ) -> Figure:
     """Draw the usage of transcripts in each group and return the matplotlib Figure.
 
-    counts is the table that was fitted and result one table of test_dtu. group has a label
-    per sample; levels chooses the groups to draw and their order. Each panel shows one
-    transcript: the requested transcripts, all transcripts of the requested genes, or else
-    the top ones with the smallest empirical p-values (regular ones if there are none).
+    counts is the table that was fitted and result one table of test_dtu. The samples of a
+    DataFrame are matched to those of the fit by name. group has a label per sample; levels
+    chooses the groups to draw and their order. Each panel shows one transcript: the
+    requested transcripts, all transcripts of the requested genes, or else the top ones with
+    the smallest empirical p-values (regular ones if there are none).
 
     A point is a sample: its height is the transcript's share of the gene's reads, and its
     area grows with those reads. Samples without reads for the gene are left out. Groups of
@@ -199,6 +212,10 @@ def plot_dtu(
             raise ValueError("counts must have the transcripts of the fit in the same order")
     if values.shape != (len(fitted.transcript_ids), len(fitted.design)):
         raise ValueError("counts must be the table that was given to fit_dtu")
+    design = fitted.design
+    if columns is not None and fitted.sample_ids is not None:
+        order = matching_order(fitted.sample_ids, columns, "the fit", "the counts", "sample")
+        design = design if order is None else design[order]
     groups = _group_samples(group, levels, columns, values.shape[1])
     chosen = _choose(fitted, result, transcripts, genes, top)
 
@@ -221,7 +238,7 @@ def plot_dtu(
     means = []
     for samples in groups.values():
         # The fitted usage of the group's average design row, where the data identify it.
-        row = fitted.design[samples].mean(axis=0)
+        row = design[samples].mean(axis=0)
         estimates, _, estimable = _contrast_values(fitted, row)
         means.append(np.where(estimable, expit(estimates), np.nan))
     position = {name: row for row, name in enumerate(fitted.transcript_ids)}

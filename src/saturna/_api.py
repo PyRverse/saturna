@@ -2,7 +2,7 @@
 """Public bulk DTU APIs with explicit design and sample-alignment checks."""
 
 import warnings
-from collections.abc import Mapping, Sequence
+from collections.abc import Hashable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
@@ -47,7 +47,7 @@ class DTUFit:
     If the design was a formula, it is kept in formula, and reference_levels gives the
     reference level of each category in it. The level is None for a category that has a
     column for every level, as in "~ 0 + group". design is the matrix that was used, with
-    one row per sample.
+    one row per sample. sample_ids has the column names of counts, or None if counts had none.
     """
 
     coefficients: NDArray[np.float64]
@@ -67,6 +67,7 @@ class DTUFit:
     formula: str | None = None
     reference_levels: dict[str, str | None] | None = None
     design: NDArray[np.float64] | None = None
+    sample_ids: tuple[Hashable, ...] | None = None
     _kept: NDArray[np.bool_] | None = None
     _relations: NDArray[np.float64] | None = None
     _partial: dict[int, PartialFit] | None = None
@@ -248,6 +249,7 @@ def fit_dtu(
         np.where(fitted, fit.residual_df + moderation.prior_df, np.nan), fit.iterations,
         ids, genes, names, moderation,
         factors, fit.status, dropped, formula, references, matrix.copy(),
+        tuple(counts.columns) if isinstance(counts, pd.DataFrame) else None,
         kept, relations, fit.partial, fit.coefficients if dropped else None,
     )
 

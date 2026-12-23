@@ -81,6 +81,49 @@ def test_usage_and_fitted_mean(study):
     assert "t0\ng0\nempirical FDR = " in ax.get_title(loc="left")
 
 
+def test_samples_in_another_order(study):
+    counts, fit, result, group = study
+    order = np.random.default_rng(1).permutation(20)
+    options = {"transcripts": ["t0", "t9"], "summary": ["fitted", "median"]}
+    expected = plot_dtu(counts, fit, result, group, **options)
+    moved = counts.iloc[:, order]
+    # A Series of groups is matched by name; plain labels are in the order of the counts.
+    for labels in (group, group.to_numpy()[order]):
+        figure = plot_dtu(moved, fit, result, labels, **options)
+        for ax, reference in zip(figure.axes, expected.axes, strict=True):
+            for name in ("fitted mean", "median"):
+                assert_allclose(points(ax, name), points(reference, name))
+            for ours, theirs in zip(points(ax, "samples"), points(reference, "samples"),
+                                    strict=True):
+                assert_allclose(np.sort(ours[:, 1]), np.sort(theirs[:, 1]))
+    with pytest.raises(ValueError, match="sample labels of the fit and the counts differ"):
+        plot_dtu(counts.rename(columns={"s0": "x"}), fit, result, group.to_numpy())
+
+
+def test_groups_with_the_same_text_are_refused(study):
+    counts, fit, result, _ = study
+    labels = np.array([1, "1", 2, 2] * 5, dtype=object)
+    with pytest.raises(ValueError, match="distinct names"):
+        plot_dtu(counts, fit, result, labels)
+    ax = plot_dtu(counts, fit, result, labels, transcripts="t0", levels=[1, 2]).axes[0]
+    assert [len(p) for p in points(ax, "samples")] == [5, 9]  # one sample has no reads
+
+
+@pytest.mark.parametrize("count", [1, 2, 3, 4, 5, 7, 11, 40])
+def test_no_sample_lies_under_the_summary_marks(study, count):
+    counts, fit, result, _ = study
+    labels = np.repeat(["a", "b"], [count, 40 - count]) if count < 40 else np.full(40, "a")
+    design = np.ones((40, 1))
+    wide = np.tile(counts.to_numpy()[:, 3:13], 4)
+    fit = fit_dtu(wide, np.repeat(np.arange(200), 3), design)
+    result = test_dtu(fit, [1], empirical=False)
+    for summary, free in ((["fitted", "median"], 0.13), (["fitted", "mean"], 0.22)):
+        ax = plot_dtu(wide, fit, result, labels, transcripts="0", summary=summary).axes[0]
+        x = points(ax, "samples")[0][:, 0]
+        assert len(set(x)) == count
+        assert np.all((np.abs(x) > free) & (np.abs(x) < 0.46))
+
+
 def test_violins_only_for_large_groups(study):
     counts, fit, result, group = study
     ax = plot_dtu(counts, fit, result, group, transcripts="t9").axes[0]
@@ -179,14 +222,19 @@ def test_empirical_null_curves(study):
     null = result.attrs["empirical_null"]
     x, y = curves["fitted null"].T
     ratio = y / norm.pdf(x, null["location"], null["scale"])
-    assert_allclose(ratio, ratio[0])  # the fitted curve, times the share of null transcripts
-    assert 0.8 < ratio[0] <= 1
     z = np.sign(result["statistic"]) * norm.ppf(result["pvalue"] / 2)
     bars = ax.patches
     heights = np.array([bar.get_height() for bar in bars])
     edges = np.append([bar.get_x() for bar in bars], bars[-1].get_x() + bars[-1].get_width())
     assert_allclose(heights, np.histogram(z.dropna(), edges, density=True)[0], atol=0.02)
     assert_allclose(np.sum(heights * np.diff(edges)), 1)
+    # The curve is scaled to have as many transcripts in the central window as the data.
+    z = z[np.abs(z) < 10]
+    width = 4.3 * np.exp(-0.26 * np.log10(len(z)))
+    reach = null["location"] + null["scale"] * width * np.array([-1, 1])
+    central = np.mean((z >= reach[0]) & (z <= reach[1]))
+    expected = central / np.diff(norm.cdf(reach, null["location"], null["scale"]))[0]
+    assert_allclose(ratio, min(1, expected))
 
 
 def test_corrected_z_scores_are_drawn_with_the_true_standard_normal(study):
@@ -196,6 +244,14 @@ def test_corrected_z_scores_are_drawn_with_the_true_standard_normal(study):
     (line,) = ax.lines
     x, y = line.get_xydata().T
     assert_allclose(y, norm.pdf(x))
+    result = study[2].dropna(subset="empirical_pvalue")
+    corrected = np.sign(result["statistic"]) * norm.ppf(result["pvalue"] / 2)
+    null = study[2].attrs["empirical_null"]
+    corrected = (corrected - null["location"]) / null["scale"]
+    assert_allclose(2 * norm.sf(np.abs(corrected)), result["empirical_pvalue"])
+    heights, edges = np.histogram(corrected, 30, density=True)
+    assert_allclose([bar.get_height() for bar in ax.patches], heights)
+    assert_allclose([bar.get_x() for bar in ax.patches], edges[:-1])
 
 
 def test_no_empirical_null_to_draw(study, tmp_path):

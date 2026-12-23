@@ -59,17 +59,17 @@ def test_mixed_list_precision_rejected(small):
 def test_zero_gene_and_one_isoform_rejected(small):
     counts, genes, design = small
     with pytest.raises(ValueError, match="only one transcript"):
-        fit_dtu(counts, ["a", "b", "c", "d"], design)
+        fit_dtu(counts, ["a", "b", "c", "d"], design, on_failure="raise")
     counts[:2] = 0
     with pytest.raises(ModelFitError, match="insufficient samples"):
-        fit_dtu(counts, genes, design)
+        fit_dtu(counts, genes, design, on_failure="raise")
 
 
 def test_gene_zero_samples_can_destroy_design_rank(small):
     counts, genes, design = small
     counts[:2, 3:] = 0
     with pytest.raises(ModelFitError, match="rank deficient"):
-        fit_dtu(counts, genes, design)
+        fit_dtu(counts, genes, design, on_failure="raise")
 
 
 def test_alignment_and_labels(small):
@@ -97,9 +97,9 @@ def test_invalid_contrast(small, contrast):
 def test_nonconvergence_and_design_validation(small):
     counts, genes, design = small
     with pytest.raises(ModelFitError, match="did not converge"):
-        fit_dtu(*small, max_iter=1)
+        fit_dtu(*small, max_iter=1, on_failure="raise")
     with pytest.raises(ValueError, match="full column rank"):
-        fit_dtu(counts, genes, np.ones((6, 2)))
+        fit_dtu(counts, genes, np.ones((6, 2)), on_failure="raise")
     with pytest.raises(ValueError, match="finite"):
         fit_dtu(counts, genes, design * np.nan)
 
@@ -108,7 +108,7 @@ def test_all_constant_counts_are_rejected_as_degenerate():
     counts = np.tile([[10], [20], [30], [40]], (1, 8))
     design = np.column_stack([np.ones(8), np.repeat([0, 1], 4)])
     with pytest.raises(ModelFitError, match="effectively zero"):
-        fit_dtu(counts, ["a", "a", "b", "b"], design)
+        fit_dtu(counts, ["a", "a", "b", "b"], design, on_failure="raise")
 
 
 def test_two_transcripts_remain_unmoderated(small):

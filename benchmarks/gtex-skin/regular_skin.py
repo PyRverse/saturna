@@ -12,10 +12,16 @@ import numpy as np
 import pandas as pd
 import scipy
 
-from saturna import fit_dtu, test_dtu
+import saturna
+from saturna import test_dtu
 
 HERE = Path(__file__).resolve().parent
 screen = runpy.run_path(str(HERE.parent / "gtex-v8/screen.py"))["screen"]
+
+
+def fit_dtu(*inputs):
+    """Stop at the first failing model, as 0.1.0rc2 did when this protocol was fixed."""
+    return saturna.fit_dtu(*inputs, on_failure="raise")
 
 
 def read_inputs(work):
@@ -34,7 +40,8 @@ def read_inputs(work):
 
 
 def check_regular(result, fitted, counts, genes):
-    regular = result.drop(columns=["empirical_pvalue", "empirical_fdr"])
+    regular = result.drop(columns=["empirical_pvalue", "empirical_fdr", "status"],
+                          errors="ignore")
     regular["coef_intercept"] = fitted.coefficients[:, 0]
     regular["coef_lower_leg"] = fitted.coefficients[:, 1]
     regular["dispersion"] = fitted.dispersion

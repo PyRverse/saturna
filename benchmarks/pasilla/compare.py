@@ -22,7 +22,7 @@ import scipy
 from scipy.stats import false_discovery_control, norm, spearmanr
 
 import saturna
-from saturna import fit_dtu, test_dtu
+from saturna import test_dtu
 from saturna._empirical import EmpiricalNull, empirical_pvalues
 from saturna._glm import ModelFitError
 
@@ -77,6 +77,11 @@ def load_inputs(analysis_set: str | None = None):
 def load_reference(name: str) -> pd.DataFrame:
     return pd.read_csv(HERE / "reference" / f"{name}.csv", index_col="transcript_id",
                        na_values=["NA"], keep_default_na=False)
+
+
+def fit_dtu(*inputs):
+    """Stop at the first failing model, as 0.1.0rc2 did when this protocol was fixed."""
+    return saturna.fit_dtu(*inputs, on_failure="raise")
 
 
 def run_saturna() -> pd.DataFrame:

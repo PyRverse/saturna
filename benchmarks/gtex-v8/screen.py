@@ -12,7 +12,13 @@ import pandas as pd
 import scipy
 from scipy.stats import norm
 
-from saturna import fit_dtu, test_dtu
+import saturna
+from saturna import test_dtu
+
+
+def fit_dtu(*inputs):
+    """Stop at the first failing model, as 0.1.0rc2 did when this protocol was fixed."""
+    return saturna.fit_dtu(*inputs, on_failure="raise")
 
 
 def inputs(work):
@@ -69,7 +75,7 @@ def main(work, out):
 
             summary.update(error=str(exc), rejected=rejected_models(counts, genes, design))
         else:
-            regular = regular.drop(columns=["empirical_pvalue", "empirical_fdr"])
+            regular = regular.drop(columns=["empirical_pvalue", "empirical_fdr", "status"])
             regular["intercept"] = fitted.coefficients[:, 0]
             regular["dispersion"] = fitted.dispersion
             values = regular.drop(columns="gene_id").to_numpy()

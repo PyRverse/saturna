@@ -27,8 +27,7 @@ endorsed it. It follows **satuRn 1.20.0** (Bioconductor 3.23).
   difference, regular p-values were too small. With 10 against 10 samples, 11% to 13% of the
   studies had a false call at a regular FDR of 0.05, where at most 5% is right. Empirical
   results had no excess (at most 2.4%). satuRn made the same calls in the 120 studies
-  repeated in R. Prefer
-  `empirical_fdr`.
+  repeated in R. Prefer `empirical_fdr`.
 - **Small studies:** results from a few samples per group need care. In a pilot of 50
   random 3-against-3 splits of heart samples from 24 donors, where no difference is
   expected, the share of regular p-values below 0.05 ranged from 0.02 to 0.21 between

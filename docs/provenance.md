@@ -66,6 +66,31 @@ applies satuRn's installed empirical correction to the same statistics.
 The archived replicates.csv and trace.csv come from runs with the runtime
 listed above; the seeds and settings are fixed in its README.
 
+## Difficult transcripts and unfiltered data
+
+reference/status holds small synthetic inputs and the output of unmodified satuRn
+1.20.0 and limma 3.68.4 for them, made on 2026-12-22 with the runtime listed above. Two
+runs gave identical files. The inputs are original and contain no patient or private
+data. reference/status/manifest.json records the hashes. The error with which satuRn's
+testDTU stops is stored in runtime.json.
+
+benchmarks/unfiltered compares three real data sets without removing difficult genes.
+The third is the data set of the satuRn vignette, which ships with that package. The
+terms of the underlying data were not checked, so neither the data nor derived tables
+are stored here; the archived report holds only counts and maximum differences.
+
+The R sources of satuRn 1.22.0 (Bioconductor 3.24) were compared with 1.20.0 and are
+identical. No reference was made with 3.24.
+
+## Fitting and moderation code
+
+The handling of zero degrees of freedom and zero variances in _moderation.py was
+written from limma's fitFDist and squeezeVar at the revisions above and checked against
+the installed 3.68.4. The bounded minimizer is Brent's published method, known as fmin
+in Netlib and in the public domain, with the constants of R's `optimize`. The batched fit in _glm.py is original code that follows the documented
+conventions of R's `glm`. The scalar fit it replaced is kept in tests/scalar_glm.py to
+check it.
+
 ## Synthetic fixtures
 
 Covered inputs: 24 balanced transcripts, 24 transcripts with gene-specific zero

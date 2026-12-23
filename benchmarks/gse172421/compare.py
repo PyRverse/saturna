@@ -19,6 +19,7 @@ import hashlib
 import io
 import json
 import platform
+import runpy
 from pathlib import Path
 
 import numpy as np
@@ -27,11 +28,14 @@ import scipy
 from scipy.stats import false_discovery_control
 
 import saturna
-from saturna import fit_dtu, test_dtu
+from saturna import test_dtu
 from saturna._empirical import EmpiricalNull, empirical_pvalues
-from saturna._glm import ModelFitError, fit_quasibinomial
+from saturna._glm import ModelFitError
 
 HERE = Path(__file__).resolve().parent
+# The scalar fit of 0.1.0rc2, used to list every model that release rejects.
+fit_quasibinomial = runpy.run_path(
+    str(HERE.parents[1] / "tests/scalar_glm.py"))["fit_quasibinomial"]
 REGULAR_TOLERANCE = {"rtol": 2e-8, "atol": 2e-10}
 EMPIRICAL_TOLERANCE = {"rtol": 3e-6, "atol": 3e-8}
 NULL_PARAMETER_TOLERANCE = 1e-5
@@ -102,6 +106,11 @@ def load_inputs(input_dir: Path):
     genes = counts.pop("gene_id")
     design = pd.read_csv(input_dir / "design.csv", index_col="sample_id").astype(float)
     return counts, genes, design
+
+
+def fit_dtu(*inputs):
+    """Stop at the first failing model, as 0.1.0rc2 did when this protocol was fixed."""
+    return saturna.fit_dtu(*inputs, on_failure="raise")
 
 
 def run_saturna(counts, genes, design) -> pd.DataFrame:

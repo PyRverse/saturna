@@ -1,0 +1,223 @@
+{
+  "R": "4.6.1",
+  "packages": {
+    "satuRn": "1.20.0",
+    "limma": "3.68.4",
+    "SummarizedExperiment": "1.42.0",
+    "jsonlite": "2.0.0"
+  },
+  "scenarios": {
+    "groups_intercept": {
+      "input": "groups",
+      "formula": "~group",
+      "fit_warnings": [],
+      "test_warnings": {
+        "Less than 500 features with non-NA results for contrast 1: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 2: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 3: not running empirical correction": 1
+      },
+      "test_error": null,
+      "prior": {
+        "df": "19.362621281900822",
+        "variance": "6.3098272526678496"
+      },
+      "contrasts": {
+        "BvA": [0, 1, 0],
+        "CvA": [0, 0, 1],
+        "CvB": [0, -1, 1]
+      }
+    },
+    "groups_means": {
+      "input": "groups",
+      "formula": "~0 + group",
+      "fit_warnings": [],
+      "test_warnings": {
+        "Less than 500 features with non-NA results for contrast 1: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 2: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 3: not running empirical correction": 1
+      },
+      "test_error": null,
+      "prior": {
+        "df": "19.362621282096999",
+        "variance": "6.3098272526712647"
+      },
+      "contrasts": {
+        "BvA": [-1, 1, 0],
+        "CvA": [-1, 0, 1],
+        "CvB": [0, -1, 1]
+      }
+    },
+    "structural": {
+      "input": "structural",
+      "formula": "~0 + group",
+      "fit_warnings": [],
+      "test_warnings": [],
+      "test_error": "argument is of length zero"
+    },
+    "structural_filtered": {
+      "input": "structural",
+      "formula": "~0 + group",
+      "fit_warnings": [],
+      "test_warnings": {
+        "Less than 500 features with non-NA results for contrast 1: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 2: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 3: not running empirical correction": 1
+      },
+      "test_error": null,
+      "prior": {
+        "df": "21.546475320632506",
+        "variance": "6.4249043370639685"
+      },
+      "contrasts": {
+        "BvA": [-1, 1, 0],
+        "CvA": [-1, 0, 1],
+        "CvB": [0, -1, 1]
+      }
+    },
+    "zero_unequal_df": {
+      "input": "zero_unequal_df",
+      "formula": "~0 + group",
+      "fit_warnings": [],
+      "test_warnings": {
+        "Less than 500 features with non-NA results for contrast 1: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 2: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 3: not running empirical correction": 1
+      },
+      "test_error": null,
+      "prior": {
+        "df": "2.0005649236191942",
+        "variance": "0.9271178527853422"
+      },
+      "contrasts": {
+        "BvA": [-1, 1, 0],
+        "CvA": [-1, 0, 1],
+        "CvB": [0, -1, 1]
+      }
+    },
+    "zero_equal_df": {
+      "input": "zero_equal_df",
+      "formula": "~0 + group",
+      "fit_warnings": {
+        "Zero sample variances detected, have been offset away from zero": 1
+      },
+      "test_warnings": {
+        "Less than 500 features with non-NA results for contrast 1: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 2: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 3: not running empirical correction": 1
+      },
+      "test_error": null,
+      "prior": {
+        "df": "0.85289394185718159",
+        "variance": "0.81275035678944763"
+      },
+      "contrasts": {
+        "BvA": [-1, 1, 0],
+        "CvA": [-1, 0, 1],
+        "CvB": [0, -1, 1]
+      }
+    },
+    "redundant": {
+      "input": "base",
+      "formula": "~group + copy + batch",
+      "fit_warnings": [],
+      "test_warnings": {
+        "Less than 500 features with non-NA results for contrast 1: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 2: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 3: not running empirical correction": 1
+      },
+      "test_error": null,
+      "prior": {
+        "df": "23.456062665802929",
+        "variance": "6.3868978535928251"
+      },
+      "contrasts": {
+        "BvA": [0, 1, 0, 0, 0],
+        "copy": [0, 0, 0, 1, 0],
+        "batch": [0, 0, 0, 0, 1]
+      }
+    },
+    "depth": {
+      "input": "base",
+      "formula": "~group + depth",
+      "fit_warnings": [],
+      "test_warnings": {
+        "Less than 500 features with non-NA results for contrast 1: not running empirical correction": 1,
+        "Less than 500 features with non-NA results for contrast 2: not running empirical correction": 1
+      },
+      "test_error": null,
+      "prior": {
+        "df": "25.632544792106113",
+        "variance": "6.5688060346328072"
+      },
+      "contrasts": {
+        "BvA": [0, 1, 0, 0],
+        "depth": [0, 0, 0, 1]
+      }
+    },
+    "divergent": {
+      "input": "divergent",
+      "formula": "~group",
+      "fit_warnings": [],
+      "test_warnings": {
+        "Less than 500 features with non-NA results for contrast 1: not running empirical correction": 1
+      },
+      "test_error": null,
+      "prior": {
+        "df": "0.28403148194716504",
+        "variance": "0.1271643916689825"
+      },
+      "contrasts": {
+        "BvA": [0, 1]
+      },
+      "runaway": ["t1", "t2", "t3", "t4"],
+      "refitted_prior": {
+        "df": "2.449855032022541",
+        "variance": "6.0032135710242533"
+      }
+    }
+  },
+  "moderation": {
+    "df0_equal": {
+      "var": [0.02, 0.2, 1, 2, 4, 16, 5],
+      "df": [6, 6, 6, 6, 6, 6, 0],
+      "posterior": ["0.057146710736970217", "0.2120679762748858", "0.90060693422117699", "1.7612806316540413", "3.4826280265197695", "13.810712395714139", "0.28661664059498515"],
+      "prior_df": "0.97128309822436876",
+      "prior_variance": "0.28661664059498515",
+      "warnings": []
+    },
+    "df0_unequal": {
+      "var": [0.02, 0.2, 1, 2, 4, 16, 5],
+      "df": [4, 6, 8, 4, 6, 8, 0],
+      "posterior": ["0.30717826704182633", "0.37038080515246941", "0.97628244041449841", "1.627097651360454", "3.2202502607207153", "12.975842707773877", "0.88142958183351849"],
+      "prior_df": "2.0003664572957871",
+      "prior_variance": "0.88142958183351849",
+      "warnings": []
+    },
+    "zero_unequal": {
+      "var": [0, 0.2, 1, 2, 4, 16, 0, 20],
+      "df": [4, 6, 8, 4, 6, 8, 4, 6],
+      "posterior": ["0.0079689413408396571", "0.15597033298410945", "0.80475391680424224", "1.3412257269778516", "3.005847615697121", "12.804340549751419", "0.0079689413408396571", "15.005330911330853"],
+      "prior_df": "2.0003444844105625",
+      "prior_variance": "0.023904079319212117",
+      "warnings": []
+    },
+    "mostly_zero_equal": {
+      "var": [0, 0, 0, 0, 3],
+      "df": [5, 5, 5, 5, 5],
+      "posterior": ["1.7555908903133987e-07", "1.7555908903133987e-07", "1.7555908903133987e-07", "1.7555908903133987e-07", "2.7959048051480173"],
+      "prior_df": "0.36498986455249555",
+      "prior_variance": "2.5805448993440216e-06",
+      "warnings": {
+        "More than half of residual variances are exactly zero: eBayes unreliable": 1
+      }
+    },
+    "one_informative": {
+      "var": [2, 1, 1],
+      "df": [4, 0, 0],
+      "posterior": ["2", "NaN", "NaN"],
+      "prior_df": "0",
+      "prior_variance": "2",
+      "warnings": []
+    }
+  }
+}

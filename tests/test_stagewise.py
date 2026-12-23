@@ -47,9 +47,36 @@ def test_same_as_stager(name, alpha):
     transcripts = reference[f"transcript_{alpha}"]
     assert_allclose(result["transcript_pvalue_adjusted"][whole], transcripts[whole], **LIMITS)
     assert ((result["transcript_significant"] == (transcripts <= alpha)) | ~whole).all()
+    pd.testing.assert_series_equal(result["pvalue"], data["pvalue"])
     summary, level = result.attrs["stage_wise"], RUNTIME["runs"][f"{name}_{alpha}"]["level"]
     assert summary["second_stage_level"] == pytest.approx(level)
     assert (name == "nothing") == (summary["genes_significant"] == 0)
+    called = result["gene_id"][result["gene_significant"]]
+    assert summary["genes_significant"] == called.nunique()
+    assert summary["transcripts_significant"] == result["transcript_significant"].sum()
+    if name != "missing":
+        assert summary["transcripts_significant"] == (transcripts <= alpha).sum()
+
+
+def test_empirical_values_and_005_are_the_default():
+    data = pd.read_csv(HERE / "inputs/mixed.csv", index_col=0)
+    expected = stage_wise_test(data, 0.05, pvalues="regular")
+    # The regular column must not be used, so it holds something else here.
+    result = stage_wise_test(data.assign(empirical_pvalue=data["pvalue"], pvalue=0.5))
+    assert result.attrs["stage_wise"] == {**expected.attrs["stage_wise"], "pvalues": "empirical"}
+    pd.testing.assert_frame_equal(result.rename(columns={"empirical_pvalue": "pvalue"}), expected,
+                                  check_exact=True)
+
+
+def test_joined_contrasts_are_rejected():
+    first = table([0.001, 0.02, 0.3, 0.4], "aabb").rename_axis("transcript_id")
+    tables = {"x": first, "y": first.assign(pvalue=[0.5, 0.6, 0.7, 0.8])}
+    for joined in (pd.concat(tables.values()), pd.concat(tables)):
+        with pytest.raises(ValueError, match="'t0' is in the table more than once.*separately"):
+            stage_wise_test(joined, pvalues="regular")
+    # Another level beside unique transcripts is accepted.
+    more = first.set_index("gene_id", append=True, drop=False).rename_axis(["transcript_id", None])
+    assert stage_wise_test(more, pvalues="regular").index.equals(more.index)
 
 
 def test_two_transcripts_pass_together():

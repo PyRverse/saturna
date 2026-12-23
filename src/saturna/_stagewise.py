@@ -54,12 +54,12 @@ def stage_wise_test(
 ) -> pd.DataFrame:
     """Find genes with changed usage, then the transcripts responsible, as stageR does.
 
-    result is one complete table from test_dtu. The first stage gives every gene a false
-    discovery rate from its smallest p-value. The second looks only at genes with at most
-    alpha and adjusts the p-values of their transcripts with the Holm-Shaffer
-    procedure for transcript usage. Then alpha limits the expected share of genes, among
-    those found, with a false call at either stage, if the p-values are right and the
-    first stage's assumption of independent tests within a gene is acceptable.
+    result is one complete table from test_dtu, for one contrast. The first stage gives
+    every gene a false discovery rate from its smallest p-value. The second looks only at
+    genes with at most alpha and adjusts the p-values of their transcripts with the
+    Holm-Shaffer procedure for transcript usage. Then alpha limits the expected share of
+    genes, among those found, with a false call at either stage, if the p-values are right
+    and the first stage's assumption of independent tests within a gene is acceptable.
 
     pvalues chooses the p-values of both stages. "empirical" needs the empirical
     correction, "regular" uses the uncorrected ones.
@@ -82,6 +82,12 @@ def stage_wise_test(
     absent = [name for name in ("gene_id", column) if name not in result]
     if absent:
         raise ValueError(f"result has no column {absent[0]!r}")
+    labels = result.index
+    if "transcript_id" in labels.names:  # pd.concat of a dict adds a level for the contrast
+        labels = labels.get_level_values("transcript_id")
+    if labels.has_duplicates:
+        raise ValueError(f"Transcript {labels[labels.duplicated()][0]!r} is in the table more than "
+                         "once. For several contrasts, test each table separately")
     if result["gene_id"].isna().any():
         raise ValueError("gene_id must not be missing")
     values = result[column].to_numpy(dtype=float, na_value=np.nan)

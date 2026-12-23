@@ -15,7 +15,7 @@ python scripts/parity_report.py --output reports/latest
 ```
 
 [status](status/README.md) holds a second set of references, for transcripts that cannot
-be fitted normally.
+be fitted normally. [design](design/README.md) holds references for formulas and contrasts.
 
 `--r-library` can be repeated. Omitting it uses R's normal library discovery.
 The generator executes Rscript with --vanilla and checks the process exit status;

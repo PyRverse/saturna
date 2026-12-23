@@ -6,12 +6,13 @@
 | Counts | Finite nonnegative numeric values, including fractional estimated counts | Missing, boolean, complex, negative and infinite values rejected |
 | Precision | Float64 arithmetic; gene totals at most 2^52 | Unrepresentable integer inputs rejected before casting mixed lists |
 | Mapping | One nonmissing gene ID per transcript | Single-transcript genes get a status and missing results |
-| Design | Finite matrix; numeric covariates and explicit intercept; redundant columns dropped with a warning | No formula parser, offsets, weights, random effects, or block correlation |
+| Design | Finite matrix with explicit intercept, or a formula with a sample table; redundant columns dropped with a warning; warning if no constant can be represented | No offsets, weights, random effects, or block correlation |
+| Labels | Samples, transcripts and coefficients matched by name | Different, missing or repeated names rejected; input without labels is positional |
 | Empty gene samples | Removed per gene before fitting, as in satuRn | Coefficients that are no longer identified are missing; no result without residual df |
 | Model failure | Runaway fits refitted; anything else gets a status and missing results | One warning with counts per status; `on_failure="raise"` stops instead |
 | Degeneracy | Zero dispersion kept and moderated as in limma | A design with scaled condition number above 1e8 gives a warning |
 | Moderation | limma nonrobust, no covariate trend; equal and unequal positive df | Robust and trended moderation not implemented |
-| Contrasts | One finite nonzero numeric vector per test_dtu call | Multi-df omnibus tests not implemented; call repeatedly for multiple contrasts |
+| Contrasts | One or several per test_dtu call, as numbers or text | Multi-df omnibus tests not implemented |
 | Empirical null | Two-stage truncated-normal likelihood, >=500 valid tests | Independent optimizer; a failure warns and leaves empirical values missing, or raises with `empirical=True` |
 | Multiplicity | BH across transcripts within each contrast | No stageR or gene-level confirmatory inference; no correction across contrasts |
 | Output | pandas DataFrame in input transcript order | No plotDTU equivalent or R container interoperability |
@@ -25,9 +26,84 @@ The optimizer rejects estimates at its numerical bounds (location ±20, standard
 deviation 0.02–20) and central samples without spread. It does not silently fall
 back to a nominal null when estimation fails.
 
-Input DataFrame sample labels and gene Series indices must match exactly in
-order. No automatic sorting or alignment occurs. String conversion must retain
-distinct gene IDs, and transcript/coefficient names must remain unique.
+String conversion must retain distinct gene IDs, and transcript/coefficient names must
+remain unique.
+
+## Labels
+
+If `counts` is a DataFrame, the rows of a DataFrame `design` or `samples` are matched to
+its columns, and a `gene_ids` Series to its rows. A Series or DataFrame of contrasts is
+matched to the coefficient names. Both sides must have the same names, each once. Another
+order is corrected. Anything else raises `ValueError` with the first few names.
+
+pandas numbers rows 0, 1, 2, ... if it is given no names. Such labels next to real names
+raise an error, and so do the same integers in another order, because they may be row
+numbers. Set `design.index = counts.columns` if the order is right, or pass an array.
+Other integers, such as samples 101 to 120, are matched as names. The number 101 and the
+text "101" are different labels.
+
+Lists and arrays have no labels and are read by position. If `counts` is an array,
+everything is, with one exception: if the index of a `gene_ids` Series has names from
+`transcript_ids`, the two are matched. Results are always in the order of `counts`.
+
+## Formulas
+
+`fit_dtu(counts, gene_ids, "~ group + batch", samples=samples)` builds the design from a
+DataFrame with one row per sample. Column names, order and values are those of R's
+`model.matrix`. Formulas need the optional package formulaic (`saturna[formula]`), which
+expands the operators; a design matrix does not need it.
+
+- Operators: `+`, `-`, `:`, `*`, `/`, `^`, parentheses, and `0 +` or `- 1` to leave out the
+  intercept. R applies a 0 or 1 inside brackets or a product to the whole formula, so
+  `~ (0 + a)*b` has no intercept. Saturna raises an error there; write `~ 0 + a*b`.
+  Names with other characters than letters, digits, `.` and `_` go in backticks.
+- Functions: `factor(x)`, `I()`, `log()`, `log2()`, `log10()`, `exp()`, `sqrt()`, `scale()`
+  and `poly(x, degree)`, with arithmetic on numeric columns inside. Anything else is an
+  error. Add other variables to the table yourself. As in R, `factor(x)` removes
+  categories without samples; a bare `x` keeps them, with a warning.
+- Numeric columns are covariates, also if they hold batch numbers; use `factor(batch)`.
+  Text, categorical and True/False columns are categories.
+- A missing value in a variable of the formula is an error. R drops the sample.
+
+**Reference levels.** A category is compared with its first level. Text is sorted by
+character code, so capital letters come first and "Tumor" comes before "normal". R in an
+English session sorts the other way round. The reference then changes and with it the sign
+of the effect. Punctuation and accents matter too: of the genotypes `+/+` and `-/-`, Saturna
+takes `+/+` as the reference and R takes `-/-`, and of the ages `<40` and `40-60`, Saturna
+takes `40-60` and R `<40`. Saturna warns if the first level would differ in an English R
+session on Linux. Other systems and languages can sort differently again, so check the
+reference. To choose the order yourself:
+
+```python
+samples["group"] = pd.Categorical(samples["group"], ["normal", "Tumor"])
+```
+
+`fit.reference_levels` and `result.attrs["reference_levels"]` give the reference of every
+category, for example `{"group": "normal", "batch": "b1"}`. The level is None if the
+category has a column for each level, as `group` in `~ 0 + group`. Ordered categories keep
+their order and are compared with the first level too (S10).
+
+**Forgotten intercept.** `~ 0 + age`, or a matrix without a column of ones, forces usage to
+one half where the covariates are zero. Saturna warns if no combination of the columns is
+constant. Designs with a column per group, such as `~ 0 + group`, do not cause the warning.
+
+## Contrasts
+
+One contrast is a vector, a Series indexed by coefficient name, or text. `test_dtu` returns
+one table. Several contrasts are a DataFrame (coefficients × contrasts), a dict from name to
+vector, Series or text, or a list of texts. The result is a dict from name to table, also
+if there is only one. A list of texts uses each text as its name.
+
+Text holds coefficient names, numbers, `+ - * /` and parentheses, for example
+`"(groupB + groupC)/2 - groupA"`. It is parsed and never run as code. Names with other
+characters than letters, digits, `.` and `_` go in backticks:
+``"`groupB:batchx` - `(Intercept)`"``. A backtick inside a name is written twice. Text that
+is exactly one coefficient name needs no backticks. Adding a number to a coefficient is an
+error; `limma::makeContrasts` would add it to every coefficient.
+
+P-values are adjusted within each contrast, as in satuRn, and not across contrasts. If the
+empirical null of one contrast cannot be fitted, that contrast has missing empirical values
+and a warning with its name; the others are not affected. `empirical=True` raises instead.
 
 ## Status of each transcript
 
@@ -104,6 +180,10 @@ the limits in [acceptance.md](acceptance.md) is a defect or a known limitation.
   order of the columns. Saturna warns, and a contrast has a value only if the design
   identifies it. If a batch column equals the treatment column, neither effect can be
   tested; only their sum can.
+- **S10. Categories in formulas.** Text is sorted by character code and not by the rules of
+  a language, so the reference level can differ. Ordered pandas categories are compared
+  with their first level. R codes ordered factors as polynomials (`dose.L`, `dose.Q`).
+- **S11. Missing covariates.** Saturna stops. R drops these samples from the design.
 
 This release candidate has synthetic numerical parity evidence, controlled
 mixture simulations (benchmarks/mixtures/) and two independent-bulk
@@ -127,7 +207,7 @@ Saturna for them:
 - multi-df omnibus tests, stageR or gene-level confirmatory testing,
   correction across contrasts;
 - sparse or delayed arrays, SummarizedExperiment or other R containers,
-  formula parsing, quantifier import;
+  quantifier import;
 - plotDTU or any plotting;
 - empirical decisions within about 1e-6 of a threshold, where the known
   null-fit difference could change a call (see Known limitations);
@@ -180,6 +260,16 @@ trace.csv) are retained. The maintainer decided on 2026-12-17 to document
 this as a known limitation without changing runtime code. The largest
 empirical BH difference observed across all 72 replicates was 1.96e-6. This
 is an observation on one simulation design, not a guaranteed bound.
+
+**Empirical BH values with three contrasts.** In the synthetic comparison in
+reference/design (600 transcripts, three contrasts in one call), six empirical BH values of
+one contrast exceed the same tolerance, by up to 1.25 times (7.5e-7 absolute). The regular
+values and empirical p-values of all three contrasts are within theirs, and all calls
+agree. The size and pattern match the entry above. The null fitted by satuRn was not stored
+for this data set, so the cause was not checked separately.
+
+**Formulas with an empty bracket.** If subtraction leaves nothing in a part that is then
+multiplied, such as `(a - a:b/c)*b`, the terms can differ from R's.
 
 **GSE172421 real-data benchmark
 ([#4](https://github.com/PyRverse/saturna/issues/4)).** The frozen protocol

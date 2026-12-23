@@ -13,11 +13,11 @@ Saturna is an independent port. The authors of satuRn did not make it and have n
 endorsed it. It follows **satuRn 1.20.0** (Bioconductor 3.23).
 
 - **Works:** quasi-binomial fits, moderated tests, BH and empirical correction for
-  numeric designs and contrasts. Every transcript gets a status, and one that cannot be
-  fitted no longer stops the run. (The status is newer than 0.1.0rc2; see the
+  design matrices or formulas and one or several contrasts. Every transcript gets a
+  status, and one that cannot be fitted no longer stops the run. (The status, formulas,
+  several contrasts and matching by name are newer than 0.1.0rc2; see the
   [changelog](https://github.com/PyRverse/saturna/blob/main/CHANGELOG.md).)
-- **Missing:** formulas, several contrasts per call, sparse matrices, plots, stage-wise
-  testing and R containers.
+- **Missing:** sparse matrices, plots, stage-wise testing and R containers.
 - **Not supported:** single cells, repeated measures and any other samples that are not
   independent.
 - **Small studies:** results from a few samples per group need care. In a pilot of 50
@@ -72,8 +72,8 @@ print(result.attrs["empirical_null"])
 ```
 
 Rows are transcripts and columns are samples. The design has one row per sample;
-include an intercept column yourself. DataFrame labels must match in order.
-`dtu(counts, gene_ids, design, contrast)` combines fitting and testing.
+include an intercept column yourself. If both sides have names, samples and transcripts
+are matched by name. `dtu(counts, gene_ids, design, contrast)` combines fitting and testing.
 
 The result contains the contrast estimate (natural-log odds), standard error,
 posterior degrees of freedom, moderated t statistic, regular p-value and BH FDR,
@@ -85,8 +85,26 @@ A transcript that cannot be tested has missing values and a status such as `no_r
 or `single_transcript`. `fit_dtu(..., on_failure="raise")` stops at the first problem
 instead.
 
-Supported: dense numeric counts, numeric designs, continuous covariates, one numeric
-contrast per call, nonrobust moderation without a trend, and the two-stage central
+### Formulas and several contrasts
+
+This part is newer than 0.1.0rc2 and works from a source checkout. Formulas need the extra
+package formulaic (`python -m pip install -e ".[formula]"`). `samples` is a DataFrame with
+one row per sample, here with the columns `group` (A, B, C) and `batch`:
+
+```python
+fit = fit_dtu(counts, genes, "~ group + batch", samples=samples)
+print(fit.coefficient_names, fit.reference_levels)
+tables = test_dtu(fit, {"B vs A": "groupB", "C vs B": "groupC - groupB"})
+print(tables["C vs B"].head())
+```
+
+Columns are named as in R. Text categories are sorted, and the first one is the reference;
+use `pandas.Categorical` to choose another. See
+[formulas](https://github.com/PyRverse/saturna/blob/main/docs/support.md#formulas) and
+[contrasts](https://github.com/PyRverse/saturna/blob/main/docs/support.md#contrasts).
+
+Supported: dense numeric counts, numeric designs or formulas, continuous covariates,
+nonrobust moderation without a trend, and the two-stage central
 empirical-null likelihood. Robust and trended moderation, quantification and the
 features listed as missing above are outside this release. See the
 [support matrix](https://github.com/PyRverse/saturna/blob/main/docs/support.md) and

@@ -1,0 +1,28 @@
+{
+  "generator": "Actual Rscript execution of reference/stagewise/generate.R",
+  "data_origin": "Original made-up p-values written by make_inputs.py",
+  "runtime": {
+    "R": "4.6.1",
+    "packages": {
+      "stageR": "1.33.0",
+      "DEXSeq": "1.60.0",
+      "jsonlite": "2.0.0"
+    }
+  },
+  "sha256": {
+    "generate.R": "5f712a36821469e5f20e30130578a23db51c23122421e601d034be1bbad6d5e3",
+    "inputs/missing.csv": "c5be56b8ea85375cadc62335956ff082196830d504a2df570a5a33a08ed1ee49",
+    "inputs/mixed.csv": "31e5e70b6fc69c0c32bea0e864b6eb64bfd452ced2c118a885acb5d74c5ef09c",
+    "inputs/nothing.csv": "88ea00adea2530144493120507b0578234355a7c7f7f8b09fb3693aaff2890f0",
+    "inputs/pairs.csv": "371448a88d2548c69b513484cdcdc70e93b5b06e0b76053791a1d5db10d7e14c",
+    "inputs/ties.csv": "cf7638eafe6fa3399d220fcf2c28115e21addbf76b02bb7172493ea05c75c61a",
+    "make_inputs.py": "22304cd308ae681be4e2a38762916efe1c7f7450590e76ee287f89fe229d929b",
+    "outputs/missing.csv": "fc925d2d2d0a044e1d9411f7c882cae53da30b7e1d6577e19f7b1c92a0e211c3",
+    "outputs/mixed.csv": "c2e67eb9f002f7ab983448d26bffa9ddf9e59039dfd354d87637986380eb1448",
+    "outputs/nothing.csv": "465d31691e2b97931893f89f05ab8007223c52b77399d203dfe6464fed9a505d",
+    "outputs/pairs.csv": "c041adcbb6cc6f101d3c9d30301ada5408b459ab450a056bb4e1f0c1621b4f34",
+    "outputs/runtime.json": "4a7db802835cff6d183b24434f60d525fc5bf3e0951ab9c157cf406129ea7b5a",
+    "outputs/ties.csv": "43958ccfee8d22f40e7b60a3e9468a25d476fc2d618d63927b0dec4e9bc2a455",
+    "stagewise.R": "4f298f99fb16fc17d1fadadbdca4f0ac944706dc0e805b29c9b1da579944a84f"
+  }
+}

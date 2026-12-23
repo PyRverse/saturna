@@ -6,9 +6,10 @@ from ._empirical import EmpiricalNullError
 from ._filter import filter_transcripts
 from ._glm import ModelFitError
 from ._plot import plot_dtu, plot_empirical_null
+from ._stagewise import stage_wise_test
 
 __version__ = "0.1.0rc2"
 __all__ = [
     "DTUFit", "EmpiricalNullError", "ModelFitError", "dtu", "filter_transcripts", "fit_dtu",
-    "plot_dtu", "plot_empirical_null", "test_dtu",
+    "plot_dtu", "plot_empirical_null", "stage_wise_test", "test_dtu",
 ]

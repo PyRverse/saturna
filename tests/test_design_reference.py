@@ -86,7 +86,7 @@ def tested():
 
 @pytest.mark.parametrize("name,column", [
     pytest.param(name, column, marks=pytest.mark.xfail(
-        reason="empirical BH limit exceeded, a known limitation"))
+        raises=AssertionError, reason="empirical BH limit exceeded, a known limitation"))
     if (name, column) == FAILING else (name, column)
     for name in CONTRASTS for column in COLUMNS
 ])
@@ -95,6 +95,14 @@ def test_three_contrasts_match_testdtu(tested, name, column):
     limits = EMPIRICAL if column.startswith("empirical") else REGULAR
     assert list(results[name].index) == list(expected.index)
     assert_allclose(results[name][column], expected[f"{name}_{COLUMNS[column]}"], **limits)
+
+
+def test_size_of_the_recorded_failure(tested):
+    # Post hoc: it only notices if the failure grows, and does not replace the limit above.
+    _, results, expected = tested
+    name, column = FAILING
+    assert_allclose(results[name][column], expected[f"{name}_{COLUMNS[column]}"],
+                    rtol=0, atol=2e-6)
 
 
 def test_calls_and_prior_match_testdtu(tested):

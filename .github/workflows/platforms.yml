@@ -48,7 +48,7 @@ jobs:
         with:
           name: wheel
           path: dist
-      - run: python -m pip install "$(ls dist/*.whl)[formula]" "pytest>=8,<10"
+      - run: python -m pip install dist/*.whl "pytest>=8,<10"
       # An empty pythonpath makes the tests import the installed wheel.
       - run: python -c "import saturna as p; assert 'site-packages' in p.__file__, p.__file__"
       - run: python -m pytest -q -o pythonpath=

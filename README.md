@@ -24,8 +24,8 @@ endorsed it. It follows **satuRn 1.20.0** (Bioconductor 3.23).
   random 3-against-3 splits of heart samples from 24 donors, where no difference is
   expected, the share of regular p-values below 0.05 ranged from 0.02 to 0.21 between
   splits. At FDR 0.05 there was at least one false call in 1 of 50 splits with regular
-  and 2 of 50 with empirical values. satuRn made the same calls. This was a pilot, not
-  proof of error control. Others report that satuRn finds very little below 10 samples
+  and 2 of 50 with empirical values. satuRn made the same calls. This was a pilot with
+  0.1.0rc2, not proof of error control. Others report that satuRn finds very little below 10 samples
   per group.
 - **Agreement with R** is numerical and covers the tested data only. Empirical p-values
   fail their strict limit on real data. There has been no independent statistical

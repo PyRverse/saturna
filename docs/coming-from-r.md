@@ -62,6 +62,8 @@ far as we know. The ones most likely to matter are:
 - When a gene has no reads in the reference group, satuRn can report the difference of
   two other groups under the name of the contrast you asked for. Saturna leaves it
   missing.
+- If two design columns carry the same information, satuRn drops the later one and tests
+  the other without a message. Saturna leaves both untested and warns.
 - Empirical p-values differ slightly, because the null is fitted by another optimizer.
   The calls at FDR 0.05 were the same in every comparison so far.
 

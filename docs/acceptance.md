@@ -31,7 +31,8 @@ Each data set gets three answers. A failure in one is not offset by a pass in an
    largest change and the number of transcripts beyond the limits in 1.
 
 The third judgement was introduced on 2026-12-22 and has been applied only to the full
-pasilla data. There R moved by less than 1e-12 and no value went beyond the limits.
+pasilla data. There R moved by less than 1e-12 in absolute terms (at most 8.2e-12
+relative) and no value went beyond the limits.
 Saturna's 345 empirical p-values beyond the limit therefore cannot be explained by
 sample order. See [realdata.md](realdata.md).
 

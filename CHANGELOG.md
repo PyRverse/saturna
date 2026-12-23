@@ -5,13 +5,15 @@
 ### Changed
 - Every transcript now gets a status, and one that cannot be fitted no longer stops the
   run. It has missing values and takes no part in moderation. `fit_dtu` gives one warning
-  with the number of transcripts per status. `on_failure="raise"` keeps the old behaviour.
+  with the number of transcripts per status. `on_failure="raise"` stops for the same
+  reasons as before.
 - Fits that run away are refitted with step-halving. `divergent="satuRn"` keeps satuRn's
   numbers instead.
 - Transcripts with zero dispersion are kept and moderated as in limma. They were rejected
   before.
 - Redundant design columns are dropped with a warning, the later ones first. They were
-  rejected before.
+  rejected before. Contrasts that the design cannot separate from a dropped column are
+  missing.
 - If empirical correction fails in the `"auto"` mode, regular results are kept.
   `empirical=True` still raises.
 - Fitting works on blocks of transcripts and is much faster. On the archived comparisons,

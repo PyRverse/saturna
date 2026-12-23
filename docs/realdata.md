@@ -15,8 +15,9 @@ suite's tolerances (maximum relative error 7.9e-11). Calls are identical at FDR
 pre-registered criterion failed: 364 of 10,003 empirical p-values differ by more
 than the 3e-6 relative tolerance (maximum 1.1e-5). The cause is the
 empirical-null estimate, not the empirical-p formula (discrepancy D2). Saturna
-rejects 52 uninformative genes that satuRn fits; if those genes are left in,
-satuRn's results for all other transcripts change (discrepancy D1).
+0.1.0rc2 rejected 52 uninformative genes that satuRn fits; if those genes are left in,
+satuRn's results for all other transcripts change (discrepancy D1). Saturna now keeps
+them by default (see [Unfiltered data](#unfiltered-data-2026-12-22)).
 
 This benchmark shows numerical equivalence between the two tools on one real
 dataset. It is not evidence of statistical calibration, power, or biological
@@ -245,8 +246,9 @@ inputs, library versions or platform. The original tolerance failure remains.
 The frozen protocol and its run are in
 [benchmarks/gse172421](../benchmarks/gse172421/README.md). The archived report
 is [reports/validated/gse172421-2026-12-17.md](../reports/validated/gse172421-2026-12-17.md).
-**The protocol comparison failed.** Saturna rejects two of 46,688 transcripts
-because their quasi-binomial fits reach a numerical boundary. satuRn returns
+**The protocol comparison failed.** Saturna 0.1.0rc2 rejected two of 46,688 transcripts
+because their quasi-binomial fits reached a numerical boundary (they are now refitted;
+see [Unfiltered data](#unfiltered-data-2026-12-22)). satuRn returns
 divergent fits for the same two transcripts without a warning, with
 coefficients near −1e15 and dispersions near 1e17. Empirical coverage was
 uninformative: satuRn's empirical null has scale 1.89 and makes no
@@ -314,17 +316,20 @@ of which 3,425 are shared. This is named difference S2 in [support.md](support.m
 **How far R moves.** satuRn was rerun on the full pasilla data with the seven samples in
 20 random orders ([script](../benchmarks/unfiltered/reorder.R),
 [results](../reports/validated/unfiltered-2026-12-22-reordering.csv)). No quantity moved
-by more than 2.3e-13, no value went beyond the limits, and no call or missing value
-changed. Saturna's empirical p-values differ by up to 4.5e-7, so that difference comes
-from the optimizer and not from ordinary rounding. This was done for pasilla only.
+by more than 2.3e-13 in absolute terms or 8.2e-12 relative, no value went beyond the
+limits, and no call or missing value changed. Saturna's empirical p-values differ by up
+to 4.5e-7, so that difference comes from the optimizer and not from ordinary rounding.
+This was done for pasilla only.
 
-**Change from 0.1.0rc2.** The archived inputs were run with both versions: the four
-synthetic sets, filtered pasilla, GSE172421 without its two failed genes, and the GTEx
-artery, skin and heart contrasts. No regular or empirical call changed. The largest
-change in a regular quantity was 0.06% of its limit. In an empirical value it was 1.9% of
-its limit: 6.9e-9 absolute, on GSE172421. Archived failures remain failures. The number
-of GSE172421 empirical p-values beyond the budget is now 12,063 instead of 11,947, and
-the heart contrast still has 1,692 and 4,379 values beyond it.
+**Change from 0.1.0rc2.** The archived inputs were run with both versions
+([script](../benchmarks/unfiltered/previous.py)): the four synthetic sets, filtered
+pasilla, GSE172421 without its two failed genes, and the GTEx artery, skin and heart
+contrasts. No regular or empirical call changed. The largest change in a regular
+quantity was 0.06% of its limit. In an empirical value it was 1.9% of its limit: 6.9e-9
+absolute, on GSE172421. Archived failures remain failures. The number of GSE172421
+empirical p-values beyond the budget is now 12,063 instead of 11,947 (12,302 with
+`on_failure="raise"`), because rounding moves the fitted null by up to 8e-8. The heart
+contrast still has 1,692 and 4,379 values beyond it.
 
 The vignette data are single cells. They show numerical agreement with satuRn and do not
 make single-cell use supported.

@@ -80,12 +80,16 @@ def test_alignment_and_labels(small):
     fit = fit_dtu(c, g, x)
     result = test_dtu(fit, pd.Series([0, 1], index=x.columns), empirical=False)
     assert list(result.index) == list("abcd")
+    # Another order is matched by name; other names are an error (see test_labels.py).
+    pd.testing.assert_frame_equal(result, test_dtu(
+        fit_dtu(c, g.iloc[::-1], x.iloc[::-1]),
+        pd.Series([1, 0], index=x.columns[::-1]), empirical=False))
     with pytest.raises(ValueError, match="sample labels"):
-        fit_dtu(c, g, x.iloc[::-1])
-    with pytest.raises(ValueError, match="Gene mapping index"):
-        fit_dtu(c, g.iloc[::-1], x)
+        fit_dtu(c, g, x.set_axis(list("uvwxy?")))
+    with pytest.raises(ValueError, match="gene mapping index"):
+        fit_dtu(c, g.set_axis(list("abc?")), x)
     with pytest.raises(ValueError, match="Contrast index"):
-        test_dtu(fit, pd.Series([1, 0], index=x.columns[::-1]))
+        test_dtu(fit, pd.Series([1, 0], index=["condition", "?"]))
 
 
 @pytest.mark.parametrize("contrast", [[0, 0], [1], [0, np.nan], [0, np.inf]])

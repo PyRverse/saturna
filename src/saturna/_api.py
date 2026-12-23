@@ -2,6 +2,7 @@
 """Public bulk DTU APIs with explicit design and sample-alignment checks."""
 
 import warnings
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
@@ -10,7 +11,9 @@ import pandas as pd
 from numpy.typing import ArrayLike, NDArray
 from scipy.stats import t as student_t
 
-from ._empirical import empirical_pvalues, estimate_empirical_null
+from ._contrasts import read_contrasts
+from ._design import model_matrix
+from ._empirical import EmpiricalNullError, empirical_pvalues, estimate_empirical_null
 from ._glm import (
     CONDITION_LIMIT,
     MISSING,
@@ -24,6 +27,7 @@ from ._glm import (
     is_estimable,
     solve_lower_transposed,
 )
+from ._labels import check_names, match_rows
 from ._moderation import ModerationResult, moderate_variances
 
 NOT_ESTIMABLE = "contrast_not_estimable"
@@ -38,6 +42,10 @@ class DTUFit:
     not identify are missing. If the design has redundant columns, the later ones are
     dropped and named in dropped_coefficients. Their coefficients are missing, and so are
     those of the kept columns they depend on, because the design cannot separate them.
+
+    If the design was a formula, it is kept in formula, and reference_levels gives the
+    reference level of each category in it. The level is None for a category that has a
+    column for every level, as in "~ 0 + group".
     """
 
     coefficients: NDArray[np.float64]
@@ -54,6 +62,8 @@ class DTUFit:
     information_factor: NDArray[np.float64]
     status: NDArray[np.str_]
     dropped_coefficients: tuple[str, ...] = ()
+    formula: str | None = None
+    reference_levels: dict[str, str | None] | None = None
     _kept: NDArray[np.bool_] | None = None
     _relations: NDArray[np.float64] | None = None
     _partial: dict[int, PartialFit] | None = None
@@ -108,11 +118,21 @@ def _counts_array(counts: ArrayLike) -> NDArray[np.float64]:
     return values
 
 
+def _spans_constant(design: NDArray) -> bool:
+    """Whether some combination of the columns is the same nonzero number in every sample."""
+    used = design[:, np.any(design != 0, axis=0)]
+    scaled = used / np.max(np.abs(used), axis=0)
+    constant = np.full(len(design), 1 / np.sqrt(len(design)))
+    left = constant - scaled @ np.linalg.lstsq(scaled, constant, rcond=None)[0]
+    return bool(np.linalg.norm(left) < 1e-6)
+
+
 def fit_dtu(
     counts: ArrayLike | pd.DataFrame,
     gene_ids: ArrayLike | pd.Series,
-    design: ArrayLike | pd.DataFrame,
-    *, transcript_ids: ArrayLike | None = None,
+    design: ArrayLike | pd.DataFrame | str,
+    *, samples: pd.DataFrame | None = None,
+    transcript_ids: ArrayLike | None = None,
     max_iter: int = 100,
     tolerance: float = 1e-8,
     on_failure: Literal["status", "raise"] = "status",
@@ -120,10 +140,19 @@ def fit_dtu(
 ) -> DTUFit:
     """Fit quasi-binomial usage models and nonrobust empirical-Bayes moderation.
 
-    Counts are transcripts x independent bulk samples; design is samples x
-    coefficients and must include any desired intercept explicitly. A transcript that
-    cannot be fitted gets missing values and a status, takes no part in moderation and
-    does not stop the run; one warning gives the number of transcripts per status.
+    Counts are transcripts x independent bulk samples. design is either a samples x
+    coefficients matrix, which must include any desired intercept explicitly, or a formula
+    such as "~ group + batch" with its variables in the table samples. The formula gives the
+    columns of R's model.matrix and needs the optional package formulaic. Text categories
+    are sorted, capital letters first; the first one is the reference. Use
+    pandas.Categorical to choose another order. The fit reports the reference levels.
+
+    If counts is a DataFrame, the rows of a labelled design, samples or gene_ids are matched
+    to it by name. Everything without labels is taken in the given order.
+
+    A transcript that cannot be fitted gets missing values and a status, takes no part in
+    moderation and does not stop the run; one warning gives the number of transcripts per
+    status.
     Redundant design columns are dropped with a warning, the later ones first. A contrast
     has a value only if it does not depend on which of them was dropped.
 
@@ -147,13 +176,22 @@ def fit_dtu(
     if divergent not in ("refit", "satuRn"):
         raise ValueError("divergent must be 'refit' or 'satuRn'")
     strict = on_failure == "raise"
+    if isinstance(design, str) and not isinstance(samples, pd.DataFrame):
+        raise ValueError("A formula needs samples, a DataFrame with one row per sample")
+    if samples is not None and not isinstance(design, str):
+        raise ValueError("samples is only used with a formula, such as design='~ group'")
     if isinstance(counts, pd.DataFrame):
-        if counts.index.has_duplicates or counts.columns.has_duplicates:
-            raise ValueError("Count transcript and sample labels must be unique")
-        if isinstance(design, pd.DataFrame) and not counts.columns.equals(design.index):
-            raise ValueError("Design sample labels must equal count columns in the same order")
-        if isinstance(gene_ids, pd.Series) and not counts.index.equals(gene_ids.index):
-            raise ValueError("Gene mapping index must equal count transcript labels in order")
+        check_names(counts.index, "Count rows", "transcript")
+        if counts.columns.has_duplicates:
+            check_names(counts.columns, "Count columns", "sample")
+        if isinstance(design, pd.DataFrame):
+            design = match_rows(design, counts.columns, "the design", "the counts", "sample")
+        if samples is not None:
+            samples = match_rows(samples, counts.columns, "the sample table", "the counts",
+                                 "sample")
+        if isinstance(gene_ids, pd.Series):
+            gene_ids = match_rows(gene_ids, counts.index, "the gene mapping index", "the counts",
+                                  "transcript")
         if transcript_ids is not None:
             raise ValueError("Use the DataFrame index for transcript IDs")
         transcript_ids = counts.index
@@ -169,6 +207,14 @@ def fit_dtu(
     genes = tuple(str(x) for x in mapping)
     if len(pd.unique(mapping)) != len(set(genes)):
         raise ValueError("Distinct gene identifiers must remain distinct when converted to strings")
+    formula, references = None, None
+    if isinstance(design, str):
+        if len(samples) != n:
+            raise ValueError(f"The sample table has {len(samples)} rows for {n} count columns")
+        formula, built = design, model_matrix(design, samples)
+        design, references = built.matrix, built.reference_levels
+        for note in built.notes:
+            warnings.warn(note, UserWarning, stacklevel=2)
     matrix = np.asarray(design, dtype=float)
     if matrix.ndim != 2 or matrix.shape[0] != n or matrix.shape[1] < 1:
         raise ValueError("design must be a sample-by-coefficient matrix")
@@ -190,6 +236,11 @@ def fit_dtu(
     ))
     if len(set(names)) != len(names):
         raise ValueError("Design coefficient names must be unique")
+    if not _spans_constant(matrix):
+        advice = ("Remove '0 +' or '- 1' from the formula" if formula is not None
+                  else "Add a column of ones")
+        warnings.warn("The design has no intercept and cannot represent a constant usage. "
+                      f"{advice}, unless this is intended", UserWarning, stacklevel=2)
     dropped = tuple(name for name, keep in zip(names, kept, strict=True) if not keep)
     # Kept columns that no dropped column depends on; the others are confounded.
     clear = kept & ~np.any(relations != 0, axis=0)
@@ -235,8 +286,8 @@ def fit_dtu(
         coefficients, unscaled, fit.dispersion, fit.residual_df, moderation.posterior,
         np.where(fitted, fit.residual_df + moderation.prior_df, np.nan), fit.iterations,
         ids, genes, names, moderation,
-        factors, fit.status, dropped, kept, relations, fit.partial,
-        fit.coefficients if dropped else None,
+        factors, fit.status, dropped, formula, references,
+        kept, relations, fit.partial, fit.coefficients if dropped else None,
     )
 
 
@@ -331,31 +382,48 @@ def _contrast_values(fitted: DTUFit, contrast: NDArray) -> tuple[NDArray, NDArra
 
 
 def test_dtu(
-    fitted: DTUFit, contrast: ArrayLike, *, empirical: bool | Literal["auto"] = "auto"
-) -> pd.DataFrame:
-    """Test one coefficient contrast and return transcript-level statistics.
+    fitted: DTUFit,
+    contrast: ArrayLike | pd.Series | str | pd.DataFrame | Mapping | Sequence[str],
+    *, empirical: bool | Literal["auto"] = "auto",
+) -> pd.DataFrame | dict[str, pd.DataFrame]:
+    """Test one or several coefficient contrasts and return transcript-level statistics.
+
+    One contrast is a vector with a number per coefficient, a Series indexed by coefficient
+    name, or text such as "(groupB + groupC)/2 - groupA". Names with characters other than
+    letters, digits, "." and "_" go in backticks: "`groupB:batchx` - `(Intercept)`". Text
+    that is exactly a coefficient name needs none. The result is one table.
+
+    Several contrasts are a DataFrame (coefficients x contrasts), a dict from name to
+    vector, Series or text, or a list of texts, which are then also the names. The result
+    is a dict from name to table.
 
     `auto` runs empirical calibration for >=500 valid tests, as in satuRn1.20.0.
     `False` explicitly requests only the regular moderated test. `True` requires
     >=500 valid tests. All BH corrections are across this contrast's transcripts with
     a result. If empirical calibration fails, `auto` warns, leaves the empirical columns
-    missing and records the reason in attrs["empirical_null"]; `True` raises.
+    of this contrast missing and records the reason in attrs["empirical_null"]; `True`
+    raises, also if only one of several contrasts fails.
 
     The status column repeats the status of the fit. It is "contrast_not_estimable",
     with missing results, where the samples of a gene do not identify this contrast.
     """
     if not isinstance(fitted, DTUFit):
         raise TypeError("fitted must be the result of fit_dtu")
-    if isinstance(contrast, pd.Series):
-        if tuple(str(x) for x in contrast.index) != fitted.coefficient_names:
-            raise ValueError("Contrast index must match fitted coefficient names in order")
-    vector = np.asarray(contrast, dtype=float)
-    if vector.shape != (fitted.coefficients.shape[1],) or not np.all(np.isfinite(vector)):
-        raise ValueError("contrast must be a finite vector matching the fitted coefficients")
-    if not np.any(vector != 0):
-        raise ValueError("An all-zero contrast is not a statistical test")
+    vectors = read_contrasts(contrast, fitted.coefficient_names)
     if not (type(empirical) is bool or isinstance(empirical, str) and empirical == "auto"):
         raise ValueError("empirical must be True, False, or 'auto'")
+    if not isinstance(vectors, dict):
+        return _test_contrast(fitted, vectors, empirical)
+    results = {}
+    for name, vector in vectors.items():
+        results[name] = _test_contrast(fitted, vector, empirical, f"Contrast {name!r}: ")
+    return results
+
+
+def _test_contrast(
+    fitted: DTUFit, vector: NDArray, empirical: bool | Literal["auto"], label: str = ""
+) -> pd.DataFrame:
+    """Test one contrast. label starts its warnings and errors if there are several."""
     # Normalize before the quadratic form: squaring an otherwise finite contrast
     # can overflow/underflow and change the test. Scale only reported quantities.
     contrast_scale = np.max(np.abs(vector))
@@ -378,7 +446,7 @@ def test_dtu(
             or not np.all(np.isfinite(standard_error[valid]))
             or np.any(standard_error[valid] == 0)):
         raise ValueError(
-            "Contrast scale cannot be reported safely in float64; rescale the contrast"
+            f"{label}Contrast scale cannot be reported safely in float64; rescale the contrast"
         )
     pvalues = 2 * student_t.sf(np.abs(statistic), fitted.df_posterior)
     result = pd.DataFrame({
@@ -400,9 +468,11 @@ def test_dtu(
             corrected = empirical_pvalues(pvalues, statistic, null)
         except (ValueError, ArithmeticError, RuntimeError) as error:
             if empirical is True:
+                if label:
+                    raise EmpiricalNullError(f"{label}{error}") from error
                 raise
-            warnings.warn(f"Empirical correction failed and was not applied: {error}",
-                          UserWarning, stacklevel=2)
+            warnings.warn(f"{label}Empirical correction failed and was not applied: {error}",
+                          UserWarning, stacklevel=3)
             result.attrs["empirical_null"] = {"applied": False, "reason": str(error)}
         else:
             result["empirical_pvalue"] = corrected
@@ -412,18 +482,21 @@ def test_dtu(
                 "observations": null.observations, "method": null.method,
             }
     elif empirical == "auto":
-        warnings.warn("Fewer than 500 valid tests: empirical correction was not applied",
-                      UserWarning, stacklevel=2)
+        warnings.warn(f"{label}Fewer than 500 valid tests: empirical correction was not applied",
+                      UserWarning, stacklevel=3)
         result.attrs["empirical_null"] = {"applied": False, "reason": "fewer than 500 valid tests"}
     else:
         result.attrs["empirical_null"] = {"applied": False, "reason": "explicitly disabled"}
     result.attrs["effect_scale"] = "natural-log odds ratio for the specified contrast"
     result.attrs["moderation"] = fitted.moderation.method
     result.attrs["status_counts"] = _status_counts(status)
+    if fitted.reference_levels is not None:
+        result.attrs["reference_levels"] = dict(fitted.reference_levels)
     lost = int(np.count_nonzero(status == NOT_ESTIMABLE))
     if lost:
-        warnings.warn(f"The contrast is not estimable for {lost} of {status.size} transcripts",
-                      UserWarning, stacklevel=2)
+        warnings.warn(
+            f"{label}The contrast is not estimable for {lost} of {status.size} transcripts",
+            UserWarning, stacklevel=3)
     return result
 
 
@@ -432,8 +505,9 @@ test_dtu.__test__ = False
 
 def dtu(
     counts: ArrayLike | pd.DataFrame, gene_ids: ArrayLike | pd.Series,
-    design: ArrayLike | pd.DataFrame, contrast: ArrayLike,
+    design: ArrayLike | pd.DataFrame | str,
+    contrast: ArrayLike | pd.Series | str | pd.DataFrame | Mapping | Sequence[str],
     *, empirical: bool | Literal["auto"] = "auto", **fit_options,
-) -> pd.DataFrame:
-    """Fit and test one DTU contrast; see fit_dtu and test_dtu for supported inputs."""
+) -> pd.DataFrame | dict[str, pd.DataFrame]:
+    """Fit and test DTU contrasts; see fit_dtu and test_dtu for supported inputs."""
     return test_dtu(fit_dtu(counts, gene_ids, design, **fit_options), contrast, empirical=empirical)

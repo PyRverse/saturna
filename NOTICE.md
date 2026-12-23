@@ -45,6 +45,19 @@ The adaptation is distributed under GPL-3.0-or-later. Changes include NumPy arra
 counts, formulas, matching by name, explicit input checks and a wider allowance for
 rounding when a design is given.
 
+## DEXSeq and stageR
+
+The gene-level step of stage_wise_test in src/saturna/_stagewise.py computes the same values as
+perGeneQValueExact in DEXSeq 1.60.0, by Simon Anders, Alejandro Reyes and Wolfgang Huber
+(GPL >= 3, https://bioconductor.org/packages/DEXSeq ). It was written with NumPy after reading that
+function; the method is that of Anders et al. (2012, doi:10.1101/gr.133744.111).
+
+The second step follows the published procedure of Van den Berge, Soneson, Robinson and Clement
+(2017, doi:10.1186/s13059-017-1277-0). stageR, by Koen Van den Berge and Lieven Clement, declares
+GPL version 3 without a later-version grant. Its R source was not copied or translated.
+reference/stagewise/stagewise.R repeats the last section of satuRn's vignette (Artistic-2.0) and calls the installed
+packages. It is reference tooling and not part of the wheel.
+
 ## Empirical-null implementation boundary
 
 locfdr 1.1-8 (Bradley Efron, Brit Turnbull, Balasubramanian Narasimhan) declares

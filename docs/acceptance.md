@@ -5,13 +5,25 @@ the project's own. No independent statistician has reviewed them.
 
 ## Which R versions
 
-All comparisons so far use Bioconductor 3.23 packages under R 4.6.1: satuRn 1.20.0,
-limma 3.68.4, SummarizedExperiment 1.42.0, and locfdr 1.1-8 from CRAN.
+The pinned reference is Bioconductor 3.23 under R 4.6.1: satuRn 1.20.0, limma 3.68.4, edgeR
+4.10.7, SummarizedExperiment 1.42.0, and locfdr 1.1-8 from CRAN. All committed reference files
+except those of the two-stage test were made with it.
 
-Bioconductor 3.24 was released on 2026-11-26 with satuRn 1.22.0 and limma 4.0.1. New
-engines will be compared with 3.24, and the 3.23 results stay as a second check. The R
-code of satuRn 1.22.0 is identical to that of 1.20.0. **No comparison has been run
-against 3.24 yet**, so agreement with it is not claimed.
+Bioconductor 3.24 was released on 2026-11-26 with satuRn 1.22.0, limma 4.0.1 and edgeR 5.0.1.
+The R code of satuRn 1.22.0 is identical to that of 1.20.0. On 2026-12-23 the
+[main comparisons were repeated](../benchmarks/bioc-3.24/README.md) with 3.24, with the limits
+written first:
+
+- **R 3.24 against R 3.23.** 1.7 million numbers of the synthetic references, pasilla, GSE172421,
+  GTEx heart and the vignette are the same within 5e-11, with the same calls and the same
+  filtered transcripts.
+- **Saturna against R 3.24.** Everything that agreed with 3.23 agrees with 3.24, and what
+  failed before fails again: the older budget for empirical values. No call differs, except on
+  purpose for GSE172421 in the default mode.
+
+[realdata.md](realdata.md#bioconductor-324-2026-12-23) has the numbers. This covers R 4.6.1 on
+Linux x86-64. The mixture and skin comparisons, the simulated null study and the reordering
+test were not repeated. The two-stage test is compared with stageR 1.33.0 and DEXSeq 1.60.0 of 3.24.
 
 ## Three separate judgements
 

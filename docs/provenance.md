@@ -80,7 +80,14 @@ terms of the underlying data were not checked, so neither the data nor derived t
 are stored here; the archived report holds only counts and maximum differences.
 
 The R sources of satuRn 1.22.0 (Bioconductor 3.24) were compared with 1.20.0 and are
-identical. No reference was made with 3.24.
+identical.
+
+## Bioconductor 3.24
+
+benchmarks/bioc-3.24 repeats the main references in a copy of the repository with satuRn 1.22.0,
+limma 4.0.1, edgeR 5.0.1 and SummarizedExperiment 1.44.0 under R 4.6.1, run on 2026-12-23. The
+source packages were those listed by Bioconductor 3.24 on that day. Only the report with the
+differences is stored. The committed references remain those of 3.23.
 
 ## Formulas and contrasts
 
@@ -107,6 +114,14 @@ plot_dtu in _plot.py shows what satuRn's plotDTU (Artistic-2.0) shows and was wr
 reading it; no code was copied. plot_empirical_null is written from the published idea of an
 empirical null. locfdr's plotting code was not used. The colours are those published by Okabe
 and Ito.
+
+## Two-stage testing
+
+_stagewise.py was written from the paper on stage-wise testing (Van den Berge et al., 2017), Shaffer
+(1986), stageR's help pages, and DEXSeq's function perGeneQValueExact (GPL >= 3) with its paper. stageR's
+R source was not used, because it is GPL-3 without "or later"; see NOTICE.md. reference/stagewise
+holds made-up p-values and the output of stageR 1.33.0 and DEXSeq 1.60.0 for them, made on
+2026-12-23 with R 4.6.1. The Bioconductor 3.24 repository listed stageR as 1.33.0 on that day.
 
 ## Vignette and null study
 

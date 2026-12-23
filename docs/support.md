@@ -15,7 +15,7 @@
 | Moderation | limma nonrobust, no covariate trend; equal and unequal positive df | Robust and trended moderation not implemented |
 | Contrasts | One or several per test_dtu call, as numbers or text | Multi-df omnibus tests not implemented |
 | Empirical null | Two-stage truncated-normal likelihood, >=500 valid tests | Independent optimizer; a failure warns and leaves empirical values missing, or raises with `empirical=True` |
-| Multiplicity | BH across transcripts within each contrast | No stageR or gene-level confirmatory inference; no correction across contrasts |
+| Multiplicity | BH across transcripts within each contrast; `stage_wise_test` for genes first and transcripts second | No correction across contrasts; stageR's other methods not implemented |
 | Output | pandas DataFrame in input transcript order | No R container interoperability |
 | Plots | Usage per group, empirical null; optional matplotlib | See [Plots](#plots) |
 
@@ -96,6 +96,37 @@ the share of null transcripts, so the curve is no standard normal unless that sh
 Saturna draws the standard normal. The height of the fitted null is set so that it has as
 many transcripts in the central window as the data; this is only used for drawing. The
 smooth density and the second (central matching) estimate that locfdr adds are left out.
+
+## Two-stage testing
+
+`stage_wise_test(result, alpha=0.05)` takes one table from `test_dtu` and does what satuRn's
+guide does with DEXSeq and stageR (Van den Berge et al., 2017).
+
+1. **Genes.** The smallest p-value of each gene is turned into a false discovery rate for genes,
+   `gene_fdr`. The formula expects independent tests within a gene. Transcripts of a gene are
+   not independent, so the rate is approximate, as in the original.
+2. **Transcripts.** Only genes with `gene_fdr` of at most `alpha` go on. Their transcripts are
+   tested with a Holm procedure that uses one fact about usage: if a gene has changed, at
+   least two of its transcripts have. The level is `alpha` times the share of genes that passed.
+
+The aim is that at most a share `alpha` of the genes found has any false call. This needs valid
+p-values. The [excess of small regular p-values](#known-limitations) carries over, so the
+empirical ones are the default. If they are missing, the function stops and does not switch.
+
+- `transcript_pvalue_adjusted` holds for the given `alpha` only. Run the function again for
+  another one.
+- Values are missing for transcripts without a p-value, and in the second stage for genes that
+  did not pass. If a gene has some transcripts without a result, they still count towards its
+  size in the second stage. stageR is not told about them.
+- `gene_fdr` can be larger for a gene with a smaller p-value. DEXSeq does not smooth this
+  out, and neither does Saturna.
+- Pass the complete table. If rows were removed, the numbers of transcripts per gene are wrong.
+  A gene with only one row is an error.
+- Each contrast is a separate analysis, as in stageR.
+
+On the same p-values, Saturna and stageR 1.33.0 agree to 1e-11 on
+[five synthetic sets](../reference/stagewise/README.md) and
+[four real ones](realdata.md#two-stage-testing-2026-12-23).
 
 ## Formulas
 
@@ -192,7 +223,8 @@ shows one rule.
 
 ## Named differences from satuRn
 
-These are the intended differences from satuRn 1.20.0. Anything else that differs beyond
+These are the intended differences from satuRn 1.20.0, and from 1.22.0, whose R code is the same.
+Anything else that differs beyond
 the limits in [acceptance.md](acceptance.md) is a defect or a known limitation.
 
 - **S1. Untestable genes.** Single-transcript genes and genes without reads have a
@@ -235,6 +267,12 @@ the limits in [acceptance.md](acceptance.md) is a defect or a known limitation.
   a language, so the reference level can differ. Ordered pandas categories are compared
   with their first level. R codes ordered factors as polynomials (`dose.L`, `dose.Q`).
 - **S11. Missing covariates.** Saturna stops. R drops these samples from the design.
+- **S12. Missing results in two-stage testing.** satuRn's vignette gives a gene the p-value 1 if
+  any of its transcripts has no result, and counts it among the genes. This can hide a gene
+  with a clear change in its other transcripts, and makes the values of all genes a little
+  larger. `stage_wise_test` uses the transcripts that have a result. On the vignette data,
+  where one gene has none, `gene_fdr` changed by up to 2.5e-4, and one more gene passed at a
+  regular `alpha` of 0.2.
 
 This release candidate has synthetic numerical parity evidence, controlled
 mixture simulations (benchmarks/mixtures/), a null study (benchmarks/null/) and two independent-bulk
@@ -255,8 +293,7 @@ Saturna for them:
 - single-cell inference, pseudo-bulk aggregation or pseudo-replication;
 - repeated measures, block correlation, random effects, weights or offsets;
 - robust or trended limma moderation;
-- multi-df omnibus tests, stageR or gene-level confirmatory testing,
-  correction across contrasts;
+- multi-df omnibus tests, stageR's methods other than `dtu`, correction across contrasts;
 - delayed arrays, SummarizedExperiment or other R containers,
   quantifier import;
 - empirical decisions within about 1e-6 of a threshold, where the known

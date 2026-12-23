@@ -1,8 +1,11 @@
 # Coming from satuRn
 
-Saturna follows satuRn 1.20.0 (Bioconductor 3.23). The table covers everything in that
-package's NAMESPACE. "Different" means the same job with another interface, "partial"
-means that only some uses are covered.
+Saturna follows satuRn 1.20.0 (Bioconductor 3.23). The main comparisons were repeated with
+1.22.0 (Bioconductor 3.24) and [came out the same](acceptance.md#which-r-versions). Formulas, text contrasts, the filter, plots, `stage_wise_test` and the `status` column need
+version 0.2.0rc1, which is not yet released.
+
+The table covers everything in satuRn's NAMESPACE. "Different" means the same job with
+another interface, "partial" means that only some uses are covered.
 
 | satuRn | Saturna | State |
 | --- | --- | --- |
@@ -17,9 +20,11 @@ means that only some uses are covered.
 | `getDispersion` | `fit.dispersion` | Different |
 
 `dtu(counts, gene_ids, design, contrast)` fits and tests in one call.
-`filter_transcripts(counts, group=group)` replaces `edgeR::filterByExpr`, which the vignette
-uses. The [tutorial](tutorial.md#the-saturn-vignette-step-by-step) has the vignette's steps in
-both languages.
+`filter_transcripts(counts, group=group)` replaces `edgeR::filterByExpr`, and
+`stage_wise_test(result)` replaces the last section of the vignette: DEXSeq's
+`perGeneQValueExact`, `stageR::stageRTx` and `stageWiseAdjustment(method = "dtu")`. stageR's
+other methods are not covered. The [tutorial](tutorial.md#the-saturn-vignette-step-by-step) has
+the vignette's steps in both languages.
 
 ## Arguments
 
@@ -44,6 +49,9 @@ both languages.
   set, and its second curve is [wrong](support.md#plots).
 - **`parallel`, `BPPARAM`, `verbose`, `sort`** have no
   counterpart. Results are always in input order, as with satuRn's `sort = FALSE`.
+- **stageR.** `stage_wise_test(result, alpha=0.05)` uses the empirical p-values unless you give
+  `pvalues="regular"`. `gene` and `transcript` of `getAdjustedPValues` become `gene_fdr` and
+  `transcript_pvalue_adjusted`. Rows are in the order of the input.
 - **`on_failure`, `divergent`, `empirical`, `max_iter`, `tolerance`** are Saturna's own.
 
 ## Output
@@ -100,7 +108,7 @@ implements satuRn's model.
   not compare it with R.
 - Allos, scLR and SPLISOSM offer other isoform tests for single-cell or spatial data. We
   read their source but did not run them.
-- We found no Python port of stageR.
+- We found no other Python port of stageR.
 
 A published comparison on simulated bulk data by authors of limma and edgeR reports that
 satuRn makes very few or no discoveries with fewer than 10 samples per group (Baldoni

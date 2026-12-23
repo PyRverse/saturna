@@ -4,8 +4,9 @@ This page goes from a table of transcript counts to a table of results and a fig
 with a small bulk example and then with the steps of satuRn's own vignette, next to the R
 calls. Every Python block is run by the test suite.
 
-Formulas and plots need two optional packages, formulaic and matplotlib. The filter, the
-plots and sparse counts are newer than 0.1.0rc2, so install from a source checkout:
+This page needs version 0.2.0rc1, which is not yet released: 0.1.0rc2 has no formulas, filter,
+plots or two-stage test. Until then, install from a source checkout. Formulas and plots use two
+optional packages, formulaic and matplotlib:
 
 ```bash
 python -m pip install -e ".[formula,plot]"
@@ -132,6 +133,32 @@ draw that plot first.
 With few samples per group, treat single calls with care: see
 [how often false calls happen](support.md#known-limitations).
 
+### Genes first, then their transcripts
+
+The table above treats every transcript as a separate question. Often the first question is
+which genes changed. `stage_wise_test` does what satuRn's guide does with stageR: it finds the
+genes, and then looks for the transcripts responsible only within those genes.
+
+```python
+from saturna import stage_wise_test
+
+staged = stage_wise_test(result, alpha=0.05)
+print(staged.attrs["stage_wise"])
+found = staged[staged["transcript_significant"]].sort_values("gene_fdr")
+print(found[["gene_id", "gene_fdr", "transcript_pvalue_adjusted"]].head())
+```
+
+- `gene_fdr` belongs to the gene and is repeated for each of its transcripts.
+- `transcript_pvalue_adjusted` can only be compared with the `alpha` of this call. It is missing
+  for transcripts of genes that did not pass.
+- A gene can pass without any single transcript passing.
+- In a gene with two transcripts, both pass together with the gene, and their adjusted p-value
+  is zero. One share cannot change without the other.
+
+Choose between `empirical_fdr` and this table before you look at the results. It uses the
+empirical p-values; with fewer than 500 tested transcripts there are none, and
+`pvalues="regular"` has to be given. See [two-stage testing](support.md#two-stage-testing).
+
 ## The satuRn vignette, step by step
 
 The R code is that of satuRn 1.20.0, slightly shortened. The Python code reads three
@@ -248,16 +275,42 @@ figure = plot_dtu(
 There is no need for `coefficients`. The fitted usage of a group comes from the average design
 row of its samples.
 
-### stageR
+### Two-stage testing
 
-The vignette ends with an optional two-stage test per gene with stageR. Saturna has no
-counterpart yet. `result` has the gene IDs and p-values that stageR needs.
+```r
+pvals <- rowData(sumExp)[["fitDTUResult_Contrast1"]]$empirical_pval
+geneID <- factor(rowData(sumExp)$gene_id)
+geneSplit <- split(seq(along = geneID), geneID)
+pGene <- sapply(geneSplit, function(i) min(pvals[i]))
+pGene[is.na(pGene)] <- 1
+theta <- unique(sort(pGene))
+q <- DEXSeq:::perGeneQValueExact(pGene, theta, geneSplit)
+qScreen <- pmin(1, q[match(pGene, theta)])
+names(qScreen) <- names(geneSplit)
+tx2gene <- as.data.frame(rowData(sumExp)[c("isoform_id", "gene_id")])
+pConfirmation <- matrix(pvals, ncol = 1, dimnames = list(rownames(tx2gene), "transcript"))
+stageRObj <- stageR::stageRTx(pScreen = qScreen, pConfirmation = pConfirmation,
+                              pScreenAdjusted = TRUE, tx2gene = tx2gene)
+stageRObj <- stageR::stageWiseAdjustment(stageRObj, method = "dtu", alpha = 0.05,
+                                         allowNA = TRUE)
+padj <- stageR::getAdjustedPValues(stageRObj, order = TRUE, onlySignificantGenes = FALSE)
+```
+
+```python
+staged = stage_wise_test(first, alpha=0.05)
+print(staged.sort_values(["gene_fdr", "transcript_pvalue_adjusted"]).head())
+```
+
+The vignette gives a gene the p-value 1 if one of its transcripts has no result. Saturna leaves
+transcripts without a result out, which changes `gene_fdr` a little
+([S12](support.md#named-differences-from-saturn)).
 
 ### Does it give the same numbers?
 
 Yes, on the vignette's data, with one allowance: empirical values differ slightly, as
 described under [known limitations](support.md#known-limitations). The
-[comparison](realdata.md#the-saturn-vignette-from-start-to-end-2026-12-23) lists every step.
+[comparison](realdata.md#the-saturn-vignette-from-start-to-end-2026-12-23) lists every step, and
+[another one](realdata.md#two-stage-testing-2026-12-23) covers the two-stage test.
 
 ## Sparse counts
 

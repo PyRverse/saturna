@@ -338,7 +338,8 @@ make single-cell use supported.
 
 The comparison above took R's filtered data. This one starts from the vignette's count table
 and does every step in both languages: filter, fit, two contrasts, regular and empirical
-values, top transcripts and the numbers in the usage plots. stageR was left out. The
+values, top transcripts and the numbers in the usage plots. stageR was left out; it is
+[compared below](#two-stage-testing-2026-12-23). The
 [limits and scripts](../benchmarks/vignette/README.md) were written first. How the R script reads
 satuRn's plotted values was corrected afterwards; the limits did not change. The report is
 [reports/validated/vignette-2026-12-23.json](../reports/validated/vignette-2026-12-23.json).
@@ -366,3 +367,55 @@ The filter was also compared on GSE172421 and three GTEx contrasts, with five ca
 ([benchmarks/filter](../benchmarks/filter/README.md),
 [report](../reports/validated/filter-2026-12-23.json)). It kept exactly the transcripts that
 edgeR keeps in all 20.
+
+## Bioconductor 3.24, 2026-12-23
+
+All references above come from Bioconductor 3.23. The main comparisons were run again with
+satuRn 1.22.0, limma 4.0.1 and edgeR 5.0.1. The
+[limits and scripts](../benchmarks/bioc-3.24/README.md) were written first; the report is
+[reports/validated/bioc-3.24-2026-12-23.json](../reports/validated/bioc-3.24-2026-12-23.json).
+**All limits were met.**
+
+R itself gave the same results as before. The largest difference among 1.7 million numbers was
+4.9e-11, for pasilla. It does not come from the packages: 3.23 and 3.24 gave identical files when
+both ran on the same computer. GSE172421, heart and the vignette were identical to the last digit.
+The filter of edgeR 5.0.1 kept the same transcripts in every call.
+
+| Saturna against 3.24 | Regular calls | Empirical calls | Largest relative p difference | Empirical p, FDR beyond the older budget |
+| --- | ---: | ---: | ---: | ---: |
+| pasilla, all 10,107 | 373, same | 0 | 2.5e-13 | 345, 0 |
+| GSE172421, `divergent="satuRn"` | 3,442, same | 0 | 7.0e-13 | 12,498, 0 |
+| GTEx heart | 3,113, same | 270, same | 7.6e-13 | 1,692, 4,379 |
+| Vignette, contrast 1 | 82, same | 1, same | 3.8e-11 | 0, 11 |
+| Vignette, contrast 2 | 41, same | 0 | 3.5e-11 | 0, 5 |
+
+The synthetic references passed too, with one exception that was already known: empirical BH
+values of one contrast in reference/design (see [support.md](support.md#known-limitations)).
+
+**Calls that differ.** There are none in this table. In the default mode on GSE172421, 33
+regular calls are only in Saturna and 17 only in satuRn, the same as with 3.23. All have one cause: satuRn
+keeps two runaway fits, whose dispersions near 1e17 change the variance prior of every other
+transcript (S2). With `divergent="satuRn"` all 50 disappear. The report lists them.
+
+## Two-stage testing, 2026-12-23
+
+`stage_wise_test` was compared with stageR 1.33.0 and DEXSeq 1.60.0 on the p-values of pasilla,
+GSE172421, GTEx heart and both vignette contrasts, regular and empirical, at 0.05 and 0.2
+([limits and scripts](../benchmarks/stagewise/README.md),
+[report](../reports/validated/stagewise-2026-12-23.json)). **All limits were met.** With the same
+p-values, gene-level values differed by at most 1.2e-12 and adjusted p-values by at most 2.2e-16.
+From counts to the end, with Saturna's own p-values, all genes and transcripts found were the same:
+
+| Data, p-values | Genes at 0.05 | Transcripts at 0.05 |
+| --- | ---: | ---: |
+| pasilla, regular | 131 | 197 |
+| GSE172421, regular, `divergent="satuRn"` | 1,413 | 2,197 |
+| GTEx heart, regular | 1,444 | 2,357 |
+| GTEx heart, empirical | 144 | 214 |
+| Vignette contrast 1, regular | 33 | 48 |
+| Vignette contrast 1, empirical | 1 | 0 |
+| Vignette contrast 2, regular | 10 | 14 |
+
+Empirical p-values gave no gene in the other cases. The vignette's own code treats missing results
+differently (S12). On its data this changes one gene and one transcript, for contrast 1 with
+regular p-values at 0.2.

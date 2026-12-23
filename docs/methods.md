@@ -59,6 +59,14 @@ element of the gradient is below 1e-7. It does not implement locfdr's Newton/cov
 routines or diagnostic plots.
 Empirical p-values use the resulting centered/scaled z values and normal tails.
 
+`stage_wise_test` works on the p-values of one contrast. A gene with n tested transcripts and
+smallest p-value t gets the value `sum over genes g of (1 - (1 - t)^n_g)`, the expected number
+of genes without changes with such a small value, divided by the number of genes observed with
+one. Genes with at most alpha pass. If R of G genes pass, the transcripts of each are tested at level
+alpha × R / G. Their sorted p-values are multiplied by `min(k, N - 2)`, where k is the number of tested
+transcripts from this one on and N the number of transcripts of the gene, and made
+nondecreasing. The table shows them divided by R / G.
+
 The checked-in synthetic comparisons permit rtol=2e-8 and atol=2e-10 for fit and
 regular-test quantities; empirical p-values/FDR permit rtol=3e-6 and atol=3e-8
 because a different optimizer is used. These tolerances are regression gates,

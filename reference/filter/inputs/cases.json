@@ -1,0 +1,552 @@
+[
+ {
+  "name": "whole_groups",
+  "table": "whole",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "settings": {}
+ },
+ {
+  "name": "whole_unequal",
+  "table": "whole",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "c",
+   "c",
+   "c",
+   "c",
+   "c"
+  ],
+  "settings": {}
+ },
+ {
+  "name": "whole_pairs",
+  "table": "whole",
+  "group": [
+   "a",
+   "a",
+   "b",
+   "b",
+   "c",
+   "c",
+   "d",
+   "d",
+   "e",
+   "e",
+   "f",
+   "f"
+  ],
+  "settings": {}
+ },
+ {
+  "name": "whole_none",
+  "table": "whole",
+  "settings": {}
+ },
+ {
+  "name": "whole_two_group_design",
+  "table": "whole",
+  "design": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "settings": {}
+ },
+ {
+  "name": "whole_batch",
+  "table": "whole",
+  "design": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  ],
+  "settings": {}
+ },
+ {
+  "name": "whole_covariate",
+  "table": "whole",
+  "design": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    23,
+    31,
+    28,
+    45,
+    52,
+    39,
+    61,
+    30,
+    47,
+    55,
+    26,
+    42
+   ]
+  ],
+  "settings": {}
+ },
+ {
+  "name": "whole_no_intercept",
+  "table": "whole",
+  "design": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    23,
+    31,
+    28,
+    45,
+    52,
+    39,
+    61,
+    30,
+    47,
+    55,
+    26,
+    42
+   ]
+  ],
+  "settings": {}
+ },
+ {
+  "name": "whole_redundant",
+  "table": "whole",
+  "design": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "settings": {}
+ },
+ {
+  "name": "whole_strict",
+  "table": "whole",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "settings": {
+   "min.count": 25,
+   "min.total.count": 200
+  }
+ },
+ {
+  "name": "whole_lenient",
+  "table": "whole",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "settings": {
+   "min.count": 1,
+   "min.total.count": 60
+  }
+ },
+ {
+  "name": "whole_large_n",
+  "table": "whole",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "settings": {
+   "large.n": 2,
+   "min.prop": 0.5
+  }
+ },
+ {
+  "name": "whole_library_sizes",
+  "table": "whole",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "lib.size": [
+   5000,
+   5250,
+   5500,
+   5750,
+   6000,
+   6250,
+   6500,
+   6750,
+   7000,
+   7250,
+   7500,
+   7750
+  ],
+  "settings": {}
+ },
+ {
+  "name": "odd_groups",
+  "table": "odd",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "settings": {}
+ },
+ {
+  "name": "fraction_groups",
+  "table": "fraction",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "settings": {}
+ },
+ {
+  "name": "fraction_none",
+  "table": "fraction",
+  "settings": {}
+ },
+ {
+  "name": "wide_groups",
+  "table": "wide",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "settings": {}
+ },
+ {
+  "name": "wide_none",
+  "table": "wide",
+  "settings": {}
+ },
+ {
+  "name": "wide_vignette",
+  "table": "wide",
+  "group": [
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "a",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b",
+   "b"
+  ],
+  "settings": {
+   "min.count": 10,
+   "min.total.count": 30,
+   "large.n": 20,
+   "min.prop": 0.7
+  }
+ },
+ {
+  "name": "pasilla_groups",
+  "table": "pasilla",
+  "group": "knockdown",
+  "settings": {}
+ },
+ {
+  "name": "pasilla_design",
+  "table": "pasilla",
+  "design": "all",
+  "settings": {}
+ },
+ {
+  "name": "pasilla_strict",
+  "table": "pasilla",
+  "group": "knockdown",
+  "settings": {
+   "min.count": 50,
+   "min.total.count": 1000
+  }
+ }
+]

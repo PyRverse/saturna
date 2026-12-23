@@ -1,0 +1,22 @@
+{
+  "generator": "Actual Rscript execution of reference/filter/generate.R",
+  "data_origin": "Synthetic counts from make_inputs.py; benchmarks/pasilla/inputs",
+  "runtime": {
+    "R": "4.6.1",
+    "packages": {
+      "edgeR": "4.10.7",
+      "limma": "3.68.4"
+    }
+  },
+  "sha256": {
+    "generate.R": "fd5169834e4ea2ce6bdccb66477a12daf43de217fae286cfdb3958e6cb4b60b7",
+    "inputs/cases.json": "c24b93f4a58ad20681ba2800e7898d628d41fcc734668545a5ec0d75cbe1aba6",
+    "inputs/fraction.csv": "4678b62d6a3a3089005019da6236f6b149c4422eab4ade0170e5c9e091f71e0a",
+    "inputs/odd.csv": "c84198cf718bb5ceea8339a7d87c04905e0b3b8548cd2b5ae3eef3e1111a3b2a",
+    "inputs/whole.csv": "6f741167387e739677eed11b9b5fd61432e42030addea16b97dad9fef9b50e34",
+    "inputs/wide.csv": "905b4efdfe1111957e501c77e1e5d479f987d266c92aa8d730c9c3fbb77025ef",
+    "make_inputs.py": "7bc7ea2f730e8cec77544ce2f5ff6f92bd7c34d991990a0ddabe57183996efea",
+    "outputs/keep.json": "f12427fb6dfce63f8bc42a6c7781789173c34ab9be4775d48a167bb290137fe6",
+    "outputs/runtime.json": "b98b43dc0930893863896aec2336d8fe4fbe1f6439a6eba7eca774ebe38cf8ac"
+  }
+}

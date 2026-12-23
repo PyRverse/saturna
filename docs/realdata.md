@@ -333,3 +333,36 @@ contrast still has 1,692 and 4,379 values beyond it.
 
 The vignette data are single cells. They show numerical agreement with satuRn and do not
 make single-cell use supported.
+
+## The satuRn vignette from start to end, 2026-12-23
+
+The comparison above took R's filtered data. This one starts from the vignette's count table
+and does every step in both languages: filter, fit, two contrasts, regular and empirical
+values, top transcripts and the numbers in the usage plots. stageR was left out. The
+[limits and scripts](../benchmarks/vignette/README.md) were written first. How the R script reads
+satuRn's plotted values was corrected afterwards; the limits did not change. The report is
+[reports/validated/vignette-2026-12-23.json](../reports/validated/vignette-2026-12-23.json).
+**All seven limits were met.**
+
+| Step | Result |
+| --- | --- |
+| Transcripts before the filter | 16,976 |
+| Kept by the filter | 10,981, the same ones |
+| Left alone in their gene | 1,830: removed in R, `single_transcript` in Saturna |
+| Tested | 9,149, the same ones; 2 missing in both |
+| Regular values | Largest relative p-value difference 3.8e-11 |
+| Regular calls at 0.05, contrasts 1 and 2 | 82 and 41, no differences |
+| Empirical calls at 0.05, contrasts 1 and 2 | 1 and 0, no differences |
+| Empirical null | Location within 6.5e-8, scale within 4.0e-7 |
+| Ten top transcripts per contrast | The same, in the same order |
+| Usage plots, 9 transcripts | Usage, gene totals and fitted usage within 1e-12 |
+
+No call differs, so there is no list of differing calls. The older budget for empirical
+values, which is only reported, failed again for 11 and 5 empirical FDR values, by at most
+3.6e-6 absolute. These data are single cells, and the comparison does not make single-cell use
+supported.
+
+The filter was also compared on GSE172421 and three GTEx contrasts, with five calls on each
+([benchmarks/filter](../benchmarks/filter/README.md),
+[report](../reports/validated/filter-2026-12-23.json)). It kept exactly the transcripts that
+edgeR keeps in all 20.

@@ -2,9 +2,10 @@
 
 | Area | Now | Boundary |
 | --- | --- | --- |
-| Data | Dense transcripts × independent bulk samples | No single-cell claim, sparse matrices, quantifier import, or pseudo-replication |
+| Data | Transcripts × independent bulk samples, as an array, DataFrame or SciPy sparse matrix | No single-cell claim, delayed arrays, quantifier import, or pseudo-replication |
 | Counts | Finite nonnegative numeric values, including fractional estimated counts | Missing, boolean, complex, negative and infinite values rejected |
 | Precision | Float64 arithmetic; gene totals at most 2^52 | Unrepresentable integer inputs rejected before casting mixed lists |
+| Filter | `filter_transcripts`, the rule of edgeR's `filterByExpr` | Not applied by `fit_dtu`; no `dmFilter` |
 | Mapping | One nonmissing gene ID per transcript | Single-transcript genes get a status and missing results |
 | Design | Finite matrix with explicit intercept, or a formula with a sample table; redundant columns dropped with a warning; warning if no constant can be represented | No offsets, weights, random effects, or block correlation |
 | Labels | Samples, transcripts and coefficients matched by name | Different, missing or repeated names rejected; input without labels is positional |
@@ -15,7 +16,8 @@
 | Contrasts | One or several per test_dtu call, as numbers or text | Multi-df omnibus tests not implemented |
 | Empirical null | Two-stage truncated-normal likelihood, >=500 valid tests | Independent optimizer; a failure warns and leaves empirical values missing, or raises with `empirical=True` |
 | Multiplicity | BH across transcripts within each contrast | No stageR or gene-level confirmatory inference; no correction across contrasts |
-| Output | pandas DataFrame in input transcript order | No plotDTU equivalent or R container interoperability |
+| Output | pandas DataFrame in input transcript order | No R container interoperability |
+| Plots | Usage per group, empirical null; optional matplotlib | See [Plots](#plots) |
 
 Empirical correction assumes a usable central null population; 500 is the
 upstream eligibility rule, not a guarantee that a dataset satisfies the statistical
@@ -34,7 +36,8 @@ remain unique.
 If `counts` is a DataFrame, the rows of a DataFrame `design` or `samples` are matched to
 its columns, and a `gene_ids` Series to its rows. A Series or DataFrame of contrasts is
 matched to the coefficient names. Both sides must have the same names, each once. Another
-order is corrected. Anything else raises `ValueError` with the first few names.
+order is corrected. Anything else raises `ValueError` with the first few names. `plot_dtu`
+matches the columns of `counts` to the samples of the fit in the same way.
 
 pandas numbers rows 0, 1, 2, ... if it is given no names. Such labels next to real names
 raise an error, and so do the same integers in another order, because they may be row
@@ -45,6 +48,54 @@ text "101" are different labels.
 Lists and arrays have no labels and are read by position. If `counts` is an array,
 everything is, with one exception: if the index of a `gene_ids` Series has names from
 `transcript_ids`, the two are matched. Results are always in the order of `counts`.
+
+A sparse matrix has no labels either. Use `transcript_ids` to name its rows. It is made dense
+one block of transcripts at a time, so results are identical to those of the dense table. The
+checks are the same, for the stored values.
+
+## Filter
+
+`filter_transcripts(counts, group=...)` keeps a transcript if both hold:
+
+- it has at least `min_count` (10) reads, scaled to the median library size, in as many
+  samples as the smallest group has. Above `large_n` (10) samples, only the share
+  `min_prop` (0.7) of the rest is needed;
+- it has at least `min_total_count` (15) reads in all samples together.
+
+A design matrix or a formula can take the place of `group`. One over the largest leverage of
+the design then replaces the group size. As in R, an intercept is added to the design for
+this. `filterByExpr` ignores the design if a group is given; Saturna raises an error if both
+are given. The leverage has rounding errors, so Saturna allows 1e-9 in the required number of
+samples, where edgeR allows 1e-14. No design has been found where this changes the result.
+In every comparison, Saturna kept exactly the transcripts that edgeR 4.10.7 keeps:
+22 calls in reference/filter, 20 in benchmarks/filter and the satuRn vignette.
+
+The filter looks at transcripts and not at genes, so a gene can be left with one transcript.
+That one needs no extra step. It gets the status `single_transcript`, has missing results and
+does not influence the others. In R you have to remove it.
+
+## Plots
+
+Both functions need matplotlib (`saturna[plot]`) and return matplotlib objects. They never
+show a figure themselves.
+
+`plot_dtu(counts, fit, result, group)` does the job of satuRn's `plotDTU`. Differences:
+
+- the fitted usage is computed from the average design row of a group's samples, where satuRn
+  asks for `coefficients`. In designs with groups only, both are the same;
+- the median is drawn by default next to the fitted mean;
+- satuRn leaves out a requested transcript without results. Saturna draws it with its status;
+- satuRn draws missing coefficients as zero if another requested one exists. Saturna leaves
+  out a fitted usage that the gene's samples do not identify;
+- point sizes, colours and violins are not meant to look the same.
+
+`plot_empirical_null(result)` draws the z-scores with the fitted null, as satuRn's
+`diagplot1`, and with `adjusted=True` the corrected z-scores, as `diagplot2`. satuRn 1.20.0
+draws a wrong curve in `diagplot2`: it divides by the third number of its null fit, which is
+the share of null transcripts, so the curve is no standard normal unless that share is 1.
+Saturna draws the standard normal. The height of the fitted null is set so that it has as
+many transcripts in the central window as the data; this is only used for drawing. The
+smooth density and the second (central matching) estimate that locfdr adds are left out.
 
 ## Formulas
 
@@ -186,7 +237,7 @@ the limits in [acceptance.md](acceptance.md) is a defect or a known limitation.
 - **S11. Missing covariates.** Saturna stops. R drops these samples from the design.
 
 This release candidate has synthetic numerical parity evidence, controlled
-mixture simulations (benchmarks/mixtures/) and two independent-bulk
+mixture simulations (benchmarks/mixtures/), a null study (benchmarks/null/) and two independent-bulk
 real-data benchmarks (docs/realdata.md). On pasilla, regular outputs and
 calls match satuRn; empirical p-values differ by up to 1.1e-5 relative.
 GSE172421 failed its protocol and is described under Known limitations
@@ -206,15 +257,23 @@ Saturna for them:
 - robust or trended limma moderation;
 - multi-df omnibus tests, stageR or gene-level confirmatory testing,
   correction across contrasts;
-- sparse or delayed arrays, SummarizedExperiment or other R containers,
+- delayed arrays, SummarizedExperiment or other R containers,
   quantifier import;
-- plotDTU or any plotting;
 - empirical decisions within about 1e-6 of a threshold, where the known
   null-fit difference could change a call (see Known limitations);
-- statistical calibration or FDR-control guarantees beyond the controlled
-  mixture study, and any performance claim.
+- statistical calibration or FDR-control guarantees, and any performance claim. The mixture
+  and null studies cover their own simulation settings only.
 
 ## Known limitations
+
+**Regular p-values are too small when nothing differs.** In a
+[study](../benchmarks/null/results.md) of 3,000 simulated data sets without differences, 6.3%
+to 8.1% of the regular p-values were below 0.05. At FDR 0.05, regular results had at least one
+false call in 4.4% of the data sets with 3 against 3 samples, 6.4% with 5 against 5, and 11% to
+13% with 10 against 10, where at most 5% is right. Empirical results had no excess: 0.6% to
+2.4%. satuRn made the same calls in the 120 data sets that were repeated in R, so this comes
+from the method. Use `empirical_fdr` where it is available. The simulation settings were
+chosen by hand, and the study says nothing about data with real differences.
 
 **Small studies.** A pilot counted false calls where no difference is expected, 50 data
 sets per case. With 3 against 3 samples the share of regular p-values below 0.05 was

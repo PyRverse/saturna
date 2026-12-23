@@ -6,9 +6,9 @@ means that only some uses are covered.
 
 | satuRn | Saturna | State |
 | --- | --- | --- |
-| `fitDTU` | `fit_dtu(counts, gene_ids, formula, samples=table)` | Partial: no sparse or delayed matrices, SummarizedExperiment or parallel option |
-| `testDTU` | `test_dtu(fit, contrasts)` | Partial: no diagnostic plots |
-| `plotDTU` | None | Missing |
+| `fitDTU` | `fit_dtu(counts, gene_ids, formula, samples=table)` | Partial: no delayed matrices, SummarizedExperiment or parallel option |
+| `testDTU` | `test_dtu(fit, contrasts)` | Different; the diagnostic plots are drawn by `plot_empirical_null` |
+| `plotDTU` | `plot_dtu(counts, fit, result, group)` | Different |
 | `StatModel` (class and constructor) | `DTUFit`, one object for all transcripts | Different |
 | `getModel` | `DTUFit` arrays, one row per transcript | Different |
 | `getCoef` | `fit.coefficients` | Different |
@@ -17,12 +17,15 @@ means that only some uses are covered.
 | `getDispersion` | `fit.dispersion` | Different |
 
 `dtu(counts, gene_ids, design, contrast)` fits and tests in one call.
+`filter_transcripts(counts, group=group)` replaces `edgeR::filterByExpr`, which the vignette
+uses. The [tutorial](tutorial.md#the-saturn-vignette-step-by-step) has the vignette's steps in
+both languages.
 
 ## Arguments
 
 - **Counts and genes.** satuRn reads `isoform_id` and `gene_id` from the rowData of a
-  SummarizedExperiment. Saturna takes a dense array or DataFrame and one gene ID per
-  row. Tables with names are matched by [name](support.md#labels).
+  SummarizedExperiment. Saturna takes an array, DataFrame or SciPy sparse
+  matrix and one gene ID per row. Tables with names are matched by [name](support.md#labels).
 - **Design.** `fitDTU(se, ~ group + batch)` becomes
   `fit_dtu(counts, genes, "~ group + batch", samples=table)`, where the table takes the
   place of colData. The coefficients have R's names. A numeric matrix, including the
@@ -36,7 +39,10 @@ means that only some uses are covered.
   works too. The results are a dict of tables, where satuRn adds rowData columns such as
   `fitDTUResult_BvA`. limma renames `(Intercept)` to `Intercept` and rejects
   `groupB:batchx`; Saturna takes both unchanged in [backticks](support.md#contrasts).
-- **`parallel`, `BPPARAM`, `verbose`, `diagplot1`, `diagplot2`, `sort`** have no
+- **`diagplot1`, `diagplot2`** become `plot_empirical_null(result)` and
+  `plot_empirical_null(result, adjusted=True)`. satuRn 1.20.0 always draws them, whatever you
+  set, and its second curve is [wrong](support.md#plots).
+- **`parallel`, `BPPARAM`, `verbose`, `sort`** have no
   counterpart. Results are always in input order, as with satuRn's `sort = FALSE`.
 - **`on_failure`, `divergent`, `empirical`, `max_iter`, `tolerance`** are Saturna's own.
 
@@ -89,8 +95,7 @@ implements satuRn's model.
   with the same name, so do not install both.
 - [edgePython](https://github.com/pachterlab/edgePython) 0.5.1 has edgeR's older
   `diffSpliceDGE`, which matched R in one trial run. It does not reproduce edgeR's newer
-  `diffSplice`. Its `filter_by_expr` can be used for filtering, which Saturna leaves to
-  you. We did not compare that function with R.
+  `diffSplice`.
 - pytximport 0.14.0 reads quantifier output. It needs Python 3.13 or newer, and we did
   not compare it with R.
 - Allos, scLR and SPLISOSM offer other isoform tests for single-cell or spatial data. We

@@ -2,7 +2,7 @@
 """Public bulk DTU APIs with explicit design and sample-alignment checks."""
 
 import warnings
-from collections.abc import Mapping, Sequence
+from collections.abc import Hashable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
@@ -12,6 +12,7 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.stats import t as student_t
 
 from ._contrasts import read_contrasts
+from ._counts import Counts, read_counts
 from ._design import model_matrix
 from ._empirical import EmpiricalNullError, empirical_pvalues, estimate_empirical_null
 from ._glm import (
@@ -45,7 +46,8 @@ class DTUFit:
 
     If the design was a formula, it is kept in formula, and reference_levels gives the
     reference level of each category in it. The level is None for a category that has a
-    column for every level, as in "~ 0 + group".
+    column for every level, as in "~ 0 + group". design is the matrix that was used, with
+    one row per sample. sample_ids has the column names of counts, or None if counts had none.
     """
 
     coefficients: NDArray[np.float64]
@@ -64,58 +66,12 @@ class DTUFit:
     dropped_coefficients: tuple[str, ...] = ()
     formula: str | None = None
     reference_levels: dict[str, str | None] | None = None
+    design: NDArray[np.float64] | None = None
+    sample_ids: tuple[Hashable, ...] | None = None
     _kept: NDArray[np.bool_] | None = None
     _relations: NDArray[np.float64] | None = None
     _partial: dict[int, PartialFit] | None = None
     _solution: NDArray[np.float64] | None = None
-
-
-def _elementwise_counts(counts: ArrayLike) -> NDArray[np.float64]:
-    original = np.asarray(counts, dtype=object)
-    for value in original.flat:
-        if isinstance(value, (bool, np.bool_)) or not isinstance(
-            value, (int, float, np.integer, np.floating)
-        ):
-            raise ValueError("counts must contain real numbers, without booleans or strings")
-        if isinstance(value, (int, np.integer)):
-            try:
-                converted = float(value)
-            except OverflowError as error:
-                raise ValueError("Integer count exceeds float64 precision") from error
-            if not np.isfinite(converted) or int(converted) != int(value):
-                raise ValueError("Integer count exceeds float64 precision")
-    return original.astype(float)
-
-
-def _counts_array(counts: ArrayLike) -> NDArray[np.float64]:
-    """Convert to float64 and reject anything that is not an exact, real count.
-
-    Numeric arrays are checked by dtype. Lists, object arrays and integers that may
-    not fit in float64 are checked value by value.
-    """
-    if hasattr(counts, "tocsr"):
-        raise ValueError("Sparse counts are not supported; convert them to a dense array")
-    if isinstance(counts, pd.DataFrame):
-        kinds = {getattr(dtype, "kind", "O") if isinstance(dtype, np.dtype) else "O"
-                 for dtype in counts.dtypes}
-        # A mixed table would turn integers into floats before they can be checked.
-        array = (counts.to_numpy() if len(kinds) == 1 and kinds <= {"f", "i", "u"}
-                 else counts.to_numpy(dtype=object))
-    else:
-        array = counts if isinstance(counts, np.ndarray) else np.asarray(counts, dtype=object)
-    if array.dtype.kind == "f":
-        values = np.asarray(array, dtype=float)
-    elif array.dtype.kind in "iu" and array.size and (
-        int(array.max()) <= 2**53 and int(array.min()) >= -(2**53)
-    ):
-        values = array.astype(float)
-    else:
-        values = _elementwise_counts(array)
-    if values.ndim != 2 or 0 in values.shape:
-        raise ValueError("counts must be a nonempty transcript-by-sample matrix")
-    if not np.all(np.isfinite(values)) or np.any(values < 0):
-        raise ValueError("counts must be finite and nonnegative; missing values are unsupported")
-    return values
 
 
 def _spans_constant(design: NDArray) -> bool:
@@ -128,7 +84,7 @@ def _spans_constant(design: NDArray) -> bool:
 
 
 def fit_dtu(
-    counts: ArrayLike | pd.DataFrame,
+    counts: Counts,
     gene_ids: ArrayLike | pd.Series,
     design: ArrayLike | pd.DataFrame | str,
     *, samples: pd.DataFrame | None = None,
@@ -166,7 +122,7 @@ def fit_dtu(
     including their effect on the variance prior, and stops after R's 25 iterations.
     Those numbers are rounding artefacts and can differ between machines.
     """
-    values = _counts_array(counts)
+    values = read_counts(counts)
     m, n = values.shape
     if not isinstance(max_iter, int) or isinstance(max_iter, bool) or max_iter < 1:
         raise ValueError("max_iter must be a positive integer")
@@ -292,7 +248,8 @@ def fit_dtu(
         coefficients, unscaled, fit.dispersion, fit.residual_df, moderation.posterior,
         np.where(fitted, fit.residual_df + moderation.prior_df, np.nan), fit.iterations,
         ids, genes, names, moderation,
-        factors, fit.status, dropped, formula, references,
+        factors, fit.status, dropped, formula, references, matrix.copy(),
+        tuple(counts.columns) if isinstance(counts, pd.DataFrame) else None,
         kept, relations, fit.partial, fit.coefficients if dropped else None,
     )
 
@@ -510,7 +467,7 @@ test_dtu.__test__ = False
 
 
 def dtu(
-    counts: ArrayLike | pd.DataFrame, gene_ids: ArrayLike | pd.Series,
+    counts: Counts, gene_ids: ArrayLike | pd.Series,
     design: ArrayLike | pd.DataFrame | str,
     contrast: ArrayLike | pd.Series | str | pd.DataFrame | Mapping | Sequence[str],
     *, empirical: bool | Literal["auto"] = "auto", **fit_options,

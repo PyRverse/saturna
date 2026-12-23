@@ -7,6 +7,8 @@ the one-count additions. A numeric design, given directly or built from a formul
 the linear predictor.
 No library-size normalization precedes this within-gene usage model.
 
+The optional filter before the fit follows edgeR's `filterByExpr` ([support.md](support.md#filter)).
+
 Many transcripts are fitted at once in blocks of limited size. A sample without counts
 for a gene gets weight zero, which gives the same result as leaving it out.
 
@@ -52,7 +54,9 @@ It first estimates a truncated normal in a median/IQR-based window, then refits
 using a window centered/scaled by the first estimate. The width factor is
 `4.3 * exp(-0.26 * log10(N))`. This implementation minimizes the conditional
 normal negative log likelihood with analytic derivatives using SciPy L-BFGS-B.
-It does not implement locfdr's Newton/covariance routines or diagnostic plots.
+If its line search stops without success, the result is accepted only if the largest
+element of the gradient is below 1e-7. It does not implement locfdr's Newton/covariance
+routines or diagnostic plots.
 Empirical p-values use the resulting centered/scaled z values and normal tails.
 
 The checked-in synthetic comparisons permit rtol=2e-8 and atol=2e-10 for fit and

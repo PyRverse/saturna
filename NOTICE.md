@@ -16,8 +16,9 @@ the complete license is retained in licenses/Artistic-2.0.txt. This modified
 version is named Saturna and made available under GPL-3.0-or-later, with source
 and modifications available to recipients. Changes include a new Python API,
 NumPy/SciPy implementation, explicit failure checks, dense bulk-only inputs,
-and a separately authored empirical-null optimizer. Upstream plotting,
-containers, and locfdr-derived routines are not distributed here.
+and a separately authored empirical-null optimizer. plot_dtu in src/saturna/_plot.py is
+new code that shows the same quantities as satuRn's plotDTU. Upstream containers,
+locfdr-derived routines and locfdr's plots are not distributed here.
 
 ## limma
 
@@ -33,6 +34,16 @@ that runtime. Changes include NumPy arrays, SciPy special functions, Brent's bou
 minimizer (fmin, Netlib, public domain) with the constants of R's optimize, explicit supported-input validation, and omission of robust and
 covariate-trend estimators. Further upstream authors are listed in limma's
 DESCRIPTION at the cited revision.
+
+## edgeR
+
+filter_transcripts in src/saturna/_filter.py is adapted from filterByExpr.default in edgeR
+4.10.7 (Bioconductor 3.23), by Gordon Smyth; the count scaling follows cpm.R and
+compute_cpm.c by Davis McCarthy, Yunshun Chen, Gordon Smyth, Aaron Lun and Lizhong Chen.
+edgeR is licensed GPL (>= 2) and is available at https://bioconductor.org/packages/edgeR .
+The adaptation is distributed under GPL-3.0-or-later. Changes include NumPy arrays, sparse
+counts, formulas, matching by name, explicit input checks and a wider allowance for
+rounding when a design is given.
 
 ## Empirical-null implementation boundary
 

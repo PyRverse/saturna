@@ -38,16 +38,11 @@ a status for every transcript. None of these is in 0.1.0rc2.
 
 ## Install
 
-Python 3.11 or newer is required. Until 0.2.0rc1 is released, install it from a source checkout.
-Formulas and plots need the extras in brackets:
+Python 3.11 or newer is required. Formulas and plots need the extras in brackets:
 
 ```bash
-git clone https://github.com/PyRverse/saturna
-python -m pip install "./saturna[formula,plot]"
+python -m pip install "saturna[formula,plot]==0.2.0rc1"
 ```
-
-`python -m pip install saturna==0.1.0rc2` installs the older version from PyPI. It runs only the
-first example below.
 
 ## First example
 

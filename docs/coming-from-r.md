@@ -3,7 +3,7 @@
 Saturna follows satuRn 1.20.0 (Bioconductor 3.23). The main comparisons were repeated with
 1.22.0 (Bioconductor 3.24) and [came out the same](acceptance.md#which-r-versions). Formulas,
 text contrasts, the filter, plots, `stage_wise_test` and the `status` column need version
-0.2.0rc1, which is not yet released.
+0.2.0rc1.
 
 The table covers everything in satuRn's NAMESPACE. "Different" means the same job with
 another interface, "partial" means that only some uses are covered.

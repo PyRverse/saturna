@@ -4,12 +4,11 @@ This page goes from a table of transcript counts to a table of results and a fig
 with a small bulk example and then with the steps of satuRn's own vignette, next to the R
 calls. Every Python block is run by the test suite.
 
-This page needs version 0.2.0rc1, which is not yet released: 0.1.0rc2 has no formulas, filter,
-plots or two-stage test. Until then, install from a source checkout. Formulas and plots use two
-optional packages, formulaic and matplotlib:
+This page needs version 0.2.0rc1: 0.1.0rc2 has no formulas, filter, plots or two-stage test.
+Formulas and plots use two optional packages, formulaic and matplotlib:
 
 ```bash
-python -m pip install -e ".[formula,plot]"
+python -m pip install "saturna[formula,plot]==0.2.0rc1"
 ```
 
 **Independent bulk samples only.** Single-cell use is not supported until it has been

@@ -1,7 +1,6 @@
 # Release record for 0.2.0rc1
 
-**Not yet released.** This page describes the release candidate. It covers what satuRn's guide does,
-for independent bulk samples. The full list of changes is in the
+**Release candidate of 2026-12-23.** It covers what satuRn's guide does, for independent bulk samples. The full list of changes is in the
 [changelog](../CHANGELOG.md).
 
 ## New since 0.1.0rc2
@@ -89,8 +88,8 @@ See [known limitations](support.md#known-limitations).
   and newest supported versions on Linux.
 - The release workflow: the built wheel on Windows and macOS.
 - The first README example, run as a user would.
-- "Not yet released" and the installation notes in README.md, docs/tutorial.md,
-  docs/coming-from-r.md, CHANGELOG.md and this page brought up to date.
+- The installation notes in README.md, docs/tutorial.md, docs/coming-from-r.md, CHANGELOG.md
+  and this page brought up to date.
 
 ## Review
 
